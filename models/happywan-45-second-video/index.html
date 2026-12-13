@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>45-Second AI Video in One Pass — HappyWan Generator</title>
+<meta name="description" content="Generate up to 45 seconds of continuous AI video in a single HappyWan pass — any length from 2 to 45 seconds, native dialogue and music, no stitching 5-second clips.">
+<link rel="canonical" href="https://happywangenerator.cc/models/happywan-45-second-video/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="45-Second AI Video in One Pass — HappyWan Generator">
+<meta property="og:description" content="Generate up to 45 seconds of continuous AI video in a single HappyWan pass — any length from 2 to 45 seconds, native dialogue and music, no stitching 5-second clips.">
+<meta property="og:url" content="https://happywangenerator.cc/models/happywan-45-second-video/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#121212;--bg2:#0a0a0a;--panel:#1d1d1d;--panel2:#232326;--line:#343434;--line2:#2c2c2c;--txt:#e8e8e8;--mut:#adadad;--faint:#7e7e7e;--acc:#794cff;--acc2:#b2a5ff;--grad:linear-gradient(114deg,#6855ff 0%,#bb76ff 46%,#ff9051 100%)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:"Instrument Sans","PingFang SC","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.65;font-size:16px}
+a{color:var(--acc2);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:840px;margin:0 auto;padding:0 20px}
+.wrap.wide{max-width:1060px}
+.promo{background:var(--grad);color:#fff;text-align:center;font-size:14px;font-weight:600;padding:9px 16px}
+.promo a{color:#fff;text-decoration:underline}
+header.site{position:sticky;top:0;z-index:20;background:rgba(10,10,10,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line2)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:13px;padding-bottom:13px;max-width:1060px}
+.logo{font-weight:800;font-size:19px;color:#fff;letter-spacing:-.2px}
+.logo span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo:hover{text-decoration:none}
+nav.main{display:flex;align-items:center;gap:6px}
+nav.main a{color:var(--mut);font-size:15px;padding:7px 12px;border-radius:999px}
+nav.main a:hover{color:#fff;background:#262626;text-decoration:none}
+nav.main a.cta{background:#fff;color:#111;font-weight:700;margin-left:8px;padding:8px 18px}
+nav.main a.cta:hover{background:#e8e8e8;color:#111}
+.btn{display:inline-block;background:var(--acc);color:#fff;font-weight:700;padding:12px 26px;border-radius:999px;border:1px solid var(--acc);cursor:pointer;font-size:16px}
+.btn:hover{background:#8a63ff;text-decoration:none}
+.btn.grad{background:var(--grad);border:none}
+.btn.ghost{background:var(--panel2);color:var(--txt);border:1px solid var(--line)}
+.btn.ghost:hover{background:#2c2c2c;text-decoration:none}
+.card{background:var(--panel);border:1px solid var(--line2);border-radius:16px;padding:28px;margin:20px 0}
+.hero{text-align:center;padding:64px 0 8px;position:relative}
+.hero::before{content:"";position:absolute;inset:-30px -200px auto;height:480px;background-image:radial-gradient(circle,#333 1.1px,transparent 1.3px);background-size:22px 22px;-webkit-mask-image:radial-gradient(ellipse 70% 90% at 50% 40%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse 70% 90% at 50% 40%,#000 30%,transparent 75%);pointer-events:none}
+.hero>*{position:relative}
+.hero h1{font-size:52px;line-height:1.12;letter-spacing:-1px;font-weight:800}
+.hero h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.sub{font-size:19px;color:var(--mut);max-width:640px;margin:18px auto 0}
+h1{font-size:36px;line-height:1.2;letter-spacing:-.5px;margin:34px 0 12px}
+h2{font-size:26px;line-height:1.25;margin-bottom:10px;letter-spacing:-.3px}
+h3{font-size:17px;margin-bottom:6px}
+p.lede{color:var(--mut)}
+.tag{display:inline-block;background:#262626;color:var(--acc2);border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:13px;font-weight:600;margin-bottom:16px}
+.genbox{background:#1e1e20;border:1px solid var(--line2);border-radius:22px;padding:18px;margin:30px auto 0;max-width:860px;text-align:left;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.genbox .top{display:flex;gap:14px}
+.genbox .up{flex:0 0 auto;width:64px;height:64px;border-radius:14px;background:#2a2a2e;color:var(--mut);font-size:30px;font-weight:300;display:flex;align-items:center;justify-content:center}
+.genbox textarea{flex:1;width:100%;border:none;outline:none;background:transparent;color:var(--txt);font:inherit;font-size:15.5px;min-height:64px;resize:vertical}
+.genbox textarea::placeholder{color:#71717a}
+.genbox .bar{display:flex;align-items:center;gap:8px;margin-top:14px;flex-wrap:wrap}
+.chip{font-size:13px;color:var(--mut);background:#26262a;border:1px solid var(--line2);padding:5px 12px;border-radius:999px}
+.chip b{color:var(--txt);font-weight:600}
+.gobtn{margin-left:auto;width:46px;height:46px;border-radius:13px;background:var(--grad);color:#fff;font-size:21px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.gobtn:hover{text-decoration:none;filter:brightness(1.1)}
+.hint{font-size:13.5px;color:var(--faint);margin-top:12px;text-align:center}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0}
+.stat{background:var(--panel);border:1px solid var(--line2);border-radius:16px;padding:24px 18px;text-align:center}
+.stat b{display:block;font-size:52px;line-height:1;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-1px}
+.stat span{display:block;margin-top:8px;color:var(--mut);font-size:14.5px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.grid .cell{border:1px solid var(--line2);border-radius:14px;padding:20px;background:var(--panel2)}
+.grid .cell p{font-size:15px;color:var(--mut)}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px}
+th,td{border:1px solid var(--line2);padding:11px 13px;text-align:left}
+th{background:#26262a;color:var(--txt)}
+td{color:var(--mut)}
+td strong{color:var(--txt)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+ol.steps,ul.steps{margin:10px 0 0 20px;color:var(--mut)}
+ol.steps li,ul.steps li{margin-bottom:10px}
+ol.steps strong,ul.steps strong{color:var(--txt)}
+main ul,main ol{color:var(--mut)}
+main li strong{color:var(--txt)}
+.faq details{border:1px solid var(--line2);border-radius:12px;padding:15px 19px;margin-bottom:10px;background:var(--panel2)}
+.faq summary{font-weight:700;cursor:pointer;color:var(--txt)}
+.faq p{margin-top:8px;color:var(--mut);font-size:15px}
+.models{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.mcard{border:1px solid var(--line2);border-radius:16px;overflow:hidden;background:var(--panel2)}
+.mcard .cover{height:88px}
+.mcard .inner{padding:16px 18px 18px}
+.mcard h3{margin-bottom:4px}
+.mcard p{font-size:14px;color:var(--mut)}
+.badge{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 10px;margin-bottom:8px}
+.badge.live{background:var(--grad);color:#fff}
+.badge.soon{background:#2c2c2c;color:var(--faint);border:1px solid var(--line)}
+.mcard.dim{opacity:.75}
+.use{color:var(--acc2);font-weight:600;font-size:14px;margin-bottom:10px}
+.meta{color:var(--faint);font-size:13.5px}
+.mail{font-size:19px;font-weight:700}
+.row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;align-items:center}
+footer.site{border-top:1px solid var(--line2);background:var(--bg2);margin-top:44px}
+footer.site .wrap{max-width:1060px;padding-top:38px;padding-bottom:30px}
+.hub{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1fr;gap:24px}
+.hub h4{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--faint);margin-bottom:12px}
+.hub a{display:block;color:var(--mut);font-size:14.5px;padding:3px 0}
+.hub a:hover{color:#fff;text-decoration:none}
+.hub .soon{display:block;color:#5b5b5b;font-size:14.5px;padding:3px 0}
+.hub .soon i{font-style:normal;font-size:11px;border:1px solid var(--line);border-radius:999px;padding:1px 7px;margin-left:6px;color:var(--faint)}
+.hub .brand p{color:var(--faint);font-size:14px;margin-top:10px;max-width:260px}
+.fbottom{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:1px solid var(--line2);margin-top:30px;padding-top:18px;font-size:13.5px;color:var(--faint)}
+.disc{margin-top:16px;font-size:13px;color:var(--faint)}
+code{background:#26262a;border:1px solid var(--line2);border-radius:6px;padding:1px 6px;font-size:.92em}
+pre{background:#17171a;border:1px solid var(--line2);border-radius:12px;padding:16px;overflow:auto}
+pre code{background:none;border:none;padding:0}
+@media(max-width:760px){.hero h1{font-size:36px}.stats{grid-template-columns:1fr 1fr 1fr;gap:8px}.stat b{font-size:34px}.grid,.models{grid-template-columns:1fr}.hub{grid-template-columns:1fr 1fr}nav.main a{padding:7px 8px;font-size:14px}}
+
+.crumbs{font-size:13.5px;color:var(--faint);margin:26px 0 -18px}
+.crumbs a{color:var(--mut)}
+.prompt{background:#17171a;border:1px solid var(--line2);border-left:3px solid var(--acc);border-radius:12px;padding:18px 20px;margin:14px 0;color:#d8d8e0;font-size:15px;white-space:pre-wrap}
+.card p{color:var(--mut);margin-top:10px}
+.card p strong,.card li strong{color:var(--txt)}
+.card ul,.card ol{margin:10px 0 0 20px;color:var(--mut)}
+.card li{margin-bottom:8px}
+.rel{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.rel a{border:1px solid var(--line2);border-radius:14px;padding:18px;background:var(--panel2);color:var(--txt);font-weight:700}
+.rel a span{display:block;font-weight:400;font-size:14px;color:var(--mut);margin-top:4px}
+.rel a:hover{text-decoration:none;border-color:var(--acc)}
+.status{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 11px;vertical-align:2px;margin-left:8px}
+.status.live{background:var(--grad);color:#fff}
+.status.beta{background:#3a2f10;color:#f5c451;border:1px solid #6b5518}
+.status.soon{background:#2c2c2c;color:var(--faint);border:1px solid var(--line)}
+@media(max-width:760px){.rel{grid-template-columns:1fr}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "45-Second AI Video in One Pass — HappyWan Generator", "description": "Generate up to 45 seconds of continuous AI video in a single HappyWan pass — any length from 2 to 45 seconds, native dialogue and music, no stitching 5-second clips.", "url": "https://happywangenerator.cc/models/happywan-45-second-video/", "isPartOf": {"@type": "WebSite", "name": "HappyWan Generator", "url": "https://happywangenerator.cc/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I generate exactly 45 seconds?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — 45 seconds is the maximum single-pass length, and any whole second from 2 to 45 is available. You choose the duration in the studio; 45 is a ceiling, not a default."}}, {"@type": "Question", "name": "Do I need to stitch clips together?", "acceptedAnswer": {"@type": "Answer", "text": "No. The full duration is generated in one pass, which is the point: character, lighting and story stay consistent because there are no seams to stitch."}}, {"@type": "Question", "name": "Is sound included or added later?", "acceptedAnswer": {"@type": "Answer", "text": "Included. Dialogue, music, ambience and effects are generated on the same timeline as the picture and are part of the per-second price."}}, {"@type": "Question", "name": "How much does a 45-second video cost?", "acceptedAnswer": {"@type": "Answer", "text": "360 credits at 480p, 675 at 720p or 1,350 at 1080p — $3.60 / $6.75 / $13.50 at the headline rate of 1 credit = $0.01, and less per credit on a subscription."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://happywangenerator.cc/"}, {"@type": "ListItem", "position": 2, "name": "Models", "item": "https://happywangenerator.cc/models/"}, {"@type": "ListItem", "position": 3, "name": "45-Second Video", "item": "https://happywangenerator.cc/models/happywan-45-second-video/"}]}]}</script>
+</head>
+<body>
+<div class="promo">480p from <b>8 credits/second</b> — a 5-second clip is 40 credits. <a href="/studio/">Open the studio</a></div>
+<header class="site"><div class="wrap">
+<a class="logo" href="/">HappyWan<span>Generator</span></a>
+<nav class="main">
+<a href="/templates/">Templates</a>
+<a href="/prompts/">Prompts</a>
+<a href="/blog/">Blog</a>
+<a href="/pricing/">Pricing</a>
+<a href="/auth/google">Log in</a>
+<a class="cta" href="/studio/">Open Studio</a>
+</nav>
+</div></header>
+<main class="wrap">
+<p class="crumbs"><a href="/">Home</a> / <a href="/models/">Models</a></p>
+<div class="card"><span class="tag">HappyWan feature</span><h1>45-second AI video, one pass<span class="status live">Live</span></h1>
+<p class="lede">Most AI video models generate 5–15 seconds at a time, so a finished scene means stitching fragments and watching faces, light and story drift at every seam. HappyWan generates <strong>any length from 2 to 45 seconds in a single pass</strong> — a complete ad, a full short-drama beat or an entire social post as one continuous take, with dialogue, music and effects synthesised on the same timeline.</p>
+<p class="row"><a class="btn" href="/studio/">Open the Studio</a><a class="btn ghost" href="/pricing/">See pricing — 8/15/30 credits per second</a></p></div>
+<div class="card"><h2>Why length changes the workflow</h2><p>With short-clip models, the editor becomes the director: you generate six fragments, re-roll the ones that drift, then spend longer stitching than generating. A 45-second ceiling flips that. You storyboard once — hook, development, turn, payoff — write it as timed beats, and receive one file where the character, wardrobe, lighting and camera language stay consistent because they were never re-sampled.</p>
+<ul><li><strong>One story arc:</strong> entrance, confrontation and twist fit in a single short-drama scene.</li>
+<li><strong>One ad structure:</strong> hook (0–5s), demo (5–20s), proof (20–35s), call to action (35–45s).</li>
+<li><strong>One sound design:</strong> dialogue, ambience and music are generated with the picture, in sync, at no extra per-second charge.</li>
+<li><strong>Any length, not just 45:</strong> pick any whole second from 2 to 45. A 12-second product loop costs 12 seconds, not a rounded-up tier.</li></ul></div>
+<div class="card"><h2>How to prompt a long take</h2><p>Long prompts work best as <strong>overview, setup, then timed shots</strong>. State the video type and tone in one sentence, fix the scene, wardrobe, lighting and global sound once, then give each shot one action, one camera move and one sound cue. Budget roughly two spoken words per second of dialogue.</p>
+<div class="prompt">A 30-second product film, bright morning light, one continuous scene in a small bakery.
+Setup: a baker in a linen apron, wooden counters, flour dust in sunbeams, soft acoustic guitar, no subtitles, no on-screen text.
+Shot 1 (0:00–0:08): She slides a tray of croissants from the oven, steam rising; camera slowly pushes in. She says in English: "First batch is out."
+Shot 2 (0:08–0:20): She breaks a croissant open toward camera, layers flaking; gentle orbit. Oven timer dings, birds outside.
+Shot 3 (0:20–0:30): She places the croissant on a plate by the window and smiles: "Still warm. Come and get one." Camera settles, music resolves.</div>
+<p>More structures live in the <a href="/prompts/long-take/">long-take prompt library</a> and the <a href="/guides/happywan-prompt-guide/">prompt guide</a>; the <a href="/blog/storyboard-45-second-video/">45-second storyboard walkthrough</a> times a full scene beat by beat.</p></div>
+<div class="card"><h2>Specifications and honest limits</h2><table><tr><th>Item</th><th>Detail</th></tr>
+<tr><td>Duration</td><td>Any whole second from 2 to 45, chosen by you in the studio</td></tr>
+<tr><td>Resolution</td><td>480p, 720p or 1080p at 24 fps</td></tr>
+<tr><td>Aspect ratios</td><td>16:9, 9:16, 1:1, 4:3, 3:4, 21:9</td></tr>
+<tr><td>Audio</td><td>Native dialogue, music, ambience and effects, included in the per-second price</td></tr>
+<tr><td>Render time</td><td>Minutes, not seconds — longer and higher-resolution renders take longer. Treat generation as a background job.</td></tr></table>
+<p>Honest boundaries: rapid multi-location cutting is where long single-pass renders drift most, so one location and one lighting state per generation holds together best. Small dense text, logos and UI screens can warp, as with all diffusion video models — keep packaging text for a calm final beat. There is no seed control and no automatic prompt expansion, so repeatable results come from repeatable wording.</p><p>Generation is billed per second of output: <strong>8 credits/second at 480p, 15 at 720p and 30 at 1080p</strong> (1 credit = $0.01 at the headline rate, so a 5-second 720p clip is 75 credits, about $0.75). Subscriptions — Creator $19.90/month for 2,000 credits plus 200 first-month bonus credits, Pro $49.90/month for 6,000 plus 500 — and credit packs bring the effective per-credit price down. See the <a href="/pricing/">pricing page</a> for worked examples.</p><p>Worked example: a full 45-second scene costs 360 credits at 480p ($3.60 headline), 675 at 720p ($6.75) or 1,350 at 1080p ($13.50). Drafting the same scene at 480p first to lock choreography and dialogue is the cheapest way to iterate — see <a href="/blog/draft-at-480p-render-at-720p/">draft at 480p, render at 720p</a>.</p></div>
+
+<div class="card faq"><h2>Frequently asked questions</h2><details><summary>Can I generate exactly 45 seconds?</summary><p>Yes — 45 seconds is the maximum single-pass length, and any whole second from 2 to 45 is available. You choose the duration in the studio; 45 is a ceiling, not a default.</p></details><details><summary>Do I need to stitch clips together?</summary><p>No. The full duration is generated in one pass, which is the point: character, lighting and story stay consistent because there are no seams to stitch.</p></details><details><summary>Is sound included or added later?</summary><p>Included. Dialogue, music, ambience and effects are generated on the same timeline as the picture and are part of the per-second price.</p></details><details><summary>How much does a 45-second video cost?</summary><p>360 credits at 480p, 675 at 720p or 1,350 at 1080p — $3.60 / $6.75 / $13.50 at the headline rate of 1 credit = $0.01, and less per credit on a subscription.</p></details></div>
+<div class="card"><h2>Keep exploring</h2><div class="rel"><a href="/prompts/long-take/">Long-Take Prompts<span>Timed-beat prompts built for 15–45 seconds.</span></a><a href="/blog/storyboard-45-second-video/">Storyboard a 45-Second Video<span>A beat-by-beat timing walkthrough.</span></a><a href="/use-cases/ecommerce-ads/">Ecommerce Ads<span>Hook, demo, proof, CTA in one take.</span></a><a href="/pricing/">Pricing<span>Per-second rates with worked examples.</span></a></div>
+<p class="row"><a class="btn grad" href="/studio/">Create your video in the Studio</a></p></div>
+</main>
+<footer class="site"><div class="wrap">
+<div class="hub">
+<div class="brand">
+<a class="logo" href="/">HappyWan<span>Generator</span></a>
+<p>45-second AI videos in a single pass — with native dialogue, music and sound. 480p from 8 credits/second.</p>
+</div>
+<div>
+<h4>Models &amp; Features</h4>
+<a href="/models/">All Models &amp; Features</a>
+<a href="/models/happywan/">HappyWan Model</a>
+<a href="/models/happywan-45-second-video/">45-Second Video</a>
+<a href="/models/happywan-video-editor/">Video Editor (Beta)</a>
+<a href="/models/happywan-first-last-frame/">First / Last Frame</a>
+<a href="/api/">Developer API</a>
+<span class="soon">Kling 4.0<i>Soon</i></span>
+<span class="soon">Veo 3.1 Fast<i>Soon</i></span>
+<span class="soon">Wan 3.0<i>Soon</i></span>
+<span class="soon">Grok Video<i>Soon</i></span>
+<span class="soon">Seedance 2.5<i>Soon</i></span>
+</div>
+<div>
+<h4>Prompts</h4>
+<a href="/prompts/">Prompt Library</a>
+<a href="/prompts/product-video/">Product Video Prompts</a>
+<a href="/prompts/dialogue/">Dialogue Prompts</a>
+<a href="/prompts/anime/">Anime Prompts</a>
+<a href="/prompts/long-take/">Long-Take Prompts</a>
+<a href="/prompts/social-media/">Social Media Prompts</a>
+<a href="/prompts/short-drama/">Short Drama Prompts</a>
+<a href="/prompts/talking-head/">Talking-Head Prompts</a>
+<a href="/prompts/real-estate/">Real Estate Prompts</a>
+<a href="/templates/">Prompt Templates</a>
+</div>
+<div>
+<h4>Use Cases, Guides &amp; Blog</h4>
+<a href="/use-cases/">All Use Cases</a>
+<a href="/use-cases/ecommerce-ads/">Ecommerce Ads</a>
+<a href="/use-cases/music-videos/">Music Videos</a>
+<a href="/use-cases/social-media-content/">Social Media Content</a>
+<a href="/use-cases/short-drama/">Short Drama</a>
+<a href="/use-cases/education/">Education &amp; Explainers</a>
+<a href="/use-cases/real-estate-tours/">Real Estate Tours</a>
+<a href="/guides/">Guides</a>
+<a href="/guides/what-is-happywan/">What Is HappyWan AI</a>
+<a href="/guides/happywan-prompt-guide/">Prompt Guide</a>
+<a href="/blog/">Blog</a>
+</div>
+<div>
+<h4>Site &amp; Legal</h4>
+<a href="/">Home</a>
+<a href="/studio/">Open Studio</a>
+<a href="/account/">My Account &amp; Credits</a>
+<a href="/my-videos/">My Videos</a>
+<a href="/pricing/">Pricing</a>
+<a href="/ai-info/">AI Info</a>
+<a href="/contact/">Contact</a>
+<a href="mailto:support@happywangenerator.cc">support@happywangenerator.cc</a>
+<a href="/terms/">Terms of Service</a>
+<a href="/privacy/">Privacy Policy</a>
+<a href="/acceptable-use/">Acceptable Use Policy</a>
+</div>
+</div>
+<p class="disc">HappyWan Generator is an independent service and is not affiliated with Alibaba or the HappyWan team. HappyWan is a product of Alibaba; this site provides independent access, templates and guides for it.</p>
+<div class="fbottom"><span>© 2026 HappyWan Generator</span><span>45 seconds · one pass · native sound</span></div>
+</div></footer>
+<script>
+(function(){
+  var link=document.querySelector('nav.main a[href="/auth/google"]');
+  function apply(d){
+    if(link&&d&&d.user){
+      link.textContent=(d.user.name||d.user.email||'Account');
+      link.setAttribute('href','/account/');
+      if(d.user.picture){
+        var img=document.createElement('img');
+        img.src=d.user.picture; img.alt=''; img.width=22; img.height=22;
+        img.style.borderRadius='50%'; img.style.verticalAlign='-6px'; img.style.marginRight='7px';
+        link.prepend(img);
+      }
+    }
+    var so=document.getElementById('signedout'), si=document.getElementById('signedin');
+    if(so&&si&&d&&d.user){
+      so.style.display='none'; si.style.display='block';
+      var who=document.getElementById('who'), em=document.getElementById('email'), cr=document.getElementById('credits');
+      if(who) who.textContent=d.user.name?('Signed in as '+d.user.name):'Your account';
+      if(em) em.textContent=d.user.email||'';
+      if(cr) cr.textContent=d.credits;
+    }
+  }
+  function load(tries){
+    fetch('/api/me',{cache:'no-store'}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(apply).catch(function(){
+      if(tries>0) setTimeout(function(){ load(tries-1); },1400);
+    });
+  }
+  load(2);
+})();
+</script>
+
+</body>
+</html>
