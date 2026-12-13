@@ -1,0 +1,65 @@
+// Relay adapter — talks to Alexander's own relay (中转站), which hosts the
+// video models. Customers never leave happywangenerator.cc; this backend
+// submits and polls jobs server-side.
+//
+// Configuration (Pages env vars, set by Alexander / Muse in the dashboard):
+//   RELAY_BASE_URL  e.g. https://relay.example.com   (no trailing slash)
+//   RELAY_API_KEY   bearer key for the relay
+//
+// The request/response shape below follows the common OpenAI-compatible
+// video-generation pattern. If the relay's actual paths or field names
+// differ, adjust ONLY this file.
+
+export function relayConfigured(env) {
+  return Boolean(env.RELAY_BASE_URL && env.RELAY_API_KEY);
+}
+
+function relayHeaders(env) {
+  return {
+    "Content-Type": "application/json",
+    Authorization: `Bearer ${env.RELAY_API_KEY}`,
+  };
+}
+
+export async function relaySubmit(env, { model, prompt, duration, ...extra }) {
+  const res = await fetch(`${env.RELAY_BASE_URL}/v1/video/generations`, {
+    method: "POST",
+    headers: relayHeaders(env),
+    body: JSON.stringify({ model, prompt, duration, ...extra }),
+    signal: AbortSignal.timeout(60000),
+  });
+  const data = await res.json().catch(() => null);
+  if (!res.ok || !data) {
+    throw new Error(`relay submit failed: HTTP ${res.status} ${data ? JSON.stringify(data).slice(0, 160) : ""}`);
+  }
+  const id = data.id || data.task_id || (data.data && (data.data.id || data.data.task_id));
+  if (!id) throw new Error("relay submit: no job id in response");
+  return String(id);
+}
+
+export async function relayPoll(env, relayId) {
+  const res = await fetch(
+    `${env.RELAY_BASE_URL}/v1/video/generations/${encodeURIComponent(relayId)}`,
+    { headers: relayHeaders(env) }
+  );
+  const data = await res.json().catch(() => null);
+  if (!res.ok || !data) throw new Error(`relay poll failed: HTTP ${res.status}`);
+  const body = data.data && typeof data.data === "object" ? data.data : data;
+  const raw = String(body.status || body.state || "").toLowerCase();
+  let status = "running";
+  if (["succeeded", "success", "completed", "complete", "done"].includes(raw)) status = "succeeded";
+  else if (["failed", "failure", "error", "cancelled", "canceled"].includes(raw)) status = "failed";
+  else if (["queued", "pending", "submitted", "waiting"].includes(raw)) status = "queued";
+  let url =
+    (body.metadata && body.metadata.video_url) || body.video_url || body.result_url || body.url || body.output_url ||
+    (body.output && typeof body.output === "object" && !Array.isArray(body.output)
+      ? body.output.video_url || body.output.url || body.output.result_url
+      : null) ||
+    (Array.isArray(body.output) ? body.output[0] : null) || null;
+  if (!url) {
+    // Deep fallback: first https URL ending in .mp4/.mov anywhere in payload.
+    const m = JSON.stringify(data).replace(/\\//g, "/").match(/https?:\/\/[^" ]+(?:\.(?:mp4|mov)|mime_type=video)[^" ]*/i);
+    if (m) url = m[0];
+  }
+  return { status, url };
+}
