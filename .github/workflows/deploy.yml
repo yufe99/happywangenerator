@@ -1,0 +1,111 @@
+name: Check and deploy to Cloudflare Pages
+
+# Deploy the repository exactly as it is: check the checked-out tree first,
+# then publish the same tree (site root + functions/**) to Cloudflare Pages.
+# Nothing is built or rewritten; credentials come only from GitHub secrets.
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-pages-production
+  cancel-in-progress: false
+
+jobs:
+  check-and-deploy:
+    name: Check repository, then deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Check required site files are present
+        run: |
+          set -euo pipefail
+          for f in index.html robots.txt sitemap.xml llms.txt; do
+            if [ ! -s "$f" ]; then
+              echo "missing or empty: $f" >&2
+              exit 1
+            fi
+          done
+          if [ ! -d functions ]; then
+            echo "missing functions directory" >&2
+            exit 1
+          fi
+
+      - name: Check Pages Functions syntax
+        run: |
+          set -euo pipefail
+          tmp="$(mktemp --suffix=.mjs)"
+          count=0
+          while IFS= read -r file; do
+            cp "$file" "$tmp"
+            node --check "$tmp"
+            count=$((count + 1))
+          done < <(find functions -type f -name '*.js' | sort)
+          rm -f "$tmp"
+          echo "checked $count function file(s)"
+          if [ "$count" -eq 0 ]; then
+            echo "no Pages Functions found under functions/" >&2
+            exit 1
+          fi
+
+      - name: Check HTML pages are complete
+        run: |
+          set -euo pipefail
+          count=0
+          while IFS= read -r file; do
+            if ! grep -qi '<!DOCTYPE html' "$file"; then
+              echo "missing doctype: $file" >&2
+              exit 1
+            fi
+            if ! grep -qi '</html>' "$file"; then
+              echo "unclosed document: $file" >&2
+              exit 1
+            fi
+            count=$((count + 1))
+          done < <(find . -type f -name '*.html' -not -path './.git/*' | sort)
+          echo "checked $count HTML page(s)"
+          if [ "$count" -eq 0 ]; then
+            echo "no HTML pages found" >&2
+            exit 1
+          fi
+
+      - name: Check sitemap.xml is well-formed
+        run: python3 -c "import xml.etree.ElementTree as ET; ET.parse('sitemap.xml')"
+
+      - name: Verify deployment credentials are configured
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_PAGES_PROJECT: ${{ vars.CLOUDFLARE_PAGES_PROJECT }}
+        run: |
+          set -euo pipefail
+          : "${CLOUDFLARE_API_TOKEN:?CLOUDFLARE_API_TOKEN secret is not set}"
+          : "${CLOUDFLARE_ACCOUNT_ID:?CLOUDFLARE_ACCOUNT_ID secret is not set}"
+          : "${CLOUDFLARE_PAGES_PROJECT:?CLOUDFLARE_PAGES_PROJECT variable is not set}"
+
+      # Runs only after every check above has succeeded (steps stop on failure).
+      # "." is the checked-out repository root, so the site and functions/**
+      # are uploaded as-is; there is no build step.
+      - name: Deploy the checked-out repository to Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_PAGES_PROJECT: ${{ vars.CLOUDFLARE_PAGES_PROJECT }}
+        run: |
+          set -euo pipefail
+          npx --yes wrangler@3 pages deploy . \
+            --project-name="$CLOUDFLARE_PAGES_PROJECT" \
+            --branch=main
