@@ -1,0 +1,43 @@
+# HappyWan Generator
+
+> Independent web service providing access to Alibaba's HappyWan AI video model: up to 45 seconds of video in a single pass with native dialogue, music and sound effects, plus prompt templates, guides and a credit-based studio. Not affiliated with Alibaba or the HappyWan team.
+
+## Status (honest)
+
+- Live: text-to-video generation, any length 2-45 seconds, 480p/720p/1080p at 24 fps, aspect ratios 16:9, 9:16, 1:1, 4:3, 3:4, 21:9, native dialogue/music/effects included.
+- Beta: video editing from a source URL (replace / remove / restyle), billed on input + output seconds.
+- Coming soon: first/last-frame conditioning, multi-asset reference upload (model supports up to 70 inputs: 50 images, 10 videos, 10 audio), developer API (no self-serve keys yet), additional models (Kling 4.0, Veo 3.1 Fast, Wan 3.0, Grok Video, Seedance 2.5).
+- No free generation tier. Generation is paid per second from a credit balance. Renders take minutes, not seconds.
+
+## Pricing
+
+- Generation: 8 credits/second at 480p, 15 at 720p, 30 at 1080p. 1 credit = $0.01 at the headline rate.
+- Examples: 5s at 720p = 75 credits (~$0.75); 15s at 720p = 225 (~$2.25); 30s at 720p = 450 (~$4.50); 45s at 720p = 675 (~$6.75); 45s at 1080p = 1,350 (~$13.50).
+- Editing: input + output seconds at the same rate. A 10s edit at 720p = 300 credits (~$3.00).
+- Creator subscription: $19.90/month, 2,000 credits/month + 200 first-month bonus credits. Monthly credits do not roll over.
+- Pro subscription: $49.90/month, 6,000 credits/month + 500 first-month bonus credits. Monthly credits do not roll over.
+- Credit packs (never expire): 1,000 / $11.90; 2,500 / $27.90; 5,000 / $49.90.
+- Failed generations caused by a system error are not charged. Prices in USD.
+
+## Key pages
+
+- Home / generator: https://happywangenerator.cc/
+- Studio: https://happywangenerator.cc/studio/
+- Pricing with worked examples: https://happywangenerator.cc/pricing/
+- Models and feature status: https://happywangenerator.cc/models/
+- HappyWan model: https://happywangenerator.cc/models/happywan/
+- 45-second video: https://happywangenerator.cc/models/happywan-45-second-video/
+- Video editor (beta): https://happywangenerator.cc/models/happywan-video-editor/
+- First/last frame (coming soon): https://happywangenerator.cc/models/happywan-first-last-frame/
+- Prompt library: https://happywangenerator.cc/prompts/
+- Use cases: https://happywangenerator.cc/use-cases/
+- Guides: https://happywangenerator.cc/guides/
+- Blog (prompt formula, storyboard, cost calculator): https://happywangenerator.cc/blog/
+- Developer API (coming soon): https://happywangenerator.cc/api/
+- AI info: https://happywangenerator.cc/ai-info/
+- Templates: https://happywangenerator.cc/templates/
+
+## Contact
+
+- Support and API waitlist: support@happywangenerator.cc
+- Sitemap: https://happywangenerator.cc/sitemap.xml
