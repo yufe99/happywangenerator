@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HappyWan Video Editing Guide — Replace, Remove, Restyle, Extend</title>
+<meta name="description" content="How HappyWan video editing works: delta-first edit instructions, what stays locked, extend returning only the new segment, input-plus-output billing and our studio pricing.">
+<link rel="canonical" href="https://happywangenerator.cc/guides/happywan-video-editing/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="HappyWan Video Editing Guide — Replace, Remove, Restyle, Extend">
+<meta property="og:description" content="How HappyWan video editing works: delta-first edit instructions, what stays locked, extend returning only the new segment, input-plus-output billing and our studio pricing.">
+<meta property="og:url" content="https://happywangenerator.cc/guides/happywan-video-editing/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#121212;--bg2:#0a0a0a;--panel:#1d1d1d;--panel2:#232326;--line:#343434;--line2:#2c2c2c;--txt:#e8e8e8;--mut:#adadad;--faint:#7e7e7e;--acc:#794cff;--acc2:#b2a5ff;--grad:linear-gradient(114deg,#6855ff 0%,#bb76ff 46%,#ff9051 100%)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:"Instrument Sans","PingFang SC","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.65;font-size:16px}
+a{color:var(--acc2);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:840px;margin:0 auto;padding:0 20px}
+.wrap.wide{max-width:1060px}
+.promo{background:var(--grad);color:#fff;text-align:center;font-size:14px;font-weight:600;padding:9px 16px}
+.promo a{color:#fff;text-decoration:underline}
+header.site{position:sticky;top:0;z-index:20;background:rgba(10,10,10,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line2)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:13px;padding-bottom:13px;max-width:1060px}
+.logo{font-weight:800;font-size:19px;color:#fff;letter-spacing:-.2px}
+.logo span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo:hover{text-decoration:none}
+nav.main{display:flex;align-items:center;gap:6px}
+nav.main a{color:var(--mut);font-size:15px;padding:7px 12px;border-radius:999px}
+nav.main a:hover{color:#fff;background:#262626;text-decoration:none}
+nav.main a.cta{background:#fff;color:#111;font-weight:700;margin-left:8px;padding:8px 18px}
+nav.main a.cta:hover{background:#e8e8e8;color:#111}
+.btn{display:inline-block;background:var(--acc);color:#fff;font-weight:700;padding:12px 26px;border-radius:999px;border:1px solid var(--acc);cursor:pointer;font-size:16px}
+.btn:hover{background:#8a63ff;text-decoration:none}
+.btn.grad{background:var(--grad);border:none}
+.btn.ghost{background:var(--panel2);color:var(--txt);border:1px solid var(--line)}
+.btn.ghost:hover{background:#2c2c2c;text-decoration:none}
+.card{background:var(--panel);border:1px solid var(--line2);border-radius:16px;padding:28px;margin:20px 0}
+.hero{text-align:center;padding:64px 0 8px;position:relative}
+.hero::before{content:"";position:absolute;inset:-30px -200px auto;height:480px;background-image:radial-gradient(circle,#333 1.1px,transparent 1.3px);background-size:22px 22px;-webkit-mask-image:radial-gradient(ellipse 70% 90% at 50% 40%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse 70% 90% at 50% 40%,#000 30%,transparent 75%);pointer-events:none}
+.hero>*{position:relative}
+.hero h1{font-size:52px;line-height:1.12;letter-spacing:-1px;font-weight:800}
+.hero h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.sub{font-size:19px;color:var(--mut);max-width:640px;margin:18px auto 0}
+h1{font-size:36px;line-height:1.2;letter-spacing:-.5px;margin:34px 0 12px}
+h2{font-size:26px;line-height:1.25;margin-bottom:10px;letter-spacing:-.3px}
+h3{font-size:17px;margin-bottom:6px}
+p.lede{color:var(--mut)}
+.tag{display:inline-block;background:#262626;color:var(--acc2);border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:13px;font-weight:600;margin-bottom:16px}
+.genbox{background:#1e1e20;border:1px solid var(--line2);border-radius:22px;padding:18px;margin:30px auto 0;max-width:860px;text-align:left;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.genbox .top{display:flex;gap:14px}
+.genbox .up{flex:0 0 auto;width:64px;height:64px;border-radius:14px;background:#2a2a2e;color:var(--mut);font-size:30px;font-weight:300;display:flex;align-items:center;justify-content:center}
+.genbox textarea{flex:1;width:100%;border:none;outline:none;background:transparent;color:var(--txt);font:inherit;font-size:15.5px;min-height:64px;resize:vertical}
+.genbox textarea::placeholder{color:#71717a}
+.genbox .bar{display:flex;align-items:center;gap:8px;margin-top:14px;flex-wrap:wrap}
+.chip{font-size:13px;color:var(--mut);background:#26262a;border:1px solid var(--line2);padding:5px 12px;border-radius:999px}
+.chip b{color:var(--txt);font-weight:600}
+.gobtn{margin-left:auto;width:46px;height:46px;border-radius:13px;background:var(--grad);color:#fff;font-size:21px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.gobtn:hover{text-decoration:none;filter:brightness(1.1)}
+.hint{font-size:13.5px;color:var(--faint);margin-top:12px;text-align:center}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0}
+.stat{background:var(--panel);border:1px solid var(--line2);border-radius:16px;padding:24px 18px;text-align:center}
+.stat b{display:block;font-size:52px;line-height:1;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-1px}
+.stat span{display:block;margin-top:8px;color:var(--mut);font-size:14.5px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.grid .cell{border:1px solid var(--line2);border-radius:14px;padding:20px;background:var(--panel2)}
+.grid .cell p{font-size:15px;color:var(--mut)}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px}
+th,td{border:1px solid var(--line2);padding:11px 13px;text-align:left}
+th{background:#26262a;color:var(--txt)}
+td{color:var(--mut)}
+td strong{color:var(--txt)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+ol.steps,ul.steps{margin:10px 0 0 20px;color:var(--mut)}
+ol.steps li,ul.steps li{margin-bottom:10px}
+ol.steps strong,ul.steps strong{color:var(--txt)}
+main ul,main ol{color:var(--mut)}
+main li strong{color:var(--txt)}
+.faq details{border:1px solid var(--line2);border-radius:12px;padding:15px 19px;margin-bottom:10px;background:var(--panel2)}
+.faq summary{font-weight:700;cursor:pointer;color:var(--txt)}
+.faq p{margin-top:8px;color:var(--mut);font-size:15px}
+.models{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.mcard{border:1px solid var(--line2);border-radius:16px;overflow:hidden;background:var(--panel2)}
+.mcard .cover{height:88px}
+.mcard .inner{padding:16px 18px 18px}
+.mcard h3{margin-bottom:4px}
+.mcard p{font-size:14px;color:var(--mut)}
+.badge{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 10px;margin-bottom:8px}
+.badge.live{background:var(--grad);color:#fff}
+.badge.soon{background:#2c2c2c;color:var(--faint);border:1px solid var(--line)}
+.mcard.dim{opacity:.75}
+.use{color:var(--acc2);font-weight:600;font-size:14px;margin-bottom:10px}
+.meta{color:var(--faint);font-size:13.5px}
+.mail{font-size:19px;font-weight:700}
+.row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;align-items:center}
+footer.site{border-top:1px solid var(--line2);background:var(--bg2);margin-top:44px}
+footer.site .wrap{max-width:1060px;padding-top:38px;padding-bottom:30px}
+.hub{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1fr;gap:24px}
+.hub h4{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--faint);margin-bottom:12px}
+.hub a{display:block;color:var(--mut);font-size:14.5px;padding:3px 0}
+.hub a:hover{color:#fff;text-decoration:none}
+.hub .soon{display:block;color:#5b5b5b;font-size:14.5px;padding:3px 0}
+.hub .soon i{font-style:normal;font-size:11px;border:1px solid var(--line);border-radius:999px;padding:1px 7px;margin-left:6px;color:var(--faint)}
+.hub .brand p{color:var(--faint);font-size:14px;margin-top:10px;max-width:260px}
+.fbottom{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:1px solid var(--line2);margin-top:30px;padding-top:18px;font-size:13.5px;color:var(--faint)}
+.disc{margin-top:16px;font-size:13px;color:var(--faint)}
+code{background:#26262a;border:1px solid var(--line2);border-radius:6px;padding:1px 6px;font-size:.92em}
+pre{background:#17171a;border:1px solid var(--line2);border-radius:12px;padding:16px;overflow:auto}
+pre code{background:none;border:none;padding:0}
+@media(max-width:760px){.hero h1{font-size:36px}.stats{grid-template-columns:1fr 1fr 1fr;gap:8px}.stat b{font-size:34px}.grid,.models{grid-template-columns:1fr}.hub{grid-template-columns:1fr 1fr}nav.main a{padding:7px 8px;font-size:14px}}
+</style>
+</head>
+<body>
+<div class="promo">480p from <b>8 credits/second</b> — a 5-second clip is 40 credits. <a href="/studio/">Open the studio</a></div>
+<header class="site"><div class="wrap">
+<a class="logo" href="/">HappyWan<span>Generator</span></a>
+<nav class="main">
+<a href="/templates/">Templates</a>
+<a href="/guides/happywan-prompt-guide/">Prompt Guide</a>
+<a href="/my-videos/">My Videos</a>
+<a href="/pricing/">Pricing</a>
+<a href="/auth/google">Log in</a>
+<a class="cta" href="/studio/">Open Studio</a>
+</nav>
+</div></header>
+
+<main class="wrap">
+
+<div class="card"><h1>HappyWan Video Editing Guide</h1>
+<p class="lede">Most of a take is right and one thing is wrong — a background, an outfit, a sign, the weather. Regenerating from scratch throws away the performance you liked. HappyWan's edit mode takes your existing clip plus one instruction and returns the same clip with that change applied. Our studio exposes it as <strong>Edit video (Beta)</strong>.</p>
+<p class="row"><a class="btn" href="/studio/?mode=edit">Edit a video</a><a class="btn ghost" href="/guides/happywan-prompt-guide/">Prompt guide</a></p></div>
+
+<div class="card"><h2>Write the delta first</h2>
+<p>An edit prompt has two halves: what changes, and what must stay locked. Lead with a plain verb:</p>
+<div class="grid">
+<div class="cell"><h3>Replace</h3><p>Swap one element for another: a person, product, outfit or prop. Name the replacement's key traits, then lock gestures, lip movement, speech and framing.</p></div>
+<div class="cell"><h3>Remove</h3><p>Take an object or person out and say what fills the space — the wall, pavement or crowd behind it — so the model does not invent a new scene.</p></div>
+<div class="cell"><h3>Change</h3><p>Alter a property in place: colour, material, time of day, weather, signage text. Small, well-scoped changes land most reliably.</p></div>
+<div class="cell"><h3>Restyle</h3><p>Convert the look of the whole clip or one segment — watercolour, clay, night-for-day — while keeping motion and camera work.</p></div>
+</div>
+<pre>Replace the red jacket with a dark green raincoat. Keep her gestures, lip movements, speech, the camera framing and the rainy street exactly the same.</pre>
+<p>You can pin an edit to a place in the clip by time ("from 0:04 to 0:07"), by shot ("in Shot 2") or by event ("when she opens the door"), and combine several edits in one request. Reference images can supply the replacement's appearance; reference audio can supply a new voice or line.</p></div>
+
+<div class="card"><h2>The rules underneath</h2>
+<ul class="steps">
+<li><strong>Length follows the source.</strong> Editing keeps the original duration (the output can land a fraction of a second shorter), so there is no duration to choose — the model is told to match the input.</li>
+<li><strong>Frame follows the source.</strong> Aspect ratio is adaptive: the edit inherits your clip's framing rather than imposing a new one.</li>
+<li><strong>Billing counts input plus output.</strong> A 10-second 720p edit is billed as 20 seconds of work: 20 × 15 = <strong>300 credits</strong> in our studio. The same arithmetic applies at 480p (8 credits/second) and 1080p (30 credits/second).</li>
+<li><strong>Edits take longer.</strong> Expect roughly one-and-a-half to two times the wait of a comparable fresh generation.</li>
+</ul></div>
+
+<div class="card"><h2>Edit vs extend vs regenerate</h2>
+<table><tr><th>Route</th><th>Use it when</th><th>What you get back</th></tr>
+<tr><td><strong>Edit</strong></td><td>Most of the clip is right; one element, segment or the style is wrong</td><td>A full-length revised clip</td></tr>
+<tr><td><strong>Extend</strong></td><td>The shot works but ends too early</td><td><strong>Only the newly generated segment</strong> — you join it to the original in your editor; billing still counts input plus new seconds</td></tr>
+<tr><td><strong>Regenerate</strong></td><td>The concept, casting or camera work is wrong throughout</td><td>A fresh clip; draft at 480p first</td></tr></table>
+<p>Extension accepts video input only — no reference images or audio alongside — and can add footage before, after, or on both sides of the source. For a one-direction extension the returned file is just the added piece, which surprises people; budget the join into your workflow.</p></div>
+
+<div class="card"><h2>Practical tips</h2>
+<ul class="steps">
+<li>One clear change per request beats five vague ones. If two changes interact, describe both and what stays locked between them.</li>
+<li>Describe the source as it actually looks. Instructions that contradict the footage ("change the blue car" when the car is red) confuse the edit.</li>
+<li>Keep dialogue edits short and quoted, with the speaker visible; audio-only changes (new line, new music) are a supported edit type.</li>
+<li>Download finished videos promptly and keep your own copy — result links are retained for a limited window.</li>
+</ul>
+<p class="row"><a class="btn" href="/studio/?mode=edit">Open Edit mode</a><a class="btn ghost" href="/pricing/">See pricing</a></p></div>
+
+</main>
+<footer class="site"><div class="wrap">
+<div class="hub">
+<div class="brand">
+<a class="logo" href="/">HappyWan<span>Generator</span></a>
+<p>45-second AI videos in a single pass — with native dialogue, music and sound. 480p from 8 credits/second.</p>
+</div>
+<div>
+<h4>Models &amp; Features</h4>
+<a href="/models/">All Models &amp; Features</a>
+<a href="/models/happywan/">HappyWan Model</a>
+<a href="/models/happywan-45-second-video/">45-Second Video</a>
+<a href="/models/happywan-video-editor/">Video Editor (Beta)</a>
+<a href="/models/happywan-first-last-frame/">First / Last Frame</a>
+<a href="/api/">Developer API</a>
+<span class="soon">Kling 4.0<i>Soon</i></span>
+<span class="soon">Veo 3.1 Fast<i>Soon</i></span>
+<span class="soon">Wan 3.0<i>Soon</i></span>
+<span class="soon">Grok Video<i>Soon</i></span>
+<span class="soon">Seedance 2.5<i>Soon</i></span>
+</div>
+<div>
+<h4>Prompts</h4>
+<a href="/prompts/">Prompt Library</a>
+<a href="/prompts/product-video/">Product Video Prompts</a>
+<a href="/prompts/dialogue/">Dialogue Prompts</a>
+<a href="/prompts/anime/">Anime Prompts</a>
+<a href="/prompts/long-take/">Long-Take Prompts</a>
+<a href="/prompts/social-media/">Social Media Prompts</a>
+<a href="/prompts/short-drama/">Short Drama Prompts</a>
+<a href="/prompts/talking-head/">Talking-Head Prompts</a>
+<a href="/prompts/real-estate/">Real Estate Prompts</a>
+<a href="/templates/">Prompt Templates</a>
+</div>
+<div>
+<h4>Use Cases, Guides &amp; Blog</h4>
+<a href="/use-cases/">All Use Cases</a>
+<a href="/use-cases/ecommerce-ads/">Ecommerce Ads</a>
+<a href="/use-cases/music-videos/">Music Videos</a>
+<a href="/use-cases/social-media-content/">Social Media Content</a>
+<a href="/use-cases/short-drama/">Short Drama</a>
+<a href="/use-cases/education/">Education &amp; Explainers</a>
+<a href="/use-cases/real-estate-tours/">Real Estate Tours</a>
+<a href="/guides/">Guides</a>
+<a href="/guides/what-is-happywan/">What Is HappyWan AI</a>
+<a href="/guides/happywan-prompt-guide/">Prompt Guide</a>
+<a href="/blog/">Blog</a>
+</div>
+<div>
+<h4>Site &amp; Legal</h4>
+<a href="/">Home</a>
+<a href="/studio/">Open Studio</a>
+<a href="/account/">My Account &amp; Credits</a>
+<a href="/my-videos/">My Videos</a>
+<a href="/pricing/">Pricing</a>
+<a href="/ai-info/">AI Info</a>
+<a href="/contact/">Contact</a>
+<a href="mailto:support@happywangenerator.cc">support@happywangenerator.cc</a>
+<a href="/terms/">Terms of Service</a>
+<a href="/privacy/">Privacy Policy</a>
+<a href="/acceptable-use/">Acceptable Use Policy</a>
+</div>
+</div>
+<p class="disc">HappyWan Generator is an independent service and is not affiliated with Alibaba or the HappyWan team. HappyWan is a product of Alibaba; this site provides independent access, templates and guides for it.</p>
+<div class="fbottom"><span>© 2026 HappyWan Generator</span><span>45 seconds · one pass · native sound</span></div>
+</div></footer>
+
+<script>
+(function(){
+  var link=document.querySelector('nav.main a[href="/auth/google"]');
+  function apply(d){
+    if(link&&d&&d.user){
+      link.textContent=(d.user.name||d.user.email||'Account');
+      link.setAttribute('href','/account/');
+      if(d.user.picture){
+        var img=document.createElement('img');
+        img.src=d.user.picture; img.alt=''; img.width=22; img.height=22;
+        img.style.borderRadius='50%'; img.style.verticalAlign='-6px'; img.style.marginRight='7px';
+        link.prepend(img);
+      }
+    }
+    var so=document.getElementById('signedout'), si=document.getElementById('signedin');
+    if(so&&si&&d&&d.user){
+      so.style.display='none'; si.style.display='block';
+      var who=document.getElementById('who'), em=document.getElementById('email'), cr=document.getElementById('credits');
+      if(who) who.textContent=d.user.name?('Signed in as '+d.user.name):'Your account';
+      if(em) em.textContent=d.user.email||'';
+      if(cr) cr.textContent=d.credits;
+    }
+  }
+  function load(tries){
+    fetch('/api/me',{cache:'no-store'}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(apply).catch(function(){
+      if(tries>0) setTimeout(function(){ load(tries-1); },1400);
+    });
+  }
+  load(2);
+})();
+</script>
+</body>
+</html>
