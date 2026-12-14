@@ -145,7 +145,7 @@ pre code{background:none;border:none;padding:0}
 <li><strong>Shots.</strong> Numbered, timed blocks. Each shot carries one action, one camera evolution and one sound cue.</li>
 </ol>
 <pre>Shot 1 (0:00-0:08): ... Shot 2 (0:08-0:20): ... Shot 3 (0:20-0:30): ...</pre>
-<p>Match beats to seconds: a 5-to-8-second clip holds one gesture; 15 to 45 seconds holds two or three chained beats in one location. One camera move per shot — a slow push-in <em>or</em> a tracking move, not both. Keep one location and one lighting state per generation; rapid multi-location cutting is where long single-pass renders drift.</p></div>
+<p>Match beats to seconds: a 5-to-8-second clip holds one gesture; 15 to 45 seconds holds two or three chained beats in one location. One camera move per shot — a slow push-in <em>or</em> a tracking move, not both. Keep one location and one lighting state per generation; rapid multi-location cutting is where long single-pass renders drift. Our explainer on <a href="/guides/what-is-happywan/">what HappyWan AI is</a> covers the 45-second single pass behind that behaviour.</p></div>
 
 <div class="card"><h2>Reference assets: @Image1, @Video1, @Audio1</h2>
 <p>HappyWan accepts up to 70 reference inputs in one task — 50 images, 10 videos and 10 audio clips. Each type is numbered separately in upload order, and you address them in the prompt as <code>@Image1</code>, <code>@Video1</code>, <code>@Audio1</code>. The numbering only works if you also state each asset's job:</p>
