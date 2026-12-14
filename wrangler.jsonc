@@ -1,0 +1,21 @@
+{
+  // happywangenerator — Cloudflare Pages project configuration.
+  //
+  // The Pages project (happywangenerator; production branch main;
+  // production host https://happywangenerator.cc) is preserved exactly
+  // as it is. This file only adds the D1 binding the site's events
+  // endpoint (functions/api/_site/events.ts) reads as `DB`.
+  //
+  // database_id is the placeholder the deploy agent resolves to the
+  // real database named "happywangenerator-events" in the owner's
+  // Cloudflare account (finding it first, else creating it). The
+  // binding is required: never remove it to get a deploy through.
+  "name": "happywangenerator",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "happywangenerator-events",
+      "database_id": "00000000-0000-0000-0000-000000000000"
+    }
+  ]
+}
