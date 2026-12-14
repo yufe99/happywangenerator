@@ -11,8 +11,8 @@
 // submission (the Pages router answers 405). The four Worker-owned
 // funnel names are refused with a 400 and stored nothing — a payment
 // the page reported is no payment.
-import { json } from "../_shared.js";
-import { recordSiteEvent, validateSiteEvent } from "../_site-events.js";
+import { json } from "../../_shared.js";
+import { recordSiteEvent, validateSiteEvent } from "../../_site-events.js";
 
 export async function onRequestPost({ request, env }) {
   let body;
