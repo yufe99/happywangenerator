@@ -112,7 +112,7 @@ pre code{background:none;border:none;padding:0}
 </style>
 </head>
 <body>
-<div class="promo">480p from <b>8 credits/second</b> — a 5-second clip is 40 credits. <a href="/studio/">Open the studio</a></div>
+<div class="promo">See current generation rates and credits in the studio. <a href="/pricing/">View pricing</a></div>
 <header class="site"><div class="wrap">
 <a class="logo" href="/">HappyWan<span>Generator</span></a>
 <nav class="main">
@@ -135,32 +135,75 @@ pre code{background:none;border:none;padding:0}
 <div class="stat"><b>1080p</b><span>top resolution, with 720p and 480p drafting tiers</span></div>
 </div></div>
 
-<div class="card"><h2>Four routes in</h2>
-<div class="grid">
-<div class="cell"><h3>Text to video</h3><p>A structured prompt alone — overview, setup, timed shots — for scenes up to 45 seconds with synced sound.</p></div>
-<div class="cell"><h3>Frame conditioning</h3><p>First frame, last frame only, or first + last bridging. Prompt only the motion and camera travel; the frame supplies the look.</p></div>
-<div class="cell"><h3>Reference generation</h3><p>Lock character appearance, scene, motion, camera work and voice from attached assets, addressed as @Image1, @Video1, @Audio1.</p></div>
-<div class="cell"><h3>Edit &amp; extend</h3><p>Replace, remove or restyle part of an existing clip, or generate a continuation segment. See the <a href="/guides/happywan-video-editing/">editing guide</a>.</p></div>
-</div></div>
+<section class="card">
+<h2>1. What is the HappyWan AI video model?</h2>
+<p class="lede">HappyWan AI is Alibaba's video model for generating a complete short scene in one request. The happywan model can work from text, a first or last frame, or reference assets, and can also edit or extend an existing clip. That makes it the <a href="/guides/what-is-happywan/">happywan ai video model</a> behind this site's generator rather than a tool limited to one-shot clips.</p>
+<p>Dialogue, music, ambience and sound effects are generated with the picture. A single structured prompt can describe the action, shots, camera movement and spoken lines, avoiding the need to create several clips and stitch them afterward.</p>
+</section>
 
-<div class="card"><h2>Specifications</h2>
-<table><tr><th>Item</th><th>Specification</th></tr>
-<tr><td>Duration</td><td>2–45 seconds (integer), or model-chosen; edits follow source length</td></tr>
-<tr><td>Resolution / frame rate</td><td>480p, 720p, 1080p at 24 fps; MP4 or MOV</td></tr>
-<tr><td>Aspect ratios</td><td>adaptive, 21:9, 16:9, 4:3, 1:1, 3:4, 9:16</td></tr>
-<tr><td>Reference limits</td><td>50 images, 10 videos (≤45s total), 10 audio (≤45s total)</td></tr>
-<tr><td>Prompt</td><td>Up to 25,000 characters, English and Chinese; no seed, no prompt auto-expansion</td></tr>
-<tr><td>Audio</td><td>Native dialogue, effects, ambience and music, included in the per-second price</td></tr>
-<tr><td>Our pricing</td><td>8 / 15 / 30 credits per second at 480p / 720p / 1080p — see <a href="/pricing/">pricing</a></td></tr></table>
-<p>Honest boundaries: small dense text and UI screens can warp, as with all diffusion video models; frame conditioning guides toward your image rather than guaranteeing identical pixels; and long renders take minutes, so treat generation as a background job. In our studio today, text generation and editing are live while multi-asset reference upload is being connected.</p>
-<p class="row"><a class="btn" href="/studio/">Generate with HappyWan</a><a class="btn ghost" href="/api/">Developer API</a></p></div>
+<section class="card">
+<h2>2. Duration and aspect-ratio options</h2>
+<p class="lede">Choose any whole-second duration from <strong>2 to 45 seconds</strong>. The happywan 45 second option is the maximum, not a required default; shorter ads, social posts and short-drama beats can use the same model without padding the scene.</p>
+<table>
+<tr><th>Setting</th><th>Available options</th><th>How to choose</th></tr>
+<tr><td>Duration</td><td>2–45 seconds, in whole seconds</td><td>Pick the time needed for the complete beat, including its beginning and ending.</td></tr>
+<tr><td>Aspect ratio</td><td>21:9, 16:9, 4:3, 1:1, 3:4, 9:16</td><td>Use landscape for presentations and YouTube, vertical for short-form social video, or square for flexible feed placement.</td></tr>
+<tr><td>Frame rate</td><td>24 fps</td><td>The model generates motion at 24 fps.</td></tr>
+</table>
+</section>
+
+<section class="card">
+<h2>3. Resolution options and when to use each tier</h2>
+<p class="lede">HappyWan supports <strong>480p, 720p and 1080p</strong>. The resolution changes the output quality and rendering workload, so choose according to where the finished video will be viewed.</p>
+<div class="grid">
+<div class="cell"><h3>480p</h3><p>Best for quick concept drafts, internal reviews and inexpensive test renders before committing to a final version.</p></div>
+<div class="cell"><h3>720p</h3><p>A practical middle ground for web playback, social media and presentations where the video needs to look clear without using the highest rendering tier.</p></div>
+<div class="cell"><h3>1080p</h3><p>Use the highest tier for final delivery, larger-screen viewing and finished campaign assets where detail and presentation matter most.</p></div>
+</div>
+<p>Current generation rates are calculated from the site's pricing agreement and are shown in the <a href="/pricing/">pricing page</a> and studio, rather than fixed on this model page.</p>
+</section>
+
+<section class="card">
+<h2>4. How to use reference inputs and their limits</h2>
+<p class="lede">Reference inputs give the model concrete material for characters, products, locations, motion, camera style or sound. Add the files that directly support the scene and refer to them in the prompt as <code>@Image1</code>, <code>@Video1</code> and <code>@Audio1</code>.</p>
+<table>
+<tr><th>Reference type</th><th>Maximum</th><th>Useful for</th></tr>
+<tr><td>Images</td><td>50</td><td>Product views, character appearance, locations, props and visual style.</td></tr>
+<tr><td>Videos</td><td>10</td><td>Movement, camera language, performance and a visual guide for how a shot should behave.</td></tr>
+<tr><td>Audio</td><td>10</td><td>Voice, ambience, effects or a musical direction to guide the generated sound.</td></tr>
+</table>
+<p>These limits total 70 reference inputs. Reference video and audio each have a combined duration limit of 45 seconds. Keep the prompt explicit about which asset belongs to each shot, and check that every uploaded file has the rights needed for your intended use.</p>
+</section>
+
+<section class="card">
+<h2>5. Known limitations and unsuitable uses</h2>
+<ul class="steps">
+<li><strong>Small text and interfaces can warp.</strong> Dense captions, app screens, fine typography and exact product labels may be misspelled or distorted.</li>
+<li><strong>Frame guidance is not pixel-perfect control.</strong> A supplied first or last frame guides the result, but the model does not guarantee an identical frame in every output.</li>
+<li><strong>Long renders take time.</strong> A video with 45 seconds of motion and native sound can take several minutes, so treat generation as a background job.</li>
+<li><strong>Reference upload may not yet be available for every workflow.</strong> The current studio's text generation and editing modes are live while multi-asset reference upload is being connected; a noted reference is not yet sent or used by the current text-only generator.</li>
+<li><strong>It is not the right tool for exact motion control.</strong> If every pixel, line of dialogue or camera move must match a supplied specification, use conventional production or a specialized motion-control tool instead.</li>
+</ul>
+</section>
+
+<section class="card">
+<h2>6. Choose HappyWan in the studio</h2>
+<p class="lede">In the studio, select a HappyWan resolution, choose an aspect ratio, set a duration from 2–45 seconds, and write the prompt for the whole scene. The studio carries these settings into the HappyWan generation form and displays the current cost from the site's pricing agreement before submission.</p>
+<ol class="steps">
+<li><strong>Set the output</strong> — choose 480p, 720p or 1080p and the aspect ratio that matches the destination.</li>
+<li><strong>Set the duration</strong> — enter any whole-second length from 2 to 45 seconds.</li>
+<li><strong>Write the scene</strong> — describe the visual sequence, camera work, dialogue, music and effects, or start from the <a href="/templates/">HappyWan prompt templates</a>.</li>
+<li><strong>Review and generate</strong> — sign in if needed, confirm the live studio estimate, then submit the HappyWan job.</li>
+</ol>
+<p class="row"><a class="btn" href="/studio/">Generate with the HappyWan model</a><a class="btn ghost" href="/pricing/">See current pricing</a></p>
+</section>
 
 </main>
 <footer class="site"><div class="wrap">
 <div class="hub">
 <div class="brand">
 <a class="logo" href="/">HappyWan<span>Generator</span></a>
-<p>45-second AI videos in a single pass — with native dialogue, music and sound. 480p from 8 credits/second.</p>
+<p>45-second AI videos in a single pass — with native dialogue, music and sound.</p>
 </div>
 <div>
 <h4>Models &amp; Features</h4>
