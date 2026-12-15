@@ -128,31 +128,62 @@ pre code{background:none;border:none;padding:0}
 <main class="wrap">
 
 <div class="card"><h1>The HappyWan Model</h1>
-<p class="lede">HappyWan is Alibaba's all-in-one video model: text-to-video, first/last-frame animation, multi-asset reference generation, video editing and extension in a single model, generating up to 45 seconds in one pass at 24 fps with dialogue, music and effects synthesised alongside the picture.</p>
+<p class="lede">HappyWan is Alibaba's all-in-one video model: text-to-video, first/last-frame animation, multi-asset reference generation, video editing and extension in a single model, generating up to 45 seconds in one pass at 24 fps with dialogue, music and effects synthesised alongside the picture. This page explains the happywan model's practical limits and when it fits your workflow.</p>
 <div class="stats">
 <div class="stat"><b>45s</b><span>maximum single-pass length, any whole second from 2</span></div>
 <div class="stat"><b>70</b><span>reference inputs: 50 images, 10 videos, 10 audio</span></div>
 <div class="stat"><b>1080p</b><span>top resolution, with 720p and 480p drafting tiers</span></div>
 </div></div>
 
-<div class="card"><h2>Four routes in</h2>
-<div class="grid">
-<div class="cell"><h3>Text to video</h3><p>A structured prompt alone — overview, setup, timed shots — for scenes up to 45 seconds with synced sound.</p></div>
-<div class="cell"><h3>Frame conditioning</h3><p>First frame, last frame only, or first + last bridging. Prompt only the motion and camera travel; the frame supplies the look.</p></div>
-<div class="cell"><h3>Reference generation</h3><p>Lock character appearance, scene, motion, camera work and voice from attached assets, addressed as @Image1, @Video1, @Audio1.</p></div>
-<div class="cell"><h3>Edit &amp; extend</h3><p>Replace, remove or restyle part of an existing clip, or generate a continuation segment. See the <a href="/guides/happywan-video-editing/">editing guide</a>.</p></div>
-</div></div>
+<div class="card"><h2>HappyWan model at a glance</h2>
+<p>HappyWan is designed as a single creative engine for longer, sound-led clips rather than a collection of separate effects. It supports text-to-video, first and last frame conditioning, multi-asset references, editing and extension. Its main advantage is the combination: one model can plan a sequence, carry visual and audio references, and produce dialogue, music and sound effects in the same generation.</p>
+<p>For a new visitor, <a href="/guides/what-is-happywan/">what is HappyWan</a> is a useful background read. For the practical specifications, HappyWan is most compelling when a brief needs more than a short silent loop: it needs a coherent beat, a stable subject, or sound that belongs to the picture.</p>
+<ul class="steps">
+<li><strong>Create:</strong> text to video, first frame, last frame, or first + last frame.</li>
+<li><strong>Guide:</strong> up to 70 image, video and audio references.</li>
+<li><strong>Finish:</strong> native speech, ambience, music and effects.</li>
+<li><strong>Refine:</strong> replace, remove or restyle a selected part of an existing clip.</li>
+</ul></div>
 
-<div class="card"><h2>Specifications</h2>
-<table><tr><th>Item</th><th>Specification</th></tr>
-<tr><td>Duration</td><td>2–45 seconds (integer), or model-chosen; edits follow source length</td></tr>
-<tr><td>Resolution / frame rate</td><td>480p, 720p, 1080p at 24 fps; MP4 or MOV</td></tr>
-<tr><td>Aspect ratios</td><td>adaptive, 21:9, 16:9, 4:3, 1:1, 3:4, 9:16</td></tr>
-<tr><td>Reference limits</td><td>50 images, 10 videos (≤45s total), 10 audio (≤45s total)</td></tr>
-<tr><td>Prompt</td><td>Up to 25,000 characters, English and Chinese; no seed, no prompt auto-expansion</td></tr>
-<tr><td>Audio</td><td>Native dialogue, effects, ambience and music, included in the per-second price</td></tr>
-<tr><td>Our pricing</td><td>8 / 15 / 30 credits per second at 480p / 720p / 1080p — see <a href="/pricing/">pricing</a></td></tr></table>
-<p>Honest boundaries: small dense text and UI screens can warp, as with all diffusion video models; frame conditioning guides toward your image rather than guaranteeing identical pixels; and long renders take minutes, so treat generation as a background job. In our studio today, text generation and editing are live while multi-asset reference upload is being connected.</p>
+<div class="card"><h2>45-second single-pass generation</h2>
+<p>One HappyWan request can generate up to 45 seconds in a single pass. That means a complete short sequence can be planned with an opening, progression and ending rather than assembled from several unrelated clips. The available duration is 2–45 seconds in whole seconds, and the model may choose a length when the prompt does not specify one.</p>
+<p>Single-pass generation is most useful when the action and sound need to remain continuous. Describe the shot order and important timing in the prompt, and avoid asking for unrelated locations or sudden style changes. It is not a promise of perfect continuity: complex hands, small text, rapid collisions and crowded frames can still drift.</p></div>
+
+<div class="card"><h2>Reference inputs up to 70</h2>
+<p>HappyWan accepts up to 70 reference inputs in total: 50 images, 10 videos and 10 audio files. Referenced videos and audio can each total up to 45 seconds. Assets are addressed in the prompt with labels such as <code>@Image1</code>, <code>@Video1</code> and <code>@Audio1</code>, which lets you say which image should define a character, which video should supply motion, or which recording should guide the voice.</p>
+<p>Keep the reference list purposeful: upload only what the scene needs, name each asset clearly in the prompt, and test character or product consistency with a short clip before attempting a longer sequence. In this studio, multi-asset reference upload is still being connected, while text generation and editing are live; the model capability and the current interface status are not the same thing.</p></div>
+
+<div class="card"><h2>Native dialogue, music and sound effects</h2>
+<p>HappyWan generates audio with the image rather than requiring a separate soundtrack pass. The model can produce dialogue, music, ambience and sound effects, and can combine them with visible action. That makes it possible to storyboard voice and environmental sound in the same prompt.</p>
+<p>For reliable results, write the intended spoken line in the prompt, identify who speaks, describe the emotional delivery, and specify the sound palette separately from visual action. Native audio is not a guarantee of broadcast-ready dialogue: pronunciation, precise lip sync and exact music timing still depend on the prompt and scene complexity. Audio is included in the generation flow; current credit consumption is shown in the studio and on the <a href="/pricing/">pricing page</a>.</p></div>
+
+<div class="card"><h2>Resolution and duration options</h2>
+<p>Choose 480p or 720p for faster, lower-cost drafts and 1080p for the highest available output. HappyWan renders at 24 fps and supports adaptive, 21:9, 16:9, 4:3, 1:1, 3:4 and 9:16 aspect ratios. Output is available as MP4 or MOV. Duration options run from 2 to 45 seconds; edits follow the length of the source clip.</p>
+<p>Aspect ratio should follow the destination: 16:9 for landscape presentations, 9:16 for vertical social video and 1:1 for square feeds. For a first attempt, a short 480p or 720p test is usually a more efficient way to validate subject, camera and audio before rendering a longer final. The studio applies the current per-output-second rate; see <a href="/pricing/">pricing</a> for live plan and pack terms rather than relying on a fixed price quoted here.</p></div>
+
+<div class="card"><h2>How HappyWan compares with Kling 4.0, Veo 3.1, Wan 3.0, Grok Video, Seedance 2.5</h2>
+<p>Model comparisons are useful only when the task and access are comparable. HappyWan is available as the live generation model in this studio, while the other models named below are listed in the model catalogue as coming soon; their eventual tools, settings and service terms may differ. This comparison therefore describes the workflow HappyWan provides today, not a claim that it wins every benchmark.</p>
+<table><tr><th>Model</th><th>Compared with HappyWan</th></tr>
+<tr><td><strong>Kling 4.0</strong></td><td>Kling 4.0 is often approached for motion-focused generation. HappyWan instead emphasises a combined longer sequence with native dialogue, music and effects, plus references and part-clip editing in the same model.</td></tr>
+<tr><td><strong>Veo 3.1</strong></td><td>Veo 3.1 is known for high-fidelity audiovisual generation and precise prompt adherence. HappyWan makes up to 70 mixed reference inputs and 45-second single-pass production central to its workflow; 1080p is available, but the visual result should still be judged from actual generations.</td></tr>
+<tr><td><strong>Wan 3.0</strong></td><td>Wan 3.0 is closely related in ecosystem and often discussed for strong controllability. HappyWan is the product name and model experience exposed by this site, bundling generation, references, native audio, editing and extension in one workflow.</td></tr>
+<tr><td><strong>Grok Video</strong></td><td>Grok Video is associated with the broader Grok ecosystem and conversational creation. HappyWan is focused on the video pipeline itself: structured prompts, reusable media references, timed sequences and native soundtrack elements.</td></tr>
+<tr><td><strong>Seedance 2.5</strong></td><td>Seedance 2.5 is commonly evaluated for polished movement and audiovisual scenes. HappyWan's differentiators here are its concrete 45-second pass, 70-reference ceiling and built-in part-clip operations; these are workflow capabilities, not a blanket quality claim.</td></tr>
+</table>
+<p>Because Kling 4.0, Veo 3.1, Wan 3.0, Grok Video and Seedance 2.5 are not yet generation choices in this studio, there is no side-by-side preset, price or output comparison here. The <a href="/models/">models catalogue</a> tracks their current availability without turning roadmap entries into promises.</p></div>
+
+<div class="card"><h2>Where HappyWan is weaker</h2>
+<p>HappyWan is not the strongest choice for every kind of clip. It is weaker when the brief depends on exact, tiny on-screen typography or a perfectly static user interface; generative video can distort both. Frame conditioning guides motion toward a supplied image but does not guarantee pixel-identical preservation. Dense multi-subject interactions, fast physical collisions and exact continuity between long shots also remain difficult.</p>
+<p>The studio should also be considered in context: reference upload is still being connected, editing is a beta workflow, and a 45-second render takes longer than a short draft. If you need exact product geometry, legal copy, frame-perfect continuity or a fixed camera path, plan a normal 3D or live-action shoot and use AI for exploration rather than treating the result as deterministic.</p></div>
+
+<div class="card"><h2>Generate with HappyWan</h2>
+<p>The first step is to open the studio and describe one complete clip: subject, setting, action, camera, duration and sound. For a first test, start with a short scene at 480p or 720p, then review the subject, motion and audio before scaling up.</p>
+<ol class="steps">
+<li><strong>Open the generator:</strong> select HappyWan in the studio and write a concrete prompt such as “A ceramic travel mug rotates on a kitchen counter, soft morning window light, slow push-in, light acoustic soundtrack, 6 seconds.”</li>
+<li><strong>Set the output:</strong> choose the required aspect ratio, resolution and duration. If the clip needs a particular look, supply a permitted first frame or last frame when that entry is available.</li>
+<li><strong>Add references carefully:</strong> attach only relevant image, video or audio assets and address them by their labels, such as <code>@Image1</code> or <code>@Audio1</code>.</li>
+<li><strong>Review and refine:</strong> generate the draft, then use the existing edit workflow to replace, remove or restyle the portion that missed the brief.</li>
+</ol>
 <p class="row"><a class="btn" href="/studio/">Generate with HappyWan</a><a class="btn ghost" href="/api/">Developer API</a></p></div>
 
 </main>
