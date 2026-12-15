@@ -112,7 +112,7 @@ pre code{background:none;border:none;padding:0}
 </style>
 </head>
 <body>
-<div class="promo">480p from <b>8 credits/second</b> — a 5-second clip is 40 credits. <a href="/studio/">Open the studio</a></div>
+<div class="promo">Choose a template, fill in the parameters, and open your finished prompt in the studio. <a href="/studio/">Open the studio</a></div>
 <header class="site"><div class="wrap">
 <a class="logo" href="/">HappyWan<span>Generator</span></a>
 <nav class="main">
@@ -126,33 +126,94 @@ pre code{background:none;border:none;padding:0}
 
 <main class="wrap">
 <div class="card">
-<h1>HappyWan Prompt Templates</h1>
-<p class="lede">A 45-second video needs a 45-second prompt. Each template below is written in timed beats — opening, development, turn, payoff — with camera, light and sound specified. Copy one, swap in your subject and details, then open it in the generator. New to prompting? Read the <a href="/guides/happywan-ai-guide/">beginner's guide</a> first. The template library is included free with every generation.</p>
+<h1>HappyWan Template Guide</h1>
+<p class="lede">Use this guide to choose the right structure for your shot, replace the bracketed fields, and carry the finished prompt into the studio. These ai video templates are prompt scaffolds: the studio controls the output settings and displays the current package price.</p>
 </div>
 
 <div class="card">
-<h2>1. Short Drama Scene</h2>
-<p class="use">Use case: one complete dramatic beat for a short-drama episode or series teaser.</p>
+<h2>1. Template Selection: Choose by Finished Length and Scene</h2>
+<p class="lede">Choose a happywan template by the shape of the shot you need, then match the number of beats to the duration you will enter in the studio.</p>
+<table>
+<tr><th>What you are making</th><th>Template to start with</th><th>How to size it</th></tr>
+<tr><td>A quick product moment or social opening</td><td>Product Ad or Social Media Hook</td><td>Use one opening beat, one demonstration or reaction, and one close. Keep each timed section brief.</td></tr>
+<tr><td>A scene with a change in the story</td><td>Short Drama Scene</td><td>Give each beat one action and one camera move; divide the full duration into equal sections before replacing the times.</td></tr>
+<tr><td>A longer sequence</td><td>Any of the three templates</td><td>Add beats progressively, keeping each action, line, and sound cue simple enough to read at the intended pace.</td></tr>
+</table>
+<p class="lede" style="margin-top:14px"><strong>Parameter checklist:</strong> set the final duration first, convert it to timed sections, then set the aspect ratio for where the video will appear: 16:9 for landscape, 9:16 for vertical, 1:1 for square, and 21:9 for a wide cinematic frame.</p>
+</div>
+
+<div class="card">
+<h2>2. Product Ad Template: Parameters and Prompt Writing</h2>
+<p class="use">Use this product ad template when the product needs a clear visual introduction and a deliberate final impression.</p>
+<ol class="steps">
+<li><strong>Fill the product fields:</strong> replace <code>[product]</code> with the exact object, <code>[feature]</code> with one visible benefit, <code>[setting]</code> with the location and lighting, and <code>[audience]</code> with who the spot is for.</li>
+<li><strong>Choose the proof:</strong> write one observable action, such as a material close-up, a use demonstration, or a before-and-after detail. Avoid stacking several claims in the same beat.</li>
+<li><strong>Plan the beats:</strong> use the hook for the first moment, the feature and setting for the middle, and the product close-up for the end. Add times that fit the duration selected in the studio.</li>
+<li><strong>Write dialogue:</strong> quote one short line and name the speaker. Put the line inside the beat where the camera can see the product.</li>
+<li><strong>Describe sound:</strong> specify the music mood and one natural effect tied to the action, such as a lid click or pouring liquid.</li>
+</ol>
+<pre id="t2">[duration]-second product advertisement for [product]. [setting], [camera style]. 0–[start]s: Hook — show [product] and [feature] immediately. [start]–[middle]s: Demonstrate [specific visible use or proof] while a voiceover says: "[one benefit line]." [middle]–[end]s: End on a clear close-up of [product] in [setting]. Music: [mood]. Sound: [action-linked effect].</pre>
+<div class="row"><button class="btn ghost" data-copy="t2">Copy prompt</button><a class="btn" href="/studio/">Use this template</a></div>
+</div>
+
+<div class="card">
+<h2>3. Short Drama Scene Template: Storyboard and Dialogue Writing</h2>
+<p class="use">Use this template when the action needs a setup, a change and a clear ending beat.</p>
+<ol class="steps">
+<li><strong>Fill the character and place fields:</strong> replace <code>[character]</code>, <code>[location]</code>, <code>[time of day]</code>, and <code>[emotional goal]</code>.</li>
+<li><strong>Divide the storyboard:</strong> allocate one timed shot to setup, one to confrontation or discovery, and one to the reaction. Give each shot one camera move and one main action.</li>
+<li><strong>Write actionable dialogue:</strong> keep each line short, name the speaker, and make it clear what changes between shots.</li>
+<li><strong>Connect the sound:</strong> layer room tone or weather, one action sound, and a restrained music cue so each transition has an audio anchor.</li>
+<li><strong>End on a visible choice:</strong> replace <code>[ending image]</code> with a concrete object, gesture, or expression rather than a vague feeling.</li>
+</ol>
+<pre id="t1">[duration]-second [genre] short-drama scene in [location] at [time of day]. Character: [character and visible traits]. Shot 1 ([time range]): [setup action]; [camera move]. Shot 2 ([time range]): [conflict or discovery]; [camera move]. [character] says: "[short line]." Shot 3 ([time range]): [reaction and ending image]; [camera move]. Sound: [ambient layer], [action sound], [music direction].</pre>
+<div class="row"><button class="btn ghost" data-copy="t1">Copy prompt</button><a class="btn" href="/studio/">Use this template</a></div>
+</div>
+
+<div class="card">
+<h2>4. Social Media Hook Template: Make the First 3 Seconds Stop the Scroll</h2>
+<p class="use">Use this template when the first instant must interrupt a familiar pattern and make the viewer continue.</p>
+<ol class="steps">
+<li><strong>Fill the hook fields:</strong> replace <code>[unexpected action]</code>, <code>[subject]</code>, <code>[direct line]</code>, and <code>[reveal]</code>.</li>
+<li><strong>Write the opening:</strong> put the unexpected action in the first second, follow it with a close visual detail, and deliver the direct line during the first three seconds.</li>
+<li><strong>Plan the payoff:</strong> use the middle for a rapid demonstration and the end for the finished result or call to action.</li>
+<li><strong>Match the frame:</strong> use a vertical aspect ratio for mobile placements, keep the important face or product inside the center, and state the intended framing in the prompt.</li>
+<li><strong>Control the rhythm:</strong> request quick cuts, one whip pan or similar transition, and a sound cue at the reveal rather than listing constant camera motion.</li>
+</ol>
+<pre id="t3">[duration]-second vertical social media video, [platform]. 0–1s: Pattern interrupt — [subject] does [unexpected action]. 1–3s: Close-up of [visual detail]; [subject] says directly: "[direct line]." 3–[middle]s: [rapid demonstration]. [middle]–[end]s: Reveal [result] and end with [call to action]. Camera: [framing and transitions]. Sound: [sting], [action sound], [music beat].</pre>
+<div class="row"><button class="btn ghost" data-copy="t3">Copy prompt</button><a class="btn" href="/studio/">Use this template</a></div>
+</div>
+
+<div class="card">
+<h2>5. Modify the Template: Duration, Aspect Ratio and Reference Images</h2>
+<p class="lede">Change only the parts the new job needs. Keep the subject, action order, dialogue, sound cue, and ending consistent while adapting a scaffold.</p>
+<table>
+<tr><th>Change</th><th>What to edit in the prompt</th><th>What to set in the studio</th></tr>
+<tr><td>Duration</td><td>Recalculate every time range and shorten or expand the action in each beat.</td><td>Enter the new total duration and confirm the preset matches it.</td></tr>
+<tr><td>Aspect ratio</td><td>Revise framing terms such as vertical close-up, centered square composition, or wide cinematic frame.</td><td>Choose 16:9, 9:16, 1:1, 4:3, 3:4, or 21:9 as appropriate.</td></tr>
+<tr><td>Reference images</td><td>Name each reference role, such as product shape, character appearance, or location, and explain what must stay unchanged.</td><td>Add the reference in the studio when its upload control is available; do not imply it was attached if the interface reports otherwise.</td></tr>
+<tr><td>Style or light</td><td>Replace one clear visual direction and update any affected background or lighting detail.</td><td>Leave the output settings unchanged unless a resolution change is required.</td></tr>
+</table>
+<p class="lede" style="margin-top:14px"><strong>Useful editing pattern:</strong> write “keep [subject, wardrobe, framing, and action] unchanged” after the changed detail, and use positive instructions for the desired result.</p>
+</div>
+
+<div class="card">
+<h2>6. Open the Studio and Generate</h2>
+<p class="lede">Carry the completed prompt into the site's studio, verify the duration and aspect ratio, and start the generation from the same workflow.</p>
+<ol class="steps">
+<li><strong>Copy your prompt:</strong> select the template copy button after replacing every bracketed field and checking the time ranges.</li>
+<li><strong>Open the studio:</strong> use “Use this template” above or the button below to open <a href="/studio/">HappyWan Studio</a>.</li>
+<li><strong>Check the settings:</strong> confirm duration, aspect ratio, and any reference inputs. Use the studio's current pricing page for package and generation costs.</li>
+<li><strong>Generate:</strong> submit the prompt, wait for the job, and open the result from the studio when it is ready.</li>
+</ol>
+<div class="row"><a class="btn grad" href="/studio/">Open HappyWan Studio</a><a class="btn ghost" href="/pricing/">View current pricing</a></div>
+</div>
 <pre id="t1">A 45-second vertical short-drama scene, cinematic realism, evening light. 0–8s: A young woman in a red coat pushes open the door of a small flower shop, bell ringing, rain visible through the glass behind her; camera slowly pushes in. 8–20s: She walks to the counter, holding a faded photograph, and says to the elderly shopkeeper, nervously: "You knew my mother. Please — tell me the truth this time." 20–33s: Close on the shopkeeper's hands trembling as he takes the photograph; he turns away, opens a wooden drawer and takes out a sealed letter. Rain sounds, a clock ticking, low piano. 33–45s: He places the letter in her hands and says quietly: "She asked me to wait twenty years." Her eyes fill with tears; the camera pulls back slowly as the shop lights warm the window against the rain. End on the letter in her hands.</pre>
 <div class="row"><button class="btn ghost" data-copy="t1">Copy prompt</button><a class="btn" href="/studio/">Open in Generator</a></div>
 </div>
 
 <div class="card">
-<h2>2. Product Ad</h2>
-<p class="use">Use case: a complete 45-second spot — hook, demo, proof, call to action.</p>
-<pre id="t2">A 45-second product advertisement, bright and clean, shot like a premium commercial. Product: a matte-black insulated water bottle. 0–5s: Hook — the bottle drops in slow motion onto a gym bench and bounces without a dent; bold energy, quick zoom in. A voiceover says: "Dropped it. Still perfect." 5–20s: A hiker fills it from a mountain stream at sunrise, condensation beading on the surface; camera orbits the bottle as golden light catches the logo. 20–35s: Split moment — at noon on a hot rooftop the hiker drinks and ice cubes clink inside; close-up of ice still frozen after a full day, clean negative space left at the top of frame for titles added later. 35–45s: The bottle stands on a desk at sunset beside a laptop; the hiker, now in office clothes, takes a last cold sip and smiles. Voiceover: "One bottle. Ice all day. Yours for thirty-nine dollars." Upbeat acoustic music throughout, natural sound effects, warm colour grade.</pre>
-<div class="row"><button class="btn ghost" data-copy="t2">Copy prompt</button><a class="btn" href="/studio/">Open in Generator</a></div>
-</div>
-
-<div class="card">
-<h2>3. Social Media Hook</h2>
-<p class="use">Use case: a scroll-stopping vertical video for TikTok, Reels or Shorts.</p>
-<pre id="t3">A 45-second vertical social media video, fast energy, filmed like a top creator's post. 0–3s: Pattern interrupt — a chef freezes mid-motion, stares into the camera and says: "Stop cooking pasta the way the box tells you." Whip pan to the pot. 3–15s: Rapid, satisfying close-ups: salt poured into roaring boiling water, pasta fanned in, a cup of cloudy pasta water saved like treasure. Snappy whoosh sounds, trending-style upbeat beat. 15–32s: The chef tosses pasta in a glossy sauce, steam rising in backlight, and says: "This water is liquid gold. It makes the sauce silk." Cheese snowfalls in slow motion. 32–45s: He plates a perfect twirl, takes a bite, eyes wide, points at the camera: "Follow for the mistakes you're making every week." End frame holds on the dish, steam still rising.</pre>
-<div class="row"><button class="btn ghost" data-copy="t3">Copy prompt</button><a class="btn" href="/studio/">Open in Generator</a></div>
-</div>
-
-<div class="card">
-<h2>4. Talking-Head Script Video</h2>
+<h2>Additional Prompt Scaffold</h2>
 <p class="use">Use case: a presenter delivering your script — courses, explainers, announcements.</p>
 <pre id="t4">A 45-second talking-head video, professional and warm. A friendly presenter in her thirties, smart casual clothing, sits at a tidy desk in a bright home office, plants and soft daylight behind her, speaking directly to camera in a natural, confident tone. 0–8s: She smiles and says: "If your mornings feel chaotic, this two-minute habit will change them." 8–25s: She gestures lightly as she explains: "Before you touch your phone, write down the three things that would make today a success. Just three. Not thirty." Slight camera push-in for emphasis. 25–40s: She picks up a notebook, holds one written page toward the camera, handwriting kept soft and unreadable, and continues: "Your brain stops spinning when the day has a shape. Try it for one week." 40–45s: Warm closing smile: "I'll see you tomorrow — day one." Soft background music at low volume, clean room tone, realistic lip sync, short pauses between sentences, no subtitles or on-screen text.</pre>
 <div class="row"><button class="btn ghost" data-copy="t4">Copy prompt</button><a class="btn" href="/studio/">Open in Generator</a></div>
@@ -216,12 +277,7 @@ pre code{background:none;border:none;padding:0}
 </div>
 
 <div class="card">
-<h2>How these templates are written</h2>
-<p class="lede">Each template follows the model's documented structure: subject, scene and action first; numbered timed shots for longer pieces; one camera move per shot; dialogue in quotes with the speaker named (about two words per second); two or three concrete sound layers closing each shot; constraints stated positively ("no subtitles, locked-off tripod") because there is no negative-prompt field or seed. Reference assets are addressed as @Image1, @Video1 and @Audio1 with their jobs stated up front. Full reasoning in the <a href="/guides/happywan-prompt-guide/">prompt guide</a>; edit syntax in the <a href="/guides/happywan-video-editing/">editing guide</a>.</p>
-</div>
-
-<div class="card">
-<p class="lede">Want the reasoning behind these prompts? The <a href="/guides/happywan-ai-guide/">beginner's guide</a> explains the beat structure, reference inputs and dialogue writing step by step. Pricing is on the <a href="/pricing/">pricing page</a>.</p>
+<p class="lede">Need a more detailed explanation of beat structure and reference inputs? Read the <a href="/guides/happywan-prompt-guide/">prompt guide</a>. For the basics, see the <a href="/guides/happywan-ai-guide/">beginner's guide</a>.</p>
 </div>
 </main>
 
@@ -229,7 +285,7 @@ pre code{background:none;border:none;padding:0}
 <div class="hub">
 <div class="brand">
 <a class="logo" href="/">HappyWan<span>Generator</span></a>
-<p>45-second AI videos in a single pass — with native dialogue, music and sound. 480p from 8 credits/second.</p>
+<p>Template guides for building clear prompts and generating videos in the HappyWan studio.</p>
 </div>
 <div>
 <h4>Models &amp; Features</h4>
