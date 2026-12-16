@@ -126,7 +126,63 @@ pre code{background:none;border:none;padding:0}
 @media(max-width:760px){.hero h1{font-size:36px}.stats{grid-template-columns:1fr 1fr 1fr;gap:8px}.stat b{font-size:34px}.grid,.models{grid-template-columns:1fr}.hub{grid-template-columns:1fr 1fr}nav.main a{padding:7px 8px;font-size:14px}}
 </style>
 <meta name="waffo-verify" content="77f87662add8d47412d9919ecfb17125">
-<script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zsu0tbe8lq");</script><!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-YDZJGJDFE6"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-YDZJGJDFE6');</script></head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://plausible.shipsolo.io https://static.cloudflareinsights.com https://www.clarity.ms; connect-src 'self' https://www.googletagmanager.com https://plausible.shipsolo.io https://static.cloudflareinsights.com https://www.clarity.ms; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; base-uri 'self'; form-action 'self'">
+<script id="site_events">
+(function () {
+  var siteConfig = {
+    analyticsTags: {
+      ga4: 'G-YDZJGJDFE6',
+      cloudflare: '71aa155407984085b24342b0dccc1b5f',
+      plausible: { src: 'https://plausible.shipsolo.io/js/script.js', domain: 'happywangenerator.cc' }
+    },
+    privacy: { analytics: 'aggregate' }
+  };
+  if (location.hostname !== 'happywangenerator.cc') return;
+  var tags = siteConfig.analyticsTags || {};
+  var d = document;
+  function add(src, attrs) {
+    var s = d.createElement('script');
+    s.src = src;
+    s.async = true;
+    if (attrs) for (var k in attrs) s.setAttribute(k, attrs[k]);
+    d.head.appendChild(s);
+  }
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  gtag('js', new Date());
+  gtag('config', tags.ga4);
+  add('https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(tags.ga4));
+  if (tags.plausible && tags.plausible.src) add(tags.plausible.src, { 'data-domain': tags.plausible.domain });
+  if (tags.cloudflare) add('https://static.cloudflareinsights.com/beacon.min.js', { 'data-cf-beacon': JSON.stringify({ token: tags.cloudflare }) });
+  window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+  add('https://www.clarity.ms/tag/zsu0tbe8lq');
+  var privacy = siteConfig.privacy && siteConfig.privacy.analytics;
+  var dnt = navigator.doNotTrack === '1' || navigator.doNotTrack === 'true' ||
+    navigator.globalPrivacyControl === true || navigator.globalPrivacyControl === 'true';
+  if (privacy === 'none' || dnt) return;
+  function validShort(v) { return typeof v === 'string' && /^[a-z0-9][a-z0-9_.-]{0,39}$/.test(v); }
+  function utm(key) { var v = new URLSearchParams(location.search).get(key); return validShort(v) ? v : undefined; }
+  var nav = performance.getEntriesByType('navigation')[0];
+  var props = { entrance: !nav || nav.type !== 'reload' };
+  var referrerHost = '';
+  try {
+    if (document.referrer) {
+      var refHost = new URL(document.referrer).hostname;
+      referrerHost = refHost === location.hostname ? '' : refHost;
+    }
+  } catch (e) { referrerHost = ''; }
+  if (referrerHost) props.referrer_host = referrerHost;
+  ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function (key) {
+    var v = utm(key);
+    if (v) props[key] = v;
+  });
+  var payload = { name: 'page_view', path: location.pathname, props: props };
+  window.__shipsiteEvents = window.__shipsiteEvents || [];
+  window.__shipsiteEvents.push({ name: payload.name, path: payload.path, at: new Date().toISOString() });
+  if (navigator.sendBeacon) navigator.sendBeacon('/api/_site/events', JSON.stringify(payload));
+  else fetch('/api/_site/events', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), keepalive: true });
+})();
+</script></head>
 <body>
 <div class="promo">480p from <b>8 credits/second</b> — a 5-second clip is 40 credits. <a href="/studio/">Open the studio</a></div>
 <header class="site"><div class="wrap">
