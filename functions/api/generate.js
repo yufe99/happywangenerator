@@ -24,7 +24,7 @@
 import { currentUser, json } from "../_shared.js";
 import { MODELS } from "../_models.js";
 import { reconcileSubscription, spendCredits, refundCredits, totalBalance } from "../_packs.js";
-import { relayConfigured, relaySubmit } from "../_relay.js";
+import { relayConfigured, relayProvider, relaySubmit } from "../_relay.js";
 import { scanPrompt, waffoConfigured } from "../_waffo.js";
 
 export const FREE_DAILY = { model: "happywan-480p", maxDuration: 5 };
@@ -185,6 +185,7 @@ async function handleGenerate(ctx) {
     aspect: mode === "edit" ? "adaptive" : aspect,
     source_url: sourceUrl,
     relay_id: null,
+    provider: relayProvider(env).name,
     scan_request_id: scanRequestId,
     status: "submitting",
     result_url: null,
@@ -199,15 +200,22 @@ async function handleGenerate(ctx) {
     await env.KV.put(idxKey, JSON.stringify(idx.slice(0, 50)));
   } catch {}
 
+  // Aspect must ride in metadata.parameters.ratio (New API video
+  // plugin convention; native DashScope uses parameters.ratio) —
+  // top-level ratio/aspect_ratio alone get stripped by the relay
+  // plugin and upstream reports missing_ratio on the ordinary group.
+  // Never send size:"16:9": size is a resolution enum in the
+  // plugin usageSchema and triggers plugin_usage_invalid.
   const payload = mode === "edit"
     ? {
         model: duration < 4 ? model.relayModelShort : model.relayModel,
         prompt,
         duration: -1,
         reference_task_type: "edit",
-        ratio: aspect,
-        aspect_ratio: aspect,
-        size: aspect,
+        ratio: "adaptive",
+        aspect_ratio: "adaptive",
+        parameters: { ratio: "adaptive", duration: -1, reference_task_type: "edit" },
+        metadata: { parameters: { ratio: "adaptive" } },
         reference_video_urls: [sourceUrl],
         input_references: [{ type: "video", url: sourceUrl }],
         media: [{ type: "reference_video", url: sourceUrl }],
@@ -216,9 +224,10 @@ async function handleGenerate(ctx) {
         model: duration < 4 ? model.relayModelShort : model.relayModel,
         prompt,
         duration,
-        aspect_ratio: aspect,
         ratio: aspect,
-        size: aspect,
+        aspect_ratio: aspect,
+        parameters: { ratio: aspect, duration },
+        metadata: { parameters: { ratio: aspect } },
       };
   const submit = (async () => {
     try {
@@ -228,7 +237,7 @@ async function handleGenerate(ctx) {
       await env.KV.put(`job:${jobId}`, JSON.stringify(job), { expirationTtl: 30 * 24 * 3600 });
       await diag("relay_ok", { jobId, relayId });
     } catch (e) {
-      const detail = String((e && e.message) || e).slice(0, 300);
+      const detail = String((e && e.message) || e).slice(0, 2000);
       job.status = "failed";
       job.error = detail;
       try {
