@@ -63,7 +63,7 @@ export async function onRequestGet({ request, env }) {
   return new Response(null, {
     status: 302,
     headers: {
-      Location: "/account/",
+      Location: (stateObj.ret&&stateObj.ret.startsWith("/")&&!stateObj.ret.startsWith("//"))?stateObj.ret:"/account/",
       "Set-Cookie": cookieHeader("hw_session", session, 30 * 24 * 3600),
       "Cache-Control": "no-store",
     },
