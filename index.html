@@ -126,7 +126,51 @@ pre code{background:none;border:none;padding:0}
 @media(max-width:760px){.hero h1{font-size:36px}.stats{grid-template-columns:1fr 1fr 1fr;gap:8px}.stat b{font-size:34px}.grid,.models{grid-template-columns:1fr}.hub{grid-template-columns:1fr 1fr}nav.main a{padding:7px 8px;font-size:14px}}
 </style>
 <meta name="waffo-verify" content="77f87662add8d47412d9919ecfb17125">
-<script>/* Analytics: formal domain only, so preview (pages.dev) traffic does not pollute GA4/Clarity. */(function(){var h=location.hostname;if(h!=="happywangenerator.online"&&h!=="www.happywangenerator.online")return;(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zsu0tbe8lq");var g=document.createElement("script");g.async=1;g.src="https://www.googletagmanager.com/gtag/js?id=G-YDZJGJDFE6";document.head.appendChild(g);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-YDZJGJDFE6");})();</script></head>
+<script>
+/* Production measurement only; preview traffic is never sent to these vendors. */
+(function(){
+  var siteConfig = { analyticsTags: {
+    ga4: "G-YDZJGJDFE6",
+    clarity: "zsu0tbe8lq",
+    cloudflare: "71aa155407984085b24342b0dccc1b5f",
+    plausible: { src: "https://plausible.shipsolo.io/js/script.js", domain: "happywangenerator.cc" }
+  } };
+  var host = location.hostname;
+  if (host !== siteConfig.analyticsTags.plausible.domain && host !== "www." + siteConfig.analyticsTags.plausible.domain) return;
+  var tags = siteConfig.analyticsTags;
+  if (tags.ga4) {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag("js", new Date());
+    window.gtag("config", tags.ga4);
+    var ga = document.createElement("script");
+    ga.async = true;
+    ga.src = "https://www.googletagmanager.com/gtag/js?id=" + tags.ga4;
+    document.head.appendChild(ga);
+  }
+  if (tags.clarity) {
+    window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+    var clarity = document.createElement("script");
+    clarity.async = true;
+    clarity.src = "https://www.clarity.ms/tag/" + tags.clarity;
+    document.head.appendChild(clarity);
+  }
+  if (tags.cloudflare) {
+    var cloudflare = document.createElement("script");
+    cloudflare.defer = true;
+    cloudflare.src = "https://static.cloudflareinsights.com/beacon.min.js";
+    cloudflare.setAttribute("data-cf-beacon", JSON.stringify({ token: tags.cloudflare }));
+    document.head.appendChild(cloudflare);
+  }
+  if (tags.plausible && tags.plausible.src) {
+    var plausible = document.createElement("script");
+    plausible.defer = true;
+    plausible.src = tags.plausible.src;
+    plausible.setAttribute("data-domain", tags.plausible.domain);
+    document.head.appendChild(plausible);
+  }
+})();
+</script></head>
 <body>
 <div class="promo">480p from <b>8 credits/second</b> — a 5-second clip is 40 credits. <a href="/studio/">Open the studio</a></div>
 <header class="site"><div class="wrap">
