@@ -19,7 +19,24 @@ export async function onRequestGet({ request, env }) {
   const job = JSON.parse(raw);
   if (job.sub !== user.sub) return json({ error: "job_not_found" }, 404);
 
-  if (job.status !== "failed" && !(job.status === "succeeded" && job.result_url && !/localhost|127\.0\.0\.1/.test(job.result_url)) && relayConfigured(env)) {
+  if (job.status === "submitting" && !job.relay_id && Date.now() - Date.parse(job.created_at || 0) > 3 * 60 * 1000 && !job.refunded) {
+    // Async relay submit never landed (worker cut off): fail + refund once.
+    const rawUser = await env.KV.get(`user:${user.sub}`);
+    if (rawUser) {
+      const u = JSON.parse(rawUser);
+      refundCredits(u, {
+        fromMonthly: job.cost_from_monthly || 0,
+        fromPack: job.cost_from_pack != null ? job.cost_from_pack : job.cost || 0,
+      });
+      await env.KV.put(`user:${user.sub}`, JSON.stringify(u));
+      job.refunded = true;
+    }
+    job.status = "failed";
+    job.error = job.error || "submit_timeout";
+    await env.KV.put(`job:${id}`, JSON.stringify(job), { expirationTtl: 30 * 24 * 3600 });
+  }
+
+  if (job.relay_id && job.status !== "failed" && !(job.status === "succeeded" && job.result_url && !/localhost|127\.0\.0\.1/.test(job.result_url)) && relayConfigured(env)) {
     try {
       const r = await relayPoll(env, job.relay_id);
       job.status = r.status;
@@ -56,6 +73,7 @@ export async function onRequestGet({ request, env }) {
     cost: job.cost,
     free: Boolean(job.free),
     refunded: job.refunded,
+    error: job.error || null,
     balance,
   });
 }
