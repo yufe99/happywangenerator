@@ -10,19 +10,33 @@
 // video-generation pattern. If the relay's actual paths or field names
 // differ, adjust ONLY this file.
 
-export function relayConfigured(env) {
-  return Boolean(env.RELAY_BASE_URL && env.RELAY_API_KEY);
+// Provider selection: if FDAI_API_KEY is set (Pages secret, token must be
+// in fdai group happywan-普通 which supports 2-45s; 官 group is 4-45s),
+// submit/poll direct to api.fdai.xyz and bypass the relay plugin layer.
+// Otherwise use Alexander's relay. Model names on fdai have no -short.
+export function relayProvider(env, force) {
+  if ((force === "fdai" || (!force && env.FDAI_API_KEY)) && env.FDAI_API_KEY) {
+    return { name: "fdai", base: env.FDAI_BASE_URL || "https://api.fdai.xyz", key: env.FDAI_API_KEY };
+  }
+  return { name: "relay", base: env.RELAY_BASE_URL, key: env.RELAY_API_KEY };
 }
 
-function relayHeaders(env) {
+export function relayConfigured(env) {
+  const p = relayProvider(env);
+  return Boolean(p.base && p.key);
+}
+
+function relayHeaders(env, force) {
   return {
     "Content-Type": "application/json",
-    Authorization: `Bearer ${env.RELAY_API_KEY}`,
+    Authorization: `Bearer ${relayProvider(env, force).key}`,
   };
 }
 
 export async function relaySubmit(env, { model, prompt, duration, ...extra }) {
-  const res = await fetch(`${env.RELAY_BASE_URL}/v1/video/generations`, {
+  const p = relayProvider(env);
+  if (p.name === "fdai") model = model.replace(/-short$/, "");
+  const res = await fetch(`${p.base}/v1/video/generations`, {
     method: "POST",
     headers: relayHeaders(env),
     body: JSON.stringify({ model, prompt, duration, ...extra }),
@@ -30,17 +44,18 @@ export async function relaySubmit(env, { model, prompt, duration, ...extra }) {
   });
   const data = await res.json().catch(() => null);
   if (!res.ok || !data) {
-    throw new Error(`relay submit failed: HTTP ${res.status} ${data ? JSON.stringify(data).slice(0, 160) : ""}`);
+    throw new Error(`relay submit failed: HTTP ${res.status} ${data ? JSON.stringify(data).slice(0, 1500) : ""}`);
   }
   const id = data.id || data.task_id || (data.data && (data.data.id || data.data.task_id));
   if (!id) throw new Error("relay submit: no job id in response");
   return String(id);
 }
 
-export async function relayPoll(env, relayId) {
+export async function relayPoll(env, relayId, provider) {
+  const p = relayProvider(env, provider);
   const res = await fetch(
-    `${env.RELAY_BASE_URL}/v1/video/generations/${encodeURIComponent(relayId)}`,
-    { headers: relayHeaders(env) }
+    `${p.base}/v1/video/generations/${encodeURIComponent(relayId)}`,
+    { headers: relayHeaders(env, provider) }
   );
   const data = await res.json().catch(() => null);
   if (!res.ok || !data) throw new Error(`relay poll failed: HTTP ${res.status}`);
