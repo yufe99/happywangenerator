@@ -167,7 +167,7 @@ pre code{background:none;border:none;padding:0}
 <option value="480p">480p</option><option value="720p" selected>720p</option><option value="1080p">1080p</option>
 </select>
 <select class="chip" id="h_dur" aria-label="Duration">
-<option value="2">2s</option><option value="3">3s</option><option value="5">5s</option><option value="10" selected>10s</option><option value="15">15s</option><option value="30">30s</option><option value="45">45s</option>
+<option value="2">2s</option><option value="3">3s</option><option value="4">4s</option><option value="5">5s</option><option value="10" selected>10s</option><option value="15">15s</option><option value="30">30s</option><option value="45">45s</option>
 </select>
 <a class="gobtn" id="h_go" href="/studio/" aria-label="Generate video">↑</a>
 </div>
@@ -186,7 +186,7 @@ pre code{background:none;border:none;padding:0}
 </div>
 </div>
 </div>
-<p class="hint" id="h_hint">Opens the generator studio with your prompt and settings.</p>
+<p class="hint" id="h_hint"></p><div id="h_result"></div>
 <script>
 (function(){var R={'480p':8,'720p':15,'1080p':30};var $=function(id){return document.getElementById(id)};
 var files=[];
@@ -196,7 +196,7 @@ $('h_upload_btn').addEventListener('click',function(){$('h_files').click();});
 $('h_files').addEventListener('change',function(){Array.prototype.forEach.call(this.files,function(f){files.push(f);});this.value='';renderFiles();upd();});
 function upd(){var d=+$('h_dur').value,r=$('h_res').value;
 var refs=files.length?' Reference upload opens soon — '+files.length+' file'+(files.length>1?'s':'')+' noted, generation is currently text-only and files are not sent yet.':'';
-$('h_hint').textContent='Opens the generator studio with your prompt and settings — '+d+'s at '+r+' costs '+(R[r]*d)+' credits ('+R[r]+' credits/sec). Any length from 2 to 45 seconds.'+refs;
+$('h_hint').textContent='Generate right here — '+d+'s at '+r+' costs '+(R[r]*d)+' credits ('+R[r]+' credits/sec). Any length from 2 to 45 seconds. Generate right here.'+refs;
 var href='/studio/?prompt='+encodeURIComponent($('prompt').value)+'&duration='+d+'&resolution='+r+'&aspect='+encodeURIComponent($('h_aspect').value);
 if(files.length)href+='&refs='+encodeURIComponent(files.map(function(f){return f.name;}).join(', '));
 $('h_go').href=href;
@@ -205,6 +205,25 @@ function setTab(edit){$('h_panel_generate').style.display=edit?'none':'block';$(
 $('tab_h_generate').addEventListener('click',function(){setTab(false);});
 $('tab_h_edit').addEventListener('click',function(){setTab(true);});
 ['h_aspect','h_res','h_dur','prompt','h_edit_source','h_edit_prompt','h_edit_res'].forEach(function(id){$(id).addEventListener('input',upd);$(id).addEventListener('change',upd);});upd();})();
+
+(function(){var $=function(id){return document.getElementById(id)};
+try{var saved=JSON.parse(localStorage.getItem('hw_home')||'null');if(saved){if(saved.prompt)$('prompt').value=saved.prompt;if(saved.aspect)$('h_aspect').value=saved.aspect;if(saved.res)$('h_res').value=saved.res;if(saved.dur)$('h_dur').value=saved.dur;}}catch(e){}
+function msg(t){$('h_hint').textContent=t;}
+async function poll(id,btn){for(var i=0;i<180;i++){await new Promise(function(r){setTimeout(r,10000)});var j;try{var r=await fetch('/api/job?id='+encodeURIComponent(id),{cache:'no-store'});j=await r.json();}catch(e){continue;}
+if(j.status==='succeeded'){msg('Done — charged '+j.cost+' credits.');$('h_result').innerHTML='<video controls style="width:100%;border-radius:12px;margin-top:12px" src="'+j.result_url+'"></video><p class="hint"><a href="'+j.result_url+'" download>Download video</a> · <a href="/my-videos/">My Videos</a></p>';btn.textContent='↑';return;}
+if(j.status==='failed'){msg('Generation failed — '+j.cost+' credits were refunded. Please try again.');btn.textContent='↑';return;}
+msg('Generating… status: '+j.status+' (a few minutes for long videos)');}
+msg('Still generating — check My Videos later.');btn.textContent='↑';}
+$('h_go').addEventListener('click',async function(ev){ev.preventDefault();var btn=this;
+var body={mode:'generate',model:'happywan-'+$('h_res').value,aspect:$('h_aspect').value,duration:+$('h_dur').value,prompt:$('prompt').value};
+if(!body.prompt.trim()){msg('Write a prompt first.');return;}
+try{localStorage.setItem('hw_home',JSON.stringify({prompt:body.prompt,aspect:body.aspect,res:$('h_res').value,dur:String(body.duration)}));}catch(e){}
+btn.textContent='…';msg('Submitting…');
+var r,j;try{r=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});j=await r.json();}catch(e){msg('Network error — please try again.');btn.textContent='↑';return;}
+if(r.status===401){msg('Sign in first — your prompt is saved here. Redirecting to Google sign-in…');setTimeout(function(){location.href='/auth/google?return=/?generate=1';},800);return;}
+if(!r.ok){msg('Could not start: '+((j&&(j.message||j.detail||j.error))||r.status));btn.textContent='↑';return;}
+msg('Submitted — charged '+j.cost+' credits. Generating…');poll(j.job_id,btn);});
+})();
 </script>
 </section>
 
