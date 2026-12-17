@@ -171,8 +171,9 @@ async function handleGenerate({ request, env }) {
           prompt,
           duration: -1,
           reference_task_type: "edit",
-          ratio: "adaptive",
-          aspect_ratio: "adaptive",
+          ratio: aspect,
+          aspect_ratio: aspect,
+          size: aspect,
           reference_video_urls: [sourceUrl],
           input_references: [{ type: "video", url: sourceUrl }],
           media: [{ type: "reference_video", url: sourceUrl }],
@@ -183,6 +184,7 @@ async function handleGenerate({ request, env }) {
           duration,
           aspect_ratio: aspect,
           ratio: aspect,
+          size: aspect,
         });
   } catch (e) {
     refundCredits(user, split); // refund; free slot not consumed
