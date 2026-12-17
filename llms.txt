@@ -21,23 +21,23 @@
 
 ## Key pages
 
-- Home / generator: https://happywangenerator.cc/
-- Studio: https://happywangenerator.cc/studio/
-- Pricing with worked examples: https://happywangenerator.cc/pricing/
-- Models and feature status: https://happywangenerator.cc/models/
-- HappyWan model: https://happywangenerator.cc/models/happywan/
-- 45-second video: https://happywangenerator.cc/models/happywan-45-second-video/
-- Video editor (beta): https://happywangenerator.cc/models/happywan-video-editor/
-- First/last frame (coming soon): https://happywangenerator.cc/models/happywan-first-last-frame/
-- Prompt library: https://happywangenerator.cc/prompts/
-- Use cases: https://happywangenerator.cc/use-cases/
-- Guides: https://happywangenerator.cc/guides/
-- Blog (prompt formula, storyboard, cost calculator): https://happywangenerator.cc/blog/
-- Developer API (coming soon): https://happywangenerator.cc/api/
-- AI info: https://happywangenerator.cc/ai-info/
-- Templates: https://happywangenerator.cc/templates/
+- Home / generator: https://happywangenerator.online/
+- Studio: https://happywangenerator.online/studio/
+- Pricing with worked examples: https://happywangenerator.online/pricing/
+- Models and feature status: https://happywangenerator.online/models/
+- HappyWan model: https://happywangenerator.online/models/happywan/
+- 45-second video: https://happywangenerator.online/models/happywan-45-second-video/
+- Video editor (beta): https://happywangenerator.online/models/happywan-video-editor/
+- First/last frame (coming soon): https://happywangenerator.online/models/happywan-first-last-frame/
+- Prompt library: https://happywangenerator.online/prompts/
+- Use cases: https://happywangenerator.online/use-cases/
+- Guides: https://happywangenerator.online/guides/
+- Blog (prompt formula, storyboard, cost calculator): https://happywangenerator.online/blog/
+- Developer API (coming soon): https://happywangenerator.online/api/
+- AI info: https://happywangenerator.online/ai-info/
+- Templates: https://happywangenerator.online/templates/
 
 ## Contact
 
-- Support and API waitlist: support@happywangenerator.cc
-- Sitemap: https://happywangenerator.cc/sitemap.xml
+- Support and API waitlist: support@happywangenerator.online
+- Sitemap: https://happywangenerator.online/sitemap.xml
