@@ -1,5 +1,5 @@
 // Relay adapter — talks to Alexander's own relay (中转站), which hosts the
-// video models. Customers never leave happywangenerator.cc; this backend
+// video models. Customers never leave happywangenerator.online; this backend
 // submits and polls jobs server-side.
 //
 // Configuration (Pages env vars, set by Alexander / Muse in the dashboard):
