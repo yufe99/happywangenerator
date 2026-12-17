@@ -47,13 +47,14 @@ export async function onRequestPost(ctx) {
   }
 }
 
-async function handleGenerate({ request, env }) {
+async function handleGenerate(ctx) {
+  const { request, env } = ctx;
   const diag = async (stage, extra = {}) => {
     try { await env.KV.put("diag:last-generate", JSON.stringify({ stage, at: new Date().toISOString(), ...extra })); } catch {}
   };
-  await diag("start");
   const user = await currentUser(request, env);
   if (!user) return json({ error: "not_signed_in" }, 401);
+  await diag("start", { sub: user.sub });
 
   let body;
   try {
@@ -163,36 +164,11 @@ async function handleGenerate({ request, env }) {
   await env.KV.put(`user:${user.sub}`, JSON.stringify(user));
 
   await diag("before_relay", { free, cost });
-  let relayId;
-  try {
-    relayId = await relaySubmit(env, mode === "edit"
-      ? {
-          model: duration < 4 ? model.relayModelShort : model.relayModel,
-          prompt,
-          duration: -1,
-          reference_task_type: "edit",
-          ratio: aspect,
-          aspect_ratio: aspect,
-          size: aspect,
-          reference_video_urls: [sourceUrl],
-          input_references: [{ type: "video", url: sourceUrl }],
-          media: [{ type: "reference_video", url: sourceUrl }],
-        }
-      : {
-          model: duration < 4 ? model.relayModelShort : model.relayModel,
-          prompt,
-          duration,
-          aspect_ratio: aspect,
-          ratio: aspect,
-          size: aspect,
-        });
-  } catch (e) {
-    refundCredits(user, split); // refund; free slot not consumed
-    await env.KV.put(`user:${user.sub}`, JSON.stringify(user));
-    await diag("relay_failed", { detail: String((e && e.message) || e).slice(0, 300) });
-    return json({ error: "relay_submit_failed", detail: String((e && e.message) || e).slice(0, 200) }, 502);
-  }
-
+  // Async submit: record the job first and return immediately, then
+  // submit to the relay in waitUntil. The synchronous chain
+  // (Prompt Sift + relay submit) could run long enough for the
+  // connection to be cut with a non-JSON error page, which the
+  // frontend could only show as "Network error" with no job recorded.
   const jobId = `job_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 9)}`;
   const job = {
     id: jobId,
@@ -208,21 +184,67 @@ async function handleGenerate({ request, env }) {
     mode,
     aspect: mode === "edit" ? "adaptive" : aspect,
     source_url: sourceUrl,
-    relay_id: relayId,
+    relay_id: null,
     scan_request_id: scanRequestId,
-    status: "queued",
+    status: "submitting",
     result_url: null,
     refunded: false,
     created_at: new Date().toISOString(),
   };
   await env.KV.put(`job:${jobId}`, JSON.stringify(job), { expirationTtl: 30 * 24 * 3600 });
-  // Per-user history index so finished videos stay findable in Studio.
   try {
     const idxKey = `jobs:${user.sub}`;
     const idx = JSON.parse((await env.KV.get(idxKey)) || "[]");
     idx.unshift(jobId);
     await env.KV.put(idxKey, JSON.stringify(idx.slice(0, 50)));
   } catch {}
+
+  const payload = mode === "edit"
+    ? {
+        model: duration < 4 ? model.relayModelShort : model.relayModel,
+        prompt,
+        duration: -1,
+        reference_task_type: "edit",
+        ratio: aspect,
+        aspect_ratio: aspect,
+        size: aspect,
+        reference_video_urls: [sourceUrl],
+        input_references: [{ type: "video", url: sourceUrl }],
+        media: [{ type: "reference_video", url: sourceUrl }],
+      }
+    : {
+        model: duration < 4 ? model.relayModelShort : model.relayModel,
+        prompt,
+        duration,
+        aspect_ratio: aspect,
+        ratio: aspect,
+        size: aspect,
+      };
+  const submit = (async () => {
+    try {
+      const relayId = await relaySubmit(env, payload);
+      job.relay_id = relayId;
+      job.status = "queued";
+      await env.KV.put(`job:${jobId}`, JSON.stringify(job), { expirationTtl: 30 * 24 * 3600 });
+      await diag("relay_ok", { jobId, relayId });
+    } catch (e) {
+      const detail = String((e && e.message) || e).slice(0, 300);
+      job.status = "failed";
+      job.error = detail;
+      try {
+        const rawUser = await env.KV.get(`user:${user.sub}`);
+        if (rawUser) {
+          const u = JSON.parse(rawUser);
+          refundCredits(u, split);
+          await env.KV.put(`user:${user.sub}`, JSON.stringify(u));
+          job.refunded = true;
+        }
+      } catch {}
+      await env.KV.put(`job:${jobId}`, JSON.stringify(job), { expirationTtl: 30 * 24 * 3600 });
+      await diag("relay_failed", { jobId, detail });
+    }
+  })();
+  if (ctx.waitUntil) ctx.waitUntil(submit); else await submit;
 
   return json({
     job_id: jobId,
