@@ -5,7 +5,7 @@ export async function onRequestGet({ request, env }) {
   if (!env.GOOGLE_CLIENT_ID || !env.SESSION_SECRET) return notConfiguredPage();
   const url = new URL(request.url);
   const state = await signValue(
-    { nonce: crypto.randomUUID(), exp: Date.now() + 10 * 60 * 1000 },
+    { nonce: crypto.randomUUID(), ret: (url.searchParams.get('return')||'').startsWith('/')?url.searchParams.get('return'):'/account/', exp: Date.now() + 10 * 60 * 1000 },
     env.SESSION_SECRET
   );
   const auth = new URL("https://accounts.google.com/o/oauth2/v2/auth");
