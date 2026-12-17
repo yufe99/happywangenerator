@@ -38,7 +38,7 @@ export async function onRequestGet({ request, env }) {
 
   if (job.relay_id && job.status !== "failed" && !(job.status === "succeeded" && job.result_url && !/localhost|127\.0\.0\.1/.test(job.result_url)) && relayConfigured(env)) {
     try {
-      const r = await relayPoll(env, job.relay_id);
+      const r = await relayPoll(env, job.relay_id, job.provider);
       job.status = r.status;
       if (r.status === "succeeded" && r.url && !/localhost|127\.0\.0\.1/.test(r.url)) job.result_url = r.url;
       if (r.status === "failed" && !job.refunded) {
