@@ -219,7 +219,7 @@ var body={mode:'generate',model:'happywan-'+$('h_res').value,aspect:$('h_aspect'
 if(!body.prompt.trim()){msg('Write a prompt first.');return;}
 try{localStorage.setItem('hw_home',JSON.stringify({prompt:body.prompt,aspect:body.aspect,res:$('h_res').value,dur:String(body.duration)}));}catch(e){}
 btn.textContent='…';msg('Submitting…');
-var r,j;try{r=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});j=await r.json();}catch(e){msg('Network error — please try again.');btn.textContent='↑';return;}
+var r,j;try{r=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});var tx=await r.text();try{j=JSON.parse(tx);}catch(e2){msg('Could not start: HTTP '+r.status+' — '+tx.replace(/<[^>]*>/g,' ').slice(0,160));btn.textContent='↑';return;}}catch(e){msg('Network error — '+(e&&e.message?e.message:'please try again.'));btn.textContent='↑';return;}
 if(r.status===401){msg('Sign in first — your prompt is saved here. Redirecting to Google sign-in…');setTimeout(function(){location.href='/auth/google?return=/?generate=1';},800);return;}
 if(!r.ok){msg('Could not start: '+((j&&(j.message||j.detail||j.error))||r.status));btn.textContent='↑';return;}
 msg('Submitted — charged '+j.cost+' credits. Generating…');poll(j.job_id,btn);});
