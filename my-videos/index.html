@@ -216,5 +216,28 @@ function esc(x){return String(x||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').
   }).join('');
 })();
 </script>
+<script>
+(function(){
+  var link=document.querySelector('nav.main a[href="/auth/google"]');
+  function apply(d){
+    if(link&&d&&d.user){
+      link.textContent=(d.user.name||d.user.email||'Account');
+      link.setAttribute('href','/account/');
+      if(d.user.picture){
+        var img=document.createElement('img');
+        img.src=d.user.picture; img.alt=''; img.width=22; img.height=22;
+        img.style.borderRadius='50%'; img.style.verticalAlign='-6px'; img.style.marginRight='7px';
+        link.prepend(img);
+      }
+    }
+  }
+  function load(tries){
+    fetch('/api/me',{cache:'no-store'}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(apply).catch(function(){
+      if(tries>0) setTimeout(function(){ load(tries-1); },1400);
+    });
+  }
+  load(2);
+})();
+</script>
 </body>
 </html>
