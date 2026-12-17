@@ -3,7 +3,7 @@
 // customers cannot open; this endpoint fetches the content from the
 // relay with the server-side key and streams it back.
 import { currentUser, json } from "../_shared.js";
-import { relayConfigured } from "../_relay.js";
+import { relayConfigured, relayProvider } from "../_relay.js";
 
 export async function onRequestGet({ request, env }) {
   const user = await currentUser(request, env);
@@ -14,6 +14,7 @@ export async function onRequestGet({ request, env }) {
   if (!raw) return json({ error: "job_not_found" }, 404);
   const job = JSON.parse(raw);
   if (job.sub !== user.sub) return json({ error: "job_not_found" }, 404);
+  const prov = relayProvider(env, job.provider);
   if (!relayConfigured(env) || !job.relay_id) return json({ error: "not_ready" }, 503);
   let upstream;
   try {
@@ -22,13 +23,13 @@ export async function onRequestGet({ request, env }) {
     upstream = direct
       ? await fetch(direct, { redirect: "manual", headers: { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/130 Safari/537.36", Referer: "https://www.jianying.com/" } })
       : await fetch(
-          `${env.RELAY_BASE_URL}/v1/videos/${encodeURIComponent(job.relay_id)}/content`,
-          { headers: { Authorization: `Bearer ${env.RELAY_API_KEY}` }, redirect: "manual" }
+          `${prov.base}/v1/videos/${encodeURIComponent(job.relay_id)}/content`,
+          { headers: { Authorization: `Bearer ${prov.key}` }, redirect: "manual" }
         );
     const loc = upstream.headers.get("Location");
     if (loc && upstream.status >= 300 && upstream.status < 400) {
-      const target = loc.replace(/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?/, env.RELAY_BASE_URL);
-      upstream = await fetch(target, { headers: { Authorization: `Bearer ${env.RELAY_API_KEY}` } });
+      const target = loc.replace(/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?/, prov.base);
+      upstream = await fetch(target, { headers: { Authorization: `Bearer ${prov.key}` } });
     }
   } catch (e) {
     return json({ error: "video_fetch_failed", detail: String((e && e.message) || e).slice(0, 200) }, 200);
