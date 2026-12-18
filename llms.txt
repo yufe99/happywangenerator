@@ -36,6 +36,9 @@
 - Developer API (coming soon): https://happywangenerator.online/api/
 - AI info: https://happywangenerator.online/ai-info/
 - Templates: https://happywangenerator.online/templates/
+- AI script generator (free browser script builder): https://happywangenerator.online/tools/ai-script-generator/
+- YouTube script generator: https://happywangenerator.online/tools/youtube-script-generator/
+- TikTok script generator: https://happywangenerator.online/tools/tiktok-script-generator/
 
 ## Contact
 
