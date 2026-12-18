@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TikTok Script Generator — Free Vertical Video Script Builder</title>
+<meta name="description" content="Free TikTok script generator: type a topic, get a 3-second hook, scene-by-scene lines and visuals for TikTok, Reels and Shorts — then generate each scene as vertical AI video.">
+<link rel="canonical" href="https://happywangenerator.online/tools/tiktok-script-generator/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TikTok Script Generator — Free Vertical Video Script Builder">
+<meta property="og:description" content="Free TikTok script generator: type a topic, get a 3-second hook, scene-by-scene lines and visuals for TikTok, Reels and Shorts — then generate each scene as vertical AI video.">
+<meta property="og:url" content="https://happywangenerator.online/tools/tiktok-script-generator/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#121212;--bg2:#0a0a0a;--panel:#1d1d1d;--panel2:#232326;--line:#343434;--line2:#2c2c2c;--txt:#e8e8e8;--mut:#adadad;--faint:#7e7e7e;--acc:#794cff;--acc2:#b2a5ff;--grad:linear-gradient(114deg,#6855ff 0%,#bb76ff 46%,#ff9051 100%)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:"Instrument Sans","PingFang SC","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.65;font-size:16px}
+a{color:var(--acc2);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:840px;margin:0 auto;padding:0 20px}
+.wrap.wide{max-width:1060px}
+.promo{background:var(--grad);color:#fff;text-align:center;font-size:14px;font-weight:600;padding:9px 16px}
+.promo a{color:#fff;text-decoration:underline}
+header.site{position:sticky;top:0;z-index:20;background:rgba(10,10,10,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line2)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:13px;padding-bottom:13px;max-width:1060px}
+.logo{font-weight:800;font-size:19px;color:#fff;letter-spacing:-.2px}
+.logo span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo:hover{text-decoration:none}
+nav.main{display:flex;align-items:center;gap:6px}
+nav.main a{color:var(--mut);font-size:15px;padding:7px 12px;border-radius:999px}
+nav.main a:hover{color:#fff;background:#262626;text-decoration:none}
+nav.main a.cta{background:#fff;color:#111;font-weight:700;margin-left:8px;padding:8px 18px}
+nav.main a.cta:hover{background:#e8e8e8;color:#111}
+.btn{display:inline-block;background:var(--acc);color:#fff;font-weight:700;padding:12px 26px;border-radius:999px;border:1px solid var(--acc);cursor:pointer;font-size:16px}
+.btn:hover{background:#8a63ff;text-decoration:none}
+.btn.grad{background:var(--grad);border:none}
+.btn.ghost{background:var(--panel2);color:var(--txt);border:1px solid var(--line)}
+.btn.ghost:hover{background:#2c2c2c;text-decoration:none}
+.card{background:var(--panel);border:1px solid var(--line2);border-radius:16px;padding:28px;margin:20px 0}
+.hero{text-align:center;padding:64px 0 8px;position:relative}
+.hero::before{content:"";position:absolute;inset:-30px -200px auto;height:480px;background-image:radial-gradient(circle,#333 1.1px,transparent 1.3px);background-size:22px 22px;-webkit-mask-image:radial-gradient(ellipse 70% 90% at 50% 40%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse 70% 90% at 50% 40%,#000 30%,transparent 75%);pointer-events:none}
+.hero>*{position:relative}
+.hero h1{font-size:52px;line-height:1.12;letter-spacing:-1px;font-weight:800}
+.hero h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.sub{font-size:19px;color:var(--mut);max-width:640px;margin:18px auto 0}
+h1{font-size:36px;line-height:1.2;letter-spacing:-.5px;margin:34px 0 12px}
+h2{font-size:26px;line-height:1.25;margin-bottom:10px;letter-spacing:-.3px}
+h3{font-size:17px;margin-bottom:6px}
+p.lede{color:var(--mut)}
+.tag{display:inline-block;background:#262626;color:var(--acc2);border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:13px;font-weight:600;margin-bottom:16px}
+.genbox{background:#1e1e20;border:1px solid var(--line2);border-radius:22px;padding:18px;margin:30px auto 0;max-width:860px;text-align:left;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.genbox .top{display:flex;gap:14px}
+.genbox .up{flex:0 0 auto;width:64px;height:64px;border-radius:14px;background:#2a2a2e;color:var(--mut);font-size:30px;font-weight:300;display:flex;align-items:center;justify-content:center}
+.genbox textarea{flex:1;width:100%;border:none;outline:none;background:transparent;color:var(--txt);font:inherit;font-size:15.5px;min-height:64px;resize:vertical}
+.genbox textarea::placeholder{color:#71717a}
+.genbox .bar{display:flex;align-items:center;gap:8px;margin-top:14px;flex-wrap:wrap}
+.chip{font-size:13px;color:var(--mut);background:#26262a;border:1px solid var(--line2);padding:5px 12px;border-radius:999px}
+.chip b{color:var(--txt);font-weight:600}
+.gobtn{margin-left:auto;width:46px;height:46px;border-radius:13px;background:var(--grad);color:#fff;font-size:21px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.gobtn:hover{text-decoration:none;filter:brightness(1.1)}
+.hint{font-size:13.5px;color:var(--faint);margin-top:12px;text-align:center}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0}
+.stat{background:var(--panel);border:1px solid var(--line2);border-radius:16px;padding:24px 18px;text-align:center}
+.stat b{display:block;font-size:52px;line-height:1;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-1px}
+.stat span{display:block;margin-top:8px;color:var(--mut);font-size:14.5px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.grid .cell{border:1px solid var(--line2);border-radius:14px;padding:20px;background:var(--panel2)}
+.grid .cell p{font-size:15px;color:var(--mut)}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px}
+th,td{border:1px solid var(--line2);padding:11px 13px;text-align:left}
+th{background:#26262a;color:var(--txt)}
+td{color:var(--mut)}
+td strong{color:var(--txt)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+ol.steps,ul.steps{margin:10px 0 0 20px;color:var(--mut)}
+ol.steps li,ul.steps li{margin-bottom:10px}
+ol.steps strong,ul.steps strong{color:var(--txt)}
+main ul,main ol{color:var(--mut)}
+main li strong{color:var(--txt)}
+.faq details{border:1px solid var(--line2);border-radius:12px;padding:15px 19px;margin-bottom:10px;background:var(--panel2)}
+.faq summary{font-weight:700;cursor:pointer;color:var(--txt)}
+.faq p{margin-top:8px;color:var(--mut);font-size:15px}
+.models{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.mcard{border:1px solid var(--line2);border-radius:16px;overflow:hidden;background:var(--panel2)}
+.mcard .cover{height:88px}
+.mcard .inner{padding:16px 18px 18px}
+.mcard h3{margin-bottom:4px}
+.mcard p{font-size:14px;color:var(--mut)}
+.badge{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 10px;margin-bottom:8px}
+.badge.live{background:var(--grad);color:#fff}
+.badge.soon{background:#2c2c2c;color:var(--faint);border:1px solid var(--line)}
+.mcard.dim{opacity:.75}
+.use{color:var(--acc2);font-weight:600;font-size:14px;margin-bottom:10px}
+.meta{color:var(--faint);font-size:13.5px}
+.mail{font-size:19px;font-weight:700}
+.row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;align-items:center}
+footer.site{border-top:1px solid var(--line2);background:var(--bg2);margin-top:44px}
+footer.site .wrap{max-width:1060px;padding-top:38px;padding-bottom:30px}
+.hub{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1fr;gap:24px}
+.hub h4{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--faint);margin-bottom:12px}
+.hub a{display:block;color:var(--mut);font-size:14.5px;padding:3px 0}
+.hub a:hover{color:#fff;text-decoration:none}
+.hub .soon{display:block;color:#5b5b5b;font-size:14.5px;padding:3px 0}
+.hub .soon i{font-style:normal;font-size:11px;border:1px solid var(--line);border-radius:999px;padding:1px 7px;margin-left:6px;color:var(--faint)}
+.hub .brand p{color:var(--faint);font-size:14px;margin-top:10px;max-width:260px}
+.fbottom{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:1px solid var(--line2);margin-top:30px;padding-top:18px;font-size:13.5px;color:var(--faint)}
+.disc{margin-top:16px;font-size:13px;color:var(--faint)}
+code{background:#26262a;border:1px solid var(--line2);border-radius:6px;padding:1px 6px;font-size:.92em}
+pre{background:#17171a;border:1px solid var(--line2);border-radius:12px;padding:16px;overflow:auto}
+pre code{background:none;border:none;padding:0}
+@media(max-width:760px){.hero h1{font-size:36px}.stats{grid-template-columns:1fr 1fr 1fr;gap:8px}.stat b{font-size:34px}.grid,.models{grid-template-columns:1fr}.hub{grid-template-columns:1fr 1fr}nav.main a{padding:7px 8px;font-size:14px}}
+
+.tool label{display:block;font-size:13px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin:14px 0 6px}
+.tool input[type=text],.tool select,.tool textarea{width:100%;background:#17171a;border:1px solid var(--line);border-radius:12px;color:var(--txt);font:inherit;font-size:15.5px;padding:12px 14px;outline:none}
+.tool input[type=text]:focus,.tool select:focus,.tool textarea:focus{border-color:var(--acc)}
+.tool .opts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.scene{border:1px solid var(--line2);border-radius:14px;padding:18px 20px;margin:12px 0;background:var(--panel2)}
+.scene h3{margin-bottom:2px}.scene .when{color:var(--acc2);font-size:13px;font-weight:700}
+.scene p{color:var(--mut);font-size:15px;margin-top:6px}.scene p b{color:var(--txt)}
+.scene .vo{color:var(--txt);font-style:italic}
+@media(max-width:760px){.tool .opts{grid-template-columns:1fr}}
+</style>
+<script>/* Analytics: formal domain only, so preview (pages.dev) traffic does not pollute GA4/Clarity. */(function(){var h=location.hostname;if(h!=="happywangenerator.online"&&h!=="www.happywangenerator.online")return;(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zsu0tbe8lq");var g=document.createElement("script");g.async=1;g.src="https://www.googletagmanager.com/gtag/js?id=G-YDZJGJDFE6";document.head.appendChild(g);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-YDZJGJDFE6");})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "TikTok Script Generator \u2014 Free Vertical Video Script Builder", "description": "Free TikTok script generator: type a topic, get a 3-second hook, scene-by-scene lines and visuals for TikTok, Reels and Shorts \u2014 then generate each scene as vertical AI video.", "url": "https://happywangenerator.online/tools/tiktok-script-generator/", "isPartOf": {"@type": "WebSite", "name": "HappyWan Generator", "url": "https://happywangenerator.online/"}}, {"@type": "WebApplication", "name": "TikTok Script Generator", "url": "https://happywangenerator.online/tools/tiktok-script-generator/", "applicationCategory": "MultimediaApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this TikTok script generator free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Scripts are free, unlimited and generated in your browser with no sign-up. Turning a scene into video uses HappyWan credits (8/15/30 per second at 480p/720p/1080p); there is no free video generation tier."}}, {"@type": "Question", "name": "How long should a TikTok script be?", "acceptedAnswer": {"@type": "Answer", "text": "Most high-retention TikToks run 21\u201345 seconds, roughly 55\u2013110 spoken words. The builder shows word count and estimated speaking time so you can trim before filming or generating."}}, {"@type": "Question", "name": "Does it work for Reels and YouTube Shorts?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The pacing, 9:16 framing and hook structure are the same across TikTok, Instagram Reels and YouTube Shorts. For longer horizontal videos use the YouTube script generator."}}, {"@type": "Question", "name": "Can I generate the video from the script?", "acceptedAnswer": {"@type": "Answer", "text": "Every scene has a Generate this video button that opens the HappyWan generator with the scene prompt prefilled in 9:16. Review it, choose up to 45 seconds, and render with native dialogue and sound."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://happywangenerator.online/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://happywangenerator.online/tools/ai-script-generator/"}, {"@type": "ListItem", "position": 3, "name": "TikTok Script Generator", "item": "https://happywangenerator.online/tools/tiktok-script-generator/"}]}]}</script>
+</head>
+<body>
+<div class="promo">480p from <b>8 credits/second</b> — a 5-second clip is 40 credits. <a href="/studio/">Open the studio</a></div>
+<header class="site"><div class="wrap">
+<a class="logo" href="/">HappyWan<span>Generator</span></a>
+<nav class="main">
+<a href="/templates/">Templates</a>
+<a href="/my-videos/">My Videos</a>
+<a href="/pricing/">Pricing</a>
+<a href="/auth/google">Log in</a>
+<a class="cta" href="/studio/">Open Studio</a>
+</nav>
+</div></header>
+<main class="wrap">
+<section class="hero">
+<span class="tag">Free script builder · TikTok / Reels / Shorts</span>
+<h1>TikTok Script Generator</h1>
+<p class="sub">Type a topic and get a scroll-stopping vertical script — a three-second hook, proof-first scenes, exact lines to say. Then generate any scene as 9:16 video with one click.</p>
+</section>
+
+<div class="card tool">
+<label for="topic">Your topic</label>
+<input type="text" id="topic" placeholder="e.g. pasta mistakes everyone makes" autocomplete="off">
+<div class="opts">
+<div><label for="style">Format</label><select id="style"><option value="curiosity">Hook / curiosity</option><option value="tutorial">Quick tutorial</option><option value="list">List / ranking</option><option value="story">Storytime</option><option value="review">Review / test</option><option value="sales">Product / UGC ad</option></select></div>
+<div><label for="length">Target length</label><select id="length"><option value="15">15 seconds</option><option value="30" selected>30 seconds</option><option value="45">45 seconds</option><option value="60">60 seconds</option></select></div>
+<div><label for="tone">Tone</label><select id="tone">
+<option value="friendly">Friendly</option><option value="energetic">Energetic</option>
+<option value="calm">Calm / cinematic</option><option value="dramatic">Dramatic</option>
+<option value="funny">Funny</option></select></div>
+</div>
+<label for="cta">Ending call to action</label>
+<select id="cta">
+<option value="soft">Soft — subscribe / follow for more</option>
+<option value="direct">Direct — link below, try it today</option>
+<option value="comment">Comment — ask viewers to reply</option>
+<option value="follow">Follow for part two</option>
+</select>
+<div class="row" style="margin-top:18px"><button type="button" class="btn grad" id="generate">Generate Script</button></div>
+<p class="hint" id="hint" style="text-align:left">Free script builder — runs entirely in your browser, no sign-up, nothing uploaded. Try an example:</p>
+<div class="row"><button type="button" class="btn ghost" data-example="pasta mistakes everyone makes">pasta mistakes everyone makes</button><button type="button" class="btn ghost" data-example="morning routine that works">morning routine that works</button><button type="button" class="btn ghost" data-example="budget travel hacks">budget travel hacks</button></div>
+</div>
+
+<div class="card" id="result" aria-live="polite">
+<h2>How it works</h2>
+<ol class="steps">
+<li><strong>Type a topic</strong> and pick a format, length and tone.</li>
+<li><strong>Get a scene-by-scene script</strong> — hook, beats, exact lines to say, and the visual for each scene.</li>
+<li><strong>Generate each scene as video</strong> — every scene has a “Generate this video” button that opens the <a href="/">HappyWan generator</a> with that scene’s prompt prefilled. Review it, press generate, done. Video generation uses credits; the script itself is free.</li>
+</ol>
+</div>
+
+
+<div class="card">
+<h2>What makes a TikTok script stop the scroll</h2>
+<p class="lede">On TikTok you do not get five seconds — you get about one. The first frame and first line have to create a question the viewer needs answered, and the answer has to arrive before the loop point. This builder writes vertical scripts around that reality: a three-second pattern-interrupt hook, beats that escalate instead of explain, and an ending that either loops back to the opening line or asks for the follow while attention is still warm.</p>
+<ul class="steps">
+<li><strong>Hook in the first line, not the first scene.</strong> “Stop cooking pasta the way the box tells you” beats any introduction. The hook templates here are written as claims, mistakes and tests — the three shapes that consistently hold a feed.</li>
+<li><strong>Show, then tell.</strong> Every beat pairs the spoken line with a visual that proves it. If the visual column could be a talking head in a bedroom, the scene needs a stronger image.</li>
+<li><strong>Cut the setup.</strong> Viewers forgive missing context; they do not forgive slow starts. Anything that is not hook, proof or payoff is deleted by design.</li>
+<li><strong>Write for the loop.</strong> A final line that reframes the first line makes the replay feel intentional, and replays are distribution.</li>
+<li><strong>One idea per video.</strong> A TikTok script that tries to teach three things teaches none. Pick the sharpest angle; the “Different angle” button gives you another take on the same topic.</li>
+</ul>
+</div>
+<div class="card">
+<h2>From script to vertical video in one click per scene</h2>
+<p class="lede">Every scene is written as a single 9:16 generation: one location, one camera move, the exact line to say, and the sound baked into the prompt. Click <strong>Generate this video</strong> and the <a href="/">HappyWan generator</a> opens with that scene prefilled in vertical — check the wording, choose up to 45 seconds, and render with native dialogue and sound. Draft at 480p (8 credits/second) to test hooks cheaply, then render the winner at 720p. Full rates are on the <a href="/pricing/">pricing page</a>; video generation is paid credits with no free tier, so the free script step is where you iterate.</p>
+<p class="lede">Posting the same idea to YouTube? The <a href="/tools/youtube-script-generator/">YouTube script generator</a> stretches it into retention-paced beats. For all platforms in one place, start at the <a href="/tools/ai-script-generator/">AI script generator</a>. Vertical prompt examples live in <a href="/prompts/social-media/">social media prompts</a>.</p>
+</div>
+
+
+<div class="card faq"><h2>Frequently asked questions</h2><details><summary>Is this TikTok script generator free?</summary><p>Yes. Scripts are free, unlimited and generated in your browser with no sign-up. Turning a scene into video uses HappyWan credits (8/15/30 per second at 480p/720p/1080p); there is no free video generation tier.</p></details><details><summary>How long should a TikTok script be?</summary><p>Most high-retention TikToks run 21–45 seconds, roughly 55–110 spoken words. The builder shows word count and estimated speaking time so you can trim before filming or generating.</p></details><details><summary>Does it work for Reels and YouTube Shorts?</summary><p>Yes. The pacing, 9:16 framing and hook structure are the same across TikTok, Instagram Reels and YouTube Shorts. For longer horizontal videos use the YouTube script generator.</p></details><details><summary>Can I generate the video from the script?</summary><p>Every scene has a Generate this video button that opens the HappyWan generator with the scene prompt prefilled in 9:16. Review it, choose up to 45 seconds, and render with native dialogue and sound.</p></details></div>
+</main>
+<footer class="site"><div class="wrap">
+<div class="hub">
+<div class="brand">
+<a class="logo" href="/">HappyWan<span>Generator</span></a>
+<p>45-second AI videos in a single pass — with native dialogue, music and sound. 480p from 8 credits/second.</p>
+</div>
+<div>
+<h4>Models &amp; Features</h4>
+<a href="/models/">All Models &amp; Features</a>
+<a href="/models/happywan/">HappyWan Model</a>
+<a href="/models/happywan-45-second-video/">45-Second Video</a>
+<a href="/models/happywan-video-editor/">Video Editor (Beta)</a>
+<a href="/models/happywan-first-last-frame/">First / Last Frame</a>
+<a href="/api/">Developer API</a>
+<span class="soon">Kling 4.0<i>Soon</i></span>
+<span class="soon">Veo 3.1 Fast<i>Soon</i></span>
+<span class="soon">Wan 3.0<i>Soon</i></span>
+<span class="soon">Grok Video<i>Soon</i></span>
+<span class="soon">Seedance 2.5<i>Soon</i></span>
+</div>
+<div>
+<h4>Prompts</h4>
+<a href="/prompts/">Prompt Library</a>
+<a href="/prompts/product-video/">Product Video Prompts</a>
+<a href="/prompts/dialogue/">Dialogue Prompts</a>
+<a href="/prompts/anime/">Anime Prompts</a>
+<a href="/prompts/long-take/">Long-Take Prompts</a>
+<a href="/prompts/social-media/">Social Media Prompts</a>
+<a href="/prompts/short-drama/">Short Drama Prompts</a>
+<a href="/prompts/talking-head/">Talking-Head Prompts</a>
+<a href="/prompts/real-estate/">Real Estate Prompts</a>
+<a href="/templates/">Prompt Templates</a>
+<a href="/tools/ai-script-generator/">AI Script Generator</a>
+<a href="/tools/youtube-script-generator/">YouTube Script Generator</a>
+<a href="/tools/tiktok-script-generator/">TikTok Script Generator</a>
+</div>
+<div>
+<h4>Use Cases, Guides &amp; Blog</h4>
+<a href="/use-cases/">All Use Cases</a>
+<a href="/use-cases/ecommerce-ads/">Ecommerce Ads</a>
+<a href="/use-cases/music-videos/">Music Videos</a>
+<a href="/use-cases/social-media-content/">Social Media Content</a>
+<a href="/use-cases/short-drama/">Short Drama</a>
+<a href="/use-cases/education/">Education &amp; Explainers</a>
+<a href="/use-cases/real-estate-tours/">Real Estate Tours</a>
+<a href="/guides/">Guides</a>
+<a href="/guides/what-is-happywan/">What Is HappyWan AI</a>
+<a href="/guides/happywan-prompt-guide/">Prompt Guide</a>
+<a href="/blog/">Blog</a>
+</div>
+<div>
+<h4>Site &amp; Legal</h4>
+<a href="/">Home</a>
+<a href="/studio/">Open Studio</a>
+<a href="/account/">My Account &amp; Credits</a>
+<a href="/my-videos/">My Videos</a>
+<a href="/pricing/">Pricing</a>
+<a href="/ai-info/">AI Info</a>
+<a href="/contact/">Contact</a>
+<a href="mailto:support@happywangenerator.online">support@happywangenerator.online</a>
+<a href="/terms/">Terms of Service</a>
+<a href="/privacy/">Privacy Policy</a>
+<a href="/acceptable-use/">Acceptable Use Policy</a>
+</div>
+</div>
+<p class="disc">HappyWan Generator is an independent service and is not affiliated with Alibaba or the HappyWan team. HappyWan is a product of Alibaba; this site provides independent access, templates and guides for it.</p>
+<div class="fbottom"><span>© 2026 HappyWan Generator</span><span>45 seconds · one pass · native sound</span></div>
+</div></footer>
+
+<script>
+(function(){
+var CFG = {"platform": "tiktok", "aspect": "9:16", "sceneSec": 10};
+var $=function(id){return document.getElementById(id)};
+var variant=0, lastScript='';
+function hash(s){var h=0;for(var i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))>>>0}return h}
+function pick(arr,seed){return arr[(seed)%arr.length]}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
+var HOOKS={
+ curiosity:['Nobody tells you this about {t} — until it costs you.','I tested {t} for 30 days. The result surprised me.','Stop scrolling: {t} works completely differently than you think.','The {t} mistake almost everyone makes in the first minute.'],
+ tutorial:['Here is exactly how to do {t}, step by step.','{T} in under a minute — no fluff, just the steps.','If I had to start {t} from zero, this is the order I would use.','Watch closely: this is the {t} workflow that actually works.'],
+ story:['It started with one small decision about {t}.','Three months ago, {t} nearly ended everything. Then this happened.','She had one chance to get {t} right.','This is the story nobody expected from {t}.'],
+ list:['Five things about {t} that change everything.','Three {t} rules I wish I had known earlier.','Seven {t} ideas, ranked from good to game-changing.','Four signs your {t} is about to take off.'],
+ review:['I tried {t} so you do not have to guess.','Honest verdict on {t}: what worked, what did not.','Is {t} worth it? I put it to the test.','{T}, reviewed without the sponsorship script.'],
+ sales:['Your {t} problem has a simpler fix than you think.','Meet the easiest way to handle {t}.','Still struggling with {t}? Watch this.','This is what {t} looks like when it just works.']
+};
+var BEATS={
+ tutorial:[['Set up','Show the starting point and the one thing viewers need ready before step one.','First, get this ready — it makes everything after it easy.'],
+  ['Step one','Demonstrate the first action slowly, camera close on the key detail.','Step one: do this, and watch what changes.'],
+  ['Step two','Show the second action and the common mistake to avoid, side by side.','Step two — and avoid this mistake, it ruins the result.'],
+  ['Step three','Complete the process and reveal the finished result in one clean shot.','Finally, this last move locks it in. Look at that.'],
+  ['Recap','Quick montage of the three steps, then the result held to camera.','That is the whole process: setup, three steps, done.']],
+ list:[['Point one','Introduce the first item with a concrete visual example.','Number one — and it is the one most people skip.'],
+  ['Point two','Second item, shown in action rather than described.','Number two changes how you think about this.'],
+  ['Point three','Third item with a before-and-after contrast.','Number three. Compare these two and you will see why.'],
+  ['Point four','Fourth item, the counterintuitive one, held a beat longer.','Number four sounds wrong. It is not.'],
+  ['Final point','Save the strongest item for last and land it with the payoff shot.','And number five — the one that makes the rest work.']],
+ story:[['The setup','Establish the character, place and what is at stake in one image.','Everything was normal — until it was not.'],
+  ['The problem','The obstacle arrives; show the reaction, not just the event.','Then the problem showed up, and there was no easy way out.'],
+  ['The attempt','First attempt fails or falls short; tension rises.','The first try failed. Of course it did.'],
+  ['The turn','The insight or decision that changes the direction.','That is when she saw what everyone else had missed.'],
+  ['The payoff','Resolution shot that mirrors the opening image, transformed.','And that is how it ended — nothing like it began.']],
+ review:[['First impression','Unbox or open on the product/topic in real use, no studio gloss.','First impression: this is not what I expected.'],
+  ['The test','Put it through the hardest realistic test you can show on camera.','So I tested it the hard way.'],
+  ['What works','Show the strongest result with evidence on screen.','Here is what genuinely impressed me.'],
+  ['What does not','Show the weakness honestly; do not hide it.','And here is the part nobody puts in the ads.'],
+  ['Verdict','Final shot with a clear who-it-is-for recommendation.','Verdict: worth it if this sounds like you.']],
+ curiosity:[['The claim','State the surprising claim over the strongest visual proof you have.','This should not work. Watch.'],
+  ['The evidence','Show the evidence step by step, letting viewers verify each part.','Here is the proof, piece by piece.'],
+  ['Why it happens','Explain the mechanism simply, with one clear visual metaphor.','The reason is simpler than the experts make it sound.'],
+  ['The catch','Add the honest limitation so the claim stays credible.','But there is a catch — and it matters.'],
+  ['The takeaway','End with the one action viewers can take today.','Try this once and see it for yourself.']],
+ sales:[['The pain','Open on the frustrating moment your viewer recognises instantly.','You know this moment. Everyone does.'],
+  ['The shift','Introduce the product or method as the turning point.','Then this changed the whole routine.'],
+  ['The demo','Show it working in real time, start to finish, no cuts hiding steps.','Watch — start to finish, no tricks.'],
+  ['The proof','Result shot plus one specific number or comparison.','The difference speaks for itself.'],
+  ['The offer','Clear final frame: what to do next and why now.','Link below — your future self says thanks.']]
+};
+var CTAS={
+ soft:'If this helped, subscribe for the next one — I post every week.',
+ direct:'Tap the link below and try it yourself today.',
+ comment:'Tell me in the comments which part you would try first.',
+ follow:'Follow for part two — the advanced version drops tomorrow.'
+};
+var TONES={friendly:'warm, friendly presenter speaking directly to camera, natural smile, conversational pace',
+ energetic:'high-energy presenter, fast confident delivery, punchy gestures, upbeat music',
+ calm:'calm, clear narration over cinematic footage, measured pace, soft background music',
+ dramatic:'cinematic dramatic tone, low light, deliberate pauses, tense strings under the dialogue',
+ funny:'playful comedic delivery, exaggerated reactions, quick cuts, light pop music'};
+function scenePrompt(topic,beat,vo,style,tone){
+ return 'A '+CFG.sceneSec+'-second '+CFG.aspect+' video about '+topic+'. '+TONES[tone]+'. Scene: '+beat[1]+' The presenter says in English: "'+vo+'" No subtitles, no on-screen text, realistic lip sync, native sound.';
+}
+function generate(){
+ var topic=($('topic').value||'').trim();
+ if(!topic){$('topic').focus();$('hint').textContent='Type a topic first — e.g. "sourdough for beginners".';return}
+ var style=$('style').value, tone=$('tone').value, cta=$('cta').value, len=+$('length').value;
+ var seed=hash(topic.toLowerCase())+variant*7;
+ var hook=pick(HOOKS[style],seed).replace('{t}',topic).replace('{T}',cap(topic));
+ var beats=BEATS[style].slice();
+ var scenes=[{when:'0:00–0:0'+(CFG.platform==='tiktok'?3:5),title:'Hook',visual:'Pattern-interrupt opening shot of '+topic+' at its most interesting moment; presenter looks straight into the lens.',vo:hook}];
+ var per=Math.max(5,Math.round((len-8)/beats.length));
+ var t=CFG.platform==='tiktok'?3:5;
+ beats.forEach(function(b,i){
+   var vo=b[2];
+   scenes.push({when:fmt(t)+'–'+fmt(t+per),title:b[0],visual:b[1].replace('{t}',topic),vo:vo});
+   t+=per;
+ });
+ scenes.push({when:fmt(t)+'–'+fmt(len),title:'Call to action',visual:'Final payoff shot of '+topic+', presenter to camera, end frame held clean for the platform end screen.',vo:CTAS[cta]});
+ var words=scenes.reduce(function(n,s){return n+s.vo.split(/\s+/).length},0);
+ var html='<h2>Your script: '+esc(cap(topic))+'</h2><p class="lede">'+scenes.length+' scenes · about '+words+' spoken words · roughly '+Math.round(words/2.4)+' seconds of speech at a natural pace. Edit any line before filming — then generate each scene as video with one click.</p>';
+ lastScript=cap(topic)+' — script\n\n';
+ scenes.forEach(function(s,i){
+   var prompt=scenePrompt(topic,[s.title,s.visual],s.vo,style,tone);
+   var link='/?prompt='+encodeURIComponent(prompt)+'&aspect='+encodeURIComponent(CFG.aspect)+'&duration='+CFG.sceneSec;
+   html+='<div class="scene"><span class="when">'+s.when+'</span><h3>'+(i+1)+'. '+esc(s.title)+'</h3>'
+     +'<p><b>Visual:</b> '+esc(s.visual)+'</p>'
+     +'<p><b>Say:</b> <span class="vo">"'+esc(s.vo)+'"</span></p>'
+     +'<div class="row"><a class="btn" href="'+link+'">Generate this video</a>'
+     +'<button type="button" class="btn ghost" data-copyscene="'+esc(prompt)+'">Copy scene prompt</button></div></div>';
+   lastScript+=(i+1)+'. '+s.title+' ('+s.when+')\nVisual: '+s.visual+'\nSay: "'+s.vo+'"\nVideo prompt: '+prompt+'\n\n';
+ });
+ html+='<div class="row"><button type="button" class="btn ghost" id="copyscript">Copy full script</button>'
+   +'<button type="button" class="btn ghost" id="downloadscript">Download .txt</button>'
+   +'<button type="button" class="btn ghost" id="regen">Different angle</button></div>'
+   +'<p class="hint" style="text-align:left">Script building is free and runs in your browser. Generating video on the homepage uses credits (8/15/30 per second at 480p/720p/1080p) — there is no free generation tier.</p>';
+ $('result').innerHTML=html;
+ $('hint').textContent='';
+ $('result').scrollIntoView({behavior:'smooth',block:'start'});
+ document.querySelectorAll('[data-copyscene]').forEach(function(b){b.addEventListener('click',function(){copyText(b.getAttribute('data-copyscene'),b,'Copy scene prompt')})});
+ $('copyscript').addEventListener('click',function(){copyText(lastScript,this,'Copy full script')});
+ $('downloadscript').addEventListener('click',function(){
+   var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lastScript],{type:'text/plain'}));
+   a.download=topic.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'-script.txt';a.click();URL.revokeObjectURL(a.href);});
+ $('regen').addEventListener('click',function(){variant++;generate()});
+}
+function fmt(s){var m=Math.floor(s/60),r=s%60;return m+':'+(r<10?'0':'')+r}
+function copyText(text,btn,label){
+ function done(){btn.textContent='Copied ✓';setTimeout(function(){btn.textContent=label},2000)}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done).catch(function(){fb()})}else fb();
+ function fb(){var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}document.body.removeChild(ta)}
+}
+$('generate').addEventListener('click',generate);
+$('topic').addEventListener('keydown',function(e){if(e.key==='Enter')generate()});
+var ex=document.querySelectorAll('[data-example]');
+ex.forEach(function(b){b.addEventListener('click',function(){$('topic').value=b.getAttribute('data-example');variant=0;generate()})});
+})();
+</script>
+
+<script>
+(function(){
+  var link=document.querySelector('nav.main a[href="/auth/google"]');
+  function apply(d){
+    if(link&&d&&d.user){
+      link.textContent=(d.user.name||d.user.email||'Account');
+      link.setAttribute('href','/account/');
+      if(d.user.picture){
+        var img=document.createElement('img');
+        img.src=d.user.picture; img.alt=''; img.width=22; img.height=22;
+        img.style.borderRadius='50%'; img.style.verticalAlign='-6px'; img.style.marginRight='7px';
+        link.prepend(img);
+      }
+    }
+    var so=document.getElementById('signedout'), si=document.getElementById('signedin');
+    if(so&&si&&d&&d.user){
+      so.style.display='none'; si.style.display='block';
+      var who=document.getElementById('who'), em=document.getElementById('email'), cr=document.getElementById('credits');
+      if(who) who.textContent=d.user.name?('Signed in as '+d.user.name):'Your account';
+      if(em) em.textContent=d.user.email||'';
+      if(cr) cr.textContent=d.credits;
+    }
+  }
+  function load(tries){
+    fetch('/api/me',{cache:'no-store'}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(apply).catch(function(){
+      if(tries>0) setTimeout(function(){ load(tries-1); },1400);
+    });
+  }
+  load(2);
+})();
+</script>
+</body>
+</html>
+
