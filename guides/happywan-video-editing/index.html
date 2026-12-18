@@ -132,7 +132,7 @@ pre code{background:none;border:none;padding:0}
 <p class="row"><a class="btn" href="/studio/?mode=edit">Edit a video</a><a class="btn ghost" href="/guides/happywan-prompt-guide/">Prompt guide</a></p></div>
 
 <div class="card"><h2>Write the delta first</h2>
-<p>An edit prompt has two halves: what changes, and what must stay locked. Lead with a plain verb:</p>
+<p>An edit prompt has two halves: what changes, and what must stay locked. Lead with a plain verb. For more help, use the <a href="/guides/happywan-prompt-guide/">HappyWan prompt guide</a>, browse the <a href="/prompts/">prompt library</a>, or start from a <a href="/templates/">prompt template</a>.</p>
 <div class="grid">
 <div class="cell"><h3>Replace</h3><p>Swap one element for another: a person, product, outfit or prop. Name the replacement's key traits, then lock gestures, lip movement, speech and framing.</p></div>
 <div class="cell"><h3>Remove</h3><p>Take an object or person out and say what fills the space — the wall, pavement or crowd behind it — so the model does not invent a new scene.</p></div>
@@ -146,14 +146,14 @@ pre code{background:none;border:none;padding:0}
 <ul class="steps">
 <li><strong>Length follows the source.</strong> Editing keeps the original duration (the output can land a fraction of a second shorter), so there is no duration to choose — the model is told to match the input.</li>
 <li><strong>Frame follows the source.</strong> Aspect ratio is adaptive: the edit inherits your clip's framing rather than imposing a new one.</li>
-<li><strong>Billing counts input plus output.</strong> A 10-second 720p edit is billed as 20 seconds of work: 20 × 15 = <strong>300 credits</strong> in our studio. The same arithmetic applies at 480p (8 credits/second) and 1080p (30 credits/second).</li>
+<li><strong>Billing counts input plus output.</strong> A 10-second 720p edit is billed as 20 seconds of work: 20 × 15 = <strong>300 credits</strong> in our studio. The same arithmetic applies at 480p (8 credits/second) and 1080p (30 credits/second). See <a href="/pricing/">pricing</a> for the full rates.</li>
 <li><strong>Edits take longer.</strong> Expect roughly one-and-a-half to two times the wait of a comparable fresh generation.</li>
 </ul></div>
 
 <div class="card"><h2>Edit vs extend vs regenerate</h2>
 <table><tr><th>Route</th><th>Use it when</th><th>What you get back</th></tr>
-<tr><td><strong>Edit</strong></td><td>Most of the clip is right; one element, segment or the style is wrong</td><td>A full-length revised clip</td></tr>
-<tr><td><strong>Extend</strong></td><td>The shot works but ends too early</td><td><strong>Only the newly generated segment</strong> — you join it to the original in your editor; billing still counts input plus new seconds</td></tr>
+<tr><td><strong><a href="/models/happywan-video-editor/">Edit</a></strong></td><td>Most of the clip is right; one element, segment or the style is wrong</td><td>A full-length revised clip</td></tr>
+<tr><td><strong><a href="/models/happywan-45-second-video/">Extend</a></strong></td><td>The shot works but ends too early</td><td><strong>Only the newly generated segment</strong> — you join it to the original in your editor; billing still counts input plus new seconds</td></tr>
 <tr><td><strong>Regenerate</strong></td><td>The concept, casting or camera work is wrong throughout</td><td>A fresh clip; draft at 480p first</td></tr></table>
 <p>Extension accepts video input only — no reference images or audio alongside — and can add footage before, after, or on both sides of the source. For a one-direction extension the returned file is just the added piece, which surprises people; budget the join into your workflow.</p></div>
 
@@ -161,7 +161,7 @@ pre code{background:none;border:none;padding:0}
 <ul class="steps">
 <li>One clear change per request beats five vague ones. If two changes interact, describe both and what stays locked between them.</li>
 <li>Describe the source as it actually looks. Instructions that contradict the footage ("change the blue car" when the car is red) confuse the edit.</li>
-<li>Keep dialogue edits short and quoted, with the speaker visible; audio-only changes (new line, new music) are a supported edit type.</li>
+<li>Keep dialogue edits short and quoted, with the speaker visible; audio-only changes (new line, new music) are a supported edit type. Browse the <a href="/prompts/dialogue/">dialogue prompt library</a> for examples.</li>
 <li>Download finished videos promptly and keep your own copy — result links are retained for a limited window.</li>
 </ul>
 <p class="row"><a class="btn" href="/studio/?mode=edit">Open Edit mode</a><a class="btn ghost" href="/pricing/">See pricing</a></p></div>
