@@ -15,6 +15,18 @@
 // submit/poll direct to api.fdai.xyz and bypass the relay plugin layer.
 // Otherwise use Alexander's relay. Model names on fdai have no -short.
 export function relayProvider(env, force) {
+  // MAGI-2: direct to fdai with a magi-group token when
+  // FDAI_MAGI_API_KEY is set; otherwise the relay, once a magi
+  // channel exists there. HappyWan routing is unchanged.
+  if (force === "magi") {
+    if (env.FDAI_MAGI_API_KEY) {
+      return { name: "fdai-magi", base: env.FDAI_BASE_URL || "https://api.fdai.xyz", key: env.FDAI_MAGI_API_KEY };
+    }
+    return { name: "relay", base: env.RELAY_BASE_URL, key: env.RELAY_API_KEY };
+  }
+  if (force === "fdai-magi" && env.FDAI_MAGI_API_KEY) {
+    return { name: "fdai-magi", base: env.FDAI_BASE_URL || "https://api.fdai.xyz", key: env.FDAI_MAGI_API_KEY };
+  }
   if ((force === "fdai" || (!force && env.FDAI_API_KEY)) && env.FDAI_API_KEY) {
     return { name: "fdai", base: env.FDAI_BASE_URL || "https://api.fdai.xyz", key: env.FDAI_API_KEY };
   }
@@ -33,12 +45,12 @@ function relayHeaders(env, force) {
   };
 }
 
-export async function relaySubmit(env, { model, prompt, duration, ...extra }) {
-  const p = relayProvider(env);
-  if (p.name === "fdai") model = model.replace(/-short$/, "");
+export async function relaySubmit(env, { model, prompt, duration, ...extra }, force) {
+  const p = relayProvider(env, force);
+  if (p.name.startsWith("fdai")) model = model.replace(/-short$/, "");
   const res = await fetch(`${p.base}/v1/video/generations`, {
     method: "POST",
-    headers: relayHeaders(env),
+    headers: relayHeaders(env, force),
     body: JSON.stringify({ model, prompt, duration, ...extra }),
     signal: AbortSignal.timeout(60000),
   });
