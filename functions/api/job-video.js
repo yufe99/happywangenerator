@@ -8,7 +8,7 @@
 // upstream for a fresh one before giving up.
 import { currentUser, json } from "../_shared.js";
 import { relayConfigured, relayPoll, relayProvider } from "../_relay.js";
-import { refreshJob, isOpen } from "../_jobs.js";
+import { refreshJob, isOpen, findOwnedJob } from "../_jobs.js";
 
 const LOCALHOST = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?/;
 
@@ -44,9 +44,22 @@ async function tryFetch(url, prov, range) {
       continue;
     }
     const type = res.headers.get("Content-Type") || "";
-    // An expired signed URL answers 403/404, or 200 with a JSON/HTML
+    // Some provider content endpoints answer 200 JSON carrying the
+    // real (signed) video URL instead of bytes — follow it.
+    if (res.ok && /json/i.test(type)) {
+      const text = await res.text().catch(() => "");
+      const m =
+        text.match(/"(?:video_url|result_url|output_url|download_url|url)"\s*:\s*"(https?:[^"]+)"/) ||
+        text.match(/https?:\/\/[^"\\\s]+\.(?:mp4|mov|webm)(?:\?[^"\\\s]*)?/i);
+      if (m) {
+        target = (m[1] || m[0]).replace(/\\\//g, "/");
+        continue;
+      }
+      return { failed: true, httpStatus: res.status };
+    }
+    // An expired signed URL answers 403/404, or 200 with an HTML
     // error body — neither is a video.
-    if (!res.ok || !res.body || /json|html|xml|text\//i.test(type)) {
+    if (!res.ok || !res.body || /html|xml|text\//i.test(type)) {
       try { await res.body?.cancel(); } catch {}
       return { failed: true, httpStatus: res.status };
     }
@@ -61,10 +74,8 @@ export async function onRequestGet({ request, env }) {
   const params = new URL(request.url).searchParams;
   const id = params.get("id");
   if (!id) return json({ error: "id_required" }, 400);
-  const raw = await env.KV.get(`job:${id}`);
-  if (!raw) return json({ error: "job_not_found" }, 404);
-  const job = JSON.parse(raw);
-  if (job.sub !== user.sub) return json({ error: "job_not_found" }, 404);
+  const job = await findOwnedJob(env, user, id);
+  if (!job) return json({ error: "job_not_found" }, 404);
 
   // The player may be the first read after the job finished upstream.
   if (isOpen(job)) await refreshJob(env, job);
@@ -92,12 +103,14 @@ export async function onRequestGet({ request, env }) {
     try {
       const r = await relayPoll(env, job.relay_id, job.provider, job.poll_path);
       if (r.path) job.poll_path = r.path;
-      if (r.url && r.url !== job.result_url) {
-        job.result_url = r.url;
-        job.result_url_at = new Date().toISOString();
-        await env.KV.put(`job:${job.id}`, JSON.stringify(job), {
-          expirationTtl: 30 * 24 * 3600,
-        });
+      if (r.url) {
+        if (r.url !== job.result_url) {
+          job.result_url = r.url;
+          job.result_url_at = new Date().toISOString();
+          await env.KV.put(`job:${job.id}`, JSON.stringify(job), {
+            expirationTtl: 30 * 24 * 3600,
+          });
+        }
         upstream = await attempt(r.url);
       }
     } catch (e) {
