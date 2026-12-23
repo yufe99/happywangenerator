@@ -5,7 +5,7 @@
 // (raw upstream links are signed and expire).
 import { currentUser, json } from "../_shared.js";
 import { totalBalance } from "../_packs.js";
-import { refreshJob, publicResultUrl, directSourceUrl } from "../_jobs.js";
+import { refreshJob, publicResultUrl, directSourceUrl, findOwnedJob } from "../_jobs.js";
 
 export async function onRequestGet({ request, env }) {
   const user = await currentUser(request, env);
@@ -13,10 +13,8 @@ export async function onRequestGet({ request, env }) {
 
   const id = new URL(request.url).searchParams.get("id");
   if (!id) return json({ error: "id_required" }, 400);
-  const raw = await env.KV.get(`job:${id}`);
-  if (!raw) return json({ error: "job_not_found" }, 404);
-  const job = JSON.parse(raw);
-  if (job.sub !== user.sub) return json({ error: "job_not_found" }, 404);
+  const job = await findOwnedJob(env, user, id);
+  if (!job) return json({ error: "job_not_found" }, 404);
 
   await refreshJob(env, job);
 
