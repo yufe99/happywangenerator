@@ -31,6 +31,7 @@ export async function onRequestGet({ request, env }) {
     free: Boolean(job.free),
     refunded: job.refunded,
     error: job.error || null,
+    last_poll_error: job.last_poll_error || null,
     balance,
   });
 }
