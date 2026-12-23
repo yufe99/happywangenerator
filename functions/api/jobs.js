@@ -39,6 +39,7 @@ export async function onRequestGet({ request, env }) {
       source_url: directSourceUrl(j),
       refunded: Boolean(j.refunded),
       error: j.error || null,
+      last_poll_error: j.last_poll_error || null,
       created_at: j.created_at,
       prompt: String(j.prompt || "").slice(0, 120),
     })),
