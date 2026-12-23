@@ -74,6 +74,9 @@ async function handleGenerate(ctx) {
   // existing video; upstream bills input + output seconds, so edit
   // jobs cost 2x the per-second rate for the source duration).
   const mode = body.mode === "edit" ? "edit" : "generate";
+  if (mode === "edit" && model.provider === "magi") {
+    return json({ error: "edit_not_supported", message: "MAGI-2 editing is not available yet; use HappyWan for edits." }, 400);
+  }
   const ASPECTS = ["16:9", "9:16", "1:1", "4:3", "3:4", "21:9"];
   const aspect = ASPECTS.includes(body.aspect) ? body.aspect : "16:9";
   let sourceUrl = null;
@@ -185,7 +188,7 @@ async function handleGenerate(ctx) {
     aspect: mode === "edit" ? "adaptive" : aspect,
     source_url: sourceUrl,
     relay_id: null,
-    provider: relayProvider(env).name,
+    provider: relayProvider(env, model.provider).name,
     scan_request_id: scanRequestId,
     status: "submitting",
     result_url: null,
@@ -231,7 +234,7 @@ async function handleGenerate(ctx) {
       };
   const submit = (async () => {
     try {
-      const relayId = await relaySubmit(env, payload);
+      const relayId = await relaySubmit(env, payload, model.provider);
       job.relay_id = relayId;
       job.status = "queued";
       await env.KV.put(`job:${jobId}`, JSON.stringify(job), { expirationTtl: 30 * 24 * 3600 });
