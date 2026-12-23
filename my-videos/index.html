@@ -199,25 +199,40 @@ pre code{background:none;border:none;padding:0}
 </div></footer>
 <script>
 function esc(x){return String(x||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
-(async function(){
+var OPEN={submitting:1,queued:1,running:1};
+var LABEL={submitting:'Submitting\u2026',queued:'Queued\u2026',running:'Generating\u2026',succeeded:'Done',failed:'Failed (refunded)'};
+var lastSig='',polls=0;
+function render(jobs){
   var msg=document.getElementById('msg'), grid=document.getElementById('grid');
-  var r; try{ r=await fetch('/api/jobs',{cache:'no-store'}); }catch(e){ msg.textContent='Network error — please refresh.'; return; }
-  if(r.status===401){ document.getElementById('signedout').style.display='block'; msg.textContent=''; return; }
-  if(!r.ok){ msg.textContent='Could not load your videos — please refresh.'; return; }
-  var d=await r.json(), jobs=d.jobs||[];
-  if(!jobs.length){ msg.innerHTML='No videos yet. <a href="/studio/">Create your first video in the Studio</a>.'; return; }
-  msg.textContent=jobs.length+' recent generation'+(jobs.length>1?'s':'');
+  if(!jobs.length){ msg.innerHTML='No videos yet. <a href="/studio/">Create your first video in the Studio</a>.'; grid.innerHTML=''; return; }
+  var open=jobs.some(function(j){return OPEN[j.status];});
+  msg.textContent=jobs.length+' recent generation'+(jobs.length>1?'s':'')+(open?' \u00b7 still generating \u2014 this page updates itself':'');
   grid.innerHTML=jobs.map(function(j){
     var when=(j.created_at||'').slice(0,16).replace('T',' ');
-    var player=j.result_url?'<video controls preload="metadata" src="'+esc(j.result_url)+'" style="width:100%;aspect-ratio:16/9;background:#000;display:block"></video>'
-      :'<div style="aspect-ratio:16/9;background:#17171a;display:flex;align-items:center;justify-content:center;color:var(--faint)">'+esc(j.status)+'</div>';
-    var actions=j.result_url?'<div class="row"><a class="btn grad" href="'+esc(j.result_url)+'" download>Download</a>'
-      +'<a class="btn ghost" href="/studio/?mode=edit&source='+encodeURIComponent(j.result_url)+'&duration='+encodeURIComponent(j.duration||10)+'">Edit this video</a></div>':'';
+    var player=j.result_url?'<video controls preload="none" src="'+esc(j.result_url)+'" style="width:100%;aspect-ratio:16/9;background:#000;display:block"></video>'
+      :'<div style="aspect-ratio:16/9;background:#17171a;display:flex;align-items:center;justify-content:center;color:var(--faint)">'+esc(LABEL[j.status]||j.status)+'</div>';
+    var dl=j.result_url?j.result_url+(j.result_url.indexOf('?')>=0?'&':'?')+'download=1':'';
+    var actions=j.result_url?'<div class="row"><a class="btn grad" href="'+esc(dl)+'" download>Download</a>'
+      +(j.source_url?'<a class="btn ghost" href="/studio/?mode=edit&source='+encodeURIComponent(j.source_url)+'&duration='+encodeURIComponent(j.duration||10)+'">Edit this video</a>':'')+'</div>':'';
     return '<div class="mcard">'+player+'<div class="inner"><p>'+esc(j.prompt)+'</p>'
-      +'<p class="meta">'+esc(when)+' · '+(j.mode==='edit'?'edit · ':'')+esc(j.model)+' · '+esc(j.duration)+'s · '+esc(j.cost)+' credits · '+esc(j.status)+'</p>'
+      +'<p class="meta">'+esc(when)+' \u00b7 '+(j.mode==='edit'?'edit \u00b7 ':'')+esc(j.model)+' \u00b7 '+esc(j.duration)+'s \u00b7 '+esc(j.cost)+' credits \u00b7 '+esc(LABEL[j.status]||j.status)+'</p>'
       +actions+'</div></div>';
   }).join('');
-})();
+}
+async function load(){
+  var msg=document.getElementById('msg');
+  var r; try{ r=await fetch('/api/jobs',{cache:'no-store'}); }catch(e){ if(!lastSig)msg.textContent='Network error \u2014 please refresh.'; return; }
+  if(r.status===401){ document.getElementById('signedout').style.display='block'; msg.textContent=''; return; }
+  if(!r.ok){ if(!lastSig)msg.textContent='Could not load your videos \u2014 please refresh.'; return; }
+  var d=await r.json(), jobs=d.jobs||[];
+  // Only re-render on change, so a playing video is never reset.
+  var sig=jobs.map(function(j){return j.id+':'+j.status+':'+(j.result_url||'');}).join('|');
+  if(sig!==lastSig){ lastSig=sig; render(jobs); }
+  // Keep reconciling while anything is still generating (the list
+  // endpoint polls upstream), up to ~15 minutes on this page.
+  if(jobs.some(function(j){return OPEN[j.status];}) && polls<60){ polls++; setTimeout(load,15000); }
+}
+load();
 </script>
 <script>
 (function(){
