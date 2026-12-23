@@ -1,47 +1,140 @@
 // GET /api/job-video?id=... — stream a finished video to its owner.
-// The relay returns result URLs on its own localhost origin, which
-// customers cannot open; this endpoint fetches the content from the
-// relay with the server-side key and streams it back.
+//
+// The browser only ever sees this same-origin URL. Raw upstream
+// result links cannot be handed out: the relay returns URLs on its
+// own localhost origin, and fdai/DashScope links are signed and
+// expire (the "dead link" in My Videos). This endpoint fetches the
+// bytes server-side, and when the stored URL has expired it re-polls
+// upstream for a fresh one before giving up.
 import { currentUser, json } from "../_shared.js";
-import { relayConfigured, relayProvider } from "../_relay.js";
+import { relayConfigured, relayPoll, relayProvider } from "../_relay.js";
+import { refreshJob, isOpen } from "../_jobs.js";
+
+const LOCALHOST = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?/;
+
+// Fetch a candidate URL, following redirects manually so localhost
+// relay redirects can be rebased onto the provider's public origin.
+// The bearer key is only sent to the provider origin, never to a
+// third-party result host.
+async function tryFetch(url, prov, range) {
+  let target = url;
+  for (let hop = 0; hop < 4; hop++) {
+    const rebased = LOCALHOST.test(target);
+    if (rebased) target = target.replace(LOCALHOST, prov.base || "");
+    let host = "";
+    try { host = new URL(target).host; } catch { return null; }
+    let provHost = "";
+    try { provHost = new URL(prov.base).host; } catch {}
+    const headers = {
+      "User-Agent":
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/130 Safari/537.36",
+      Referer: "https://www.jianying.com/",
+    };
+    if (prov.key && host === provHost) headers.Authorization = `Bearer ${prov.key}`;
+    if (range) headers.Range = range;
+    let res;
+    try {
+      res = await fetch(target, { headers, redirect: "manual" });
+    } catch {
+      return null;
+    }
+    const loc = res.headers.get("Location");
+    if (loc && res.status >= 300 && res.status < 400) {
+      target = new URL(loc, target).toString();
+      continue;
+    }
+    const type = res.headers.get("Content-Type") || "";
+    // An expired signed URL answers 403/404, or 200 with a JSON/HTML
+    // error body — neither is a video.
+    if (!res.ok || !res.body || /json|html|xml|text\//i.test(type)) {
+      try { await res.body?.cancel(); } catch {}
+      return { failed: true, httpStatus: res.status };
+    }
+    return { res };
+  }
+  return { failed: true, httpStatus: 0 };
+}
 
 export async function onRequestGet({ request, env }) {
   const user = await currentUser(request, env);
   if (!user) return json({ error: "not_signed_in" }, 401);
-  const id = new URL(request.url).searchParams.get("id");
+  const params = new URL(request.url).searchParams;
+  const id = params.get("id");
   if (!id) return json({ error: "id_required" }, 400);
   const raw = await env.KV.get(`job:${id}`);
   if (!raw) return json({ error: "job_not_found" }, 404);
   const job = JSON.parse(raw);
   if (job.sub !== user.sub) return json({ error: "job_not_found" }, 404);
+
+  // The player may be the first read after the job finished upstream.
+  if (isOpen(job)) await refreshJob(env, job);
+  if (job.status !== "succeeded") {
+    return json({ error: "not_ready", status: job.status }, 409);
+  }
+
   const prov = relayProvider(env, job.provider);
-  if (!relayConfigured(env) || !job.relay_id) return json({ error: "not_ready" }, 503);
-  let upstream;
-  try {
-    const direct = job.result_url && /^https?:\/\//.test(job.result_url) && !/localhost|127\.0\.0\.1/.test(job.result_url)
-      ? job.result_url : null;
-    upstream = direct
-      ? await fetch(direct, { redirect: "manual", headers: { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/130 Safari/537.36", Referer: "https://www.jianying.com/" } })
-      : await fetch(
-          `${prov.base}/v1/videos/${encodeURIComponent(job.relay_id)}/content`,
-          { headers: { Authorization: `Bearer ${prov.key}` }, redirect: "manual" }
-        );
-    const loc = upstream.headers.get("Location");
-    if (loc && upstream.status >= 300 && upstream.status < 400) {
-      const target = loc.replace(/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?/, prov.base);
-      upstream = await fetch(target, { headers: { Authorization: `Bearer ${prov.key}` } });
+  const range = request.headers.get("Range");
+  let lastStatus = 0;
+
+  const attempt = async (url) => {
+    if (!url) return null;
+    const r = await tryFetch(url, prov, range);
+    if (r && r.res) return r.res;
+    if (r && r.httpStatus) lastStatus = r.httpStatus;
+    return null;
+  };
+
+  // 1) Stored result URL (direct signed link or localhost relay URL).
+  let upstream = await attempt(job.result_url);
+
+  // 2) Stored URL expired/dead: re-poll upstream for a fresh URL.
+  if (!upstream && job.relay_id && relayConfigured(env, job.provider)) {
+    try {
+      const r = await relayPoll(env, job.relay_id, job.provider, job.poll_path);
+      if (r.path) job.poll_path = r.path;
+      if (r.url && r.url !== job.result_url) {
+        job.result_url = r.url;
+        job.result_url_at = new Date().toISOString();
+        await env.KV.put(`job:${job.id}`, JSON.stringify(job), {
+          expirationTtl: 30 * 24 * 3600,
+        });
+        upstream = await attempt(r.url);
+      }
+    } catch (e) {
+      if (e.httpStatus) lastStatus = e.httpStatus;
     }
-  } catch (e) {
-    return json({ error: "video_fetch_failed", detail: String((e && e.message) || e).slice(0, 200) }, 200);
   }
-  if (!upstream.ok || !upstream.body) {
-    return json({ error: "video_unavailable", http_status: upstream.status }, 200);
+
+  // 3) Provider content endpoints (OpenAI-style and plugin-style).
+  if (!upstream && job.relay_id && prov.base && prov.key) {
+    for (const path of [
+      `/v1/videos/${encodeURIComponent(job.relay_id)}/content`,
+      `/v1/video/generations/${encodeURIComponent(job.relay_id)}/content`,
+    ]) {
+      upstream = await attempt(`${prov.base}${path}`);
+      if (upstream) break;
+    }
   }
-  return new Response(upstream.body, {
-    headers: {
-      "Content-Type": upstream.headers.get("Content-Type") || "video/mp4",
-      "Content-Disposition": `attachment; filename="happywan-${job.id}.mp4"`,
-      "Cache-Control": "private, no-store",
-    },
-  });
+
+  if (!upstream) {
+    return json(
+      { error: "video_unavailable", http_status: lastStatus || null },
+      502
+    );
+  }
+
+  const download = params.get("download") === "1";
+  const headers = {
+    "Content-Type": upstream.headers.get("Content-Type") || "video/mp4",
+    // Inline by default so <video> can play it; attachment only for
+    // the explicit Download button.
+    "Content-Disposition": `${download ? "attachment" : "inline"}; filename="happywan-${job.id}.mp4"`,
+    "Cache-Control": "private, no-store",
+    "Accept-Ranges": upstream.headers.get("Accept-Ranges") || "bytes",
+  };
+  for (const h of ["Content-Length", "Content-Range"]) {
+    const v = upstream.headers.get(h);
+    if (v) headers[h] = v;
+  }
+  return new Response(upstream.body, { status: upstream.status, headers });
 }
