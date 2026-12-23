@@ -139,11 +139,12 @@ pre code{background:none;border:none;padding:0}
 </div>
 <p class="hint" id="g_refs_notice" style="text-align:left;display:none"></p>
 <div id="panel_generate">
-<label class="fld">Resolution
+<label class="fld">Model / resolution
 <select id="g_model">
 <option value="happywan-480p">HappyWan 480p — 8 credits/sec</option>
 <option value="happywan-720p" selected>HappyWan 720p — 15 credits/sec</option>
 <option value="happywan-1080p">HappyWan 1080p — 30 credits/sec</option>
+<option value="magi-2-1080p">MAGI-2 1080p — 30 credits/sec (4–12s)</option>
 </select></label>
 <label class="fld">Aspect ratio
 <select id="g_aspect">
@@ -190,11 +191,13 @@ button.btn{cursor:pointer;border:none;font:inherit}
 .preset.on{background:var(--acc);color:#fff;border-color:var(--acc)}
 </style>
 <script>
-const PRICES={'happywan-480p':8,'happywan-720p':15,'happywan-1080p':30};
+const PRICES={'happywan-480p':8,'happywan-720p':15,'happywan-1080p':30,'magi-2-1080p':30};
+const LIMITS={'magi-2-1080p':[4,12]};
+function clampM(v,m){const L=LIMITS[m]||[2,45];return Math.max(L[0],Math.min(L[1],parseInt(v||'10',10)||10));}
 const $=id=>document.getElementById(id);
 let me=null, mode='generate';
 function clampD(v){return Math.max(2,Math.min(45,parseInt(v||'10',10)||10));}
-function estimate(){const m=$('g_model').value;const d=clampD($('g_duration').value);$('g_estimate').textContent='Estimated cost: '+(PRICES[m]*d)+' credits for '+d+'s at '+PRICES[m]+' credits/sec.';document.querySelectorAll('#g_presets .preset').forEach(b=>b.classList.toggle('on',+b.dataset.d===d));}
+function estimate(){const m=$('g_model').value;const d=clampM($('g_duration').value,m);$('g_duration').value=d;$('g_estimate').textContent='Estimated cost: '+(PRICES[m]*d)+' credits for '+d+'s at '+PRICES[m]+' credits/sec.';document.querySelectorAll('#g_presets .preset').forEach(b=>b.classList.toggle('on',+b.dataset.d===d));}
 function estimateEdit(){const m=$('e_model').value;const d=clampD($('e_duration').value);$('e_estimate').textContent='Estimated cost: '+(2*PRICES[m]*d)+' credits — editing is billed on input + output seconds (2 × '+d+'s × '+PRICES[m]+' credits/sec).';}
 function setMode(m){mode=m;$('panel_generate').style.display=m==='generate'?'block':'none';$('panel_edit').style.display=m==='edit'?'block':'none';$('tab_generate').className='btn '+(m==='generate'?'grad':'ghost');$('tab_edit').className='btn '+(m==='edit'?'grad':'ghost');$('g_msg').textContent='';}
 $('tab_generate').addEventListener('click',()=>setMode('generate'));
@@ -205,8 +208,9 @@ document.querySelectorAll('#g_presets .preset').forEach(b=>b.addEventListener('c
 (function(){const q=new URLSearchParams(location.search);
 if(q.get('prompt'))$('g_prompt').value=q.get('prompt');
 const res=q.get('resolution');if(res&&PRICES['happywan-'+res])$('g_model').value='happywan-'+res;
+const qm=q.get('model');if(qm&&PRICES[qm])$('g_model').value=qm;
 const asp=q.get('aspect');if(asp&&[...$('g_aspect').options].some(o=>o.value===asp))$('g_aspect').value=asp;
-if(q.get('duration'))$('g_duration').value=clampD(q.get('duration'));
+if(q.get('duration'))$('g_duration').value=clampM(q.get('duration'),$('g_model').value);
 if(q.get('mode')==='edit'){setMode('edit');if(q.get('source'))$('e_source').value=q.get('source');if(q.get('prompt'))$('e_prompt').value=q.get('prompt');if(res&&PRICES['happywan-'+res])$('e_model').value='happywan-'+res;}
 if(q.get('refs')){var rn=$('g_refs_notice');rn.style.display='block';rn.textContent='Reference files noted: '+q.get('refs')+' — reference upload opens soon; generation is currently text-only, so these files have not been sent or used yet.';}
 estimate();estimateEdit();})();
@@ -214,7 +218,7 @@ estimate();estimateEdit();})();
 async function loadHistory(){try{const r=await fetch('/api/jobs',{cache:'no-store'});if(!r.ok)return;const d=await r.json();if(!d.jobs||!d.jobs.length)return;$('g_history').innerHTML='<h3 style="margin:18px 0 8px">Your recent generations · <a href="/my-videos/">My Videos</a></h3>'+d.jobs.map(j=>'<p class="hint" style="text-align:left">'+(j.created_at||'').slice(0,16).replace('T',' ')+' · '+(j.mode==='edit'?'edit · ':'')+j.model+' · '+j.duration+'s · '+j.cost+' credits · '+j.status+(j.result_url?' · <a href="'+j.result_url+'" download>Download video</a> · <a href="#" class="editthis" data-url="'+j.result_url.replace(/"/g,'&quot;')+'" data-d="'+j.duration+'">Edit this video</a>':'')+'<br>'+String(j.prompt||'').replace(/</g,'&lt;')+'</p>').join('')+'<p class="hint" style="text-align:left">Download finished videos promptly — result links are kept for a limited time.</p>';document.querySelectorAll('.editthis').forEach(a=>a.addEventListener('click',ev=>{ev.preventDefault();setMode('edit');$('e_source').value=a.dataset.url;$('e_duration').value=clampD(a.dataset.d);estimateEdit();window.scrollTo({top:0,behavior:'smooth'});}));}catch(e){}}
 async function poll(id,btn){const msg=$('g_msg');for(let i=0;i<180;i++){await new Promise(s=>setTimeout(s,10000));let j;try{const r=await fetch('/api/job?id='+encodeURIComponent(id),{cache:'no-store'});j=await r.json();}catch(e){continue;} $('g_credits').textContent=j.balance; if(j.status==='succeeded'){msg.textContent='Done — charged '+j.cost+' credits. Download it below; it also stays in your history on this page.';loadHistory();$('g_result').innerHTML='<video controls src="'+j.result_url+'"></video><p class="hint" style="text-align:left"><a href="'+j.result_url+'" download>Download video</a></p>';btn.disabled=false;return;} if(j.status==='failed'){msg.textContent='Generation failed — '+j.cost+' credits were refunded to your balance.';btn.disabled=false;loadHistory();return;} msg.textContent='Generating… status: '+j.status+' (this can take several minutes for long videos)'; } msg.textContent='Still generating — check My account later for the result.';btn.disabled=false;}
 async function submit(body,btn){const msg=$('g_msg');msg.textContent='';$('g_result').innerHTML='';btn.disabled=true;msg.textContent='Submitting…';let r,j;try{r=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});var tx=await r.text();try{j=JSON.parse(tx);}catch(e2){msg.textContent='Could not start: HTTP '+r.status+' — '+tx.replace(/<[^>]*>/g,' ').slice(0,160);btn.disabled=false;return;}}catch(e){msg.textContent='Network error — '+(e&&e.message?e.message:'please try again.');btn.disabled=false;return;} if(r.status===401){msg.textContent='Sign in first — redirecting to Google sign-in…';setTimeout(()=>location.href='/auth/google?return=/studio/',800);return;} if(r.status===503){msg.textContent='The generation channel is being connected — your account and credits are ready, generation opens the moment it lands.';btn.disabled=false;return;} if(r.status===402){msg.innerHTML='Not enough credits: this needs <b>'+j.needed+'</b> credits and you have <b>'+j.balance+'</b>. <a href="/pricing/" style="display:inline-block;margin-top:8px;padding:10px 18px;border-radius:10px;background:#7c3aed;color:#fff;font-weight:700;text-decoration:none">Buy credits</a>';btn.disabled=false;return;} if(r.status===422){msg.textContent=j.message||'This prompt could not be accepted.';btn.disabled=false;return;} if(!r.ok){msg.textContent='Could not start: '+(j.error||r.status)+(j.message?' — '+j.message:'')+(j.detail?' — '+j.detail:'');btn.disabled=false;return;} $('g_credits').textContent=j.balance;msg.textContent='Submitted — charged '+j.cost+' credits. Generating…';poll(j.job_id,btn);}
-$('g_go').addEventListener('click',()=>{const body={mode:'generate',model:$('g_model').value,aspect:$('g_aspect').value,duration:clampD($('g_duration').value),prompt:$('g_prompt').value};if(!body.prompt.trim()){$('g_msg').textContent='Write a prompt first.';return;}submit(body,$('g_go'));});
+$('g_go').addEventListener('click',()=>{const body={mode:'generate',model:$('g_model').value,aspect:$('g_aspect').value,duration:clampM($('g_duration').value,$('g_model').value),prompt:$('g_prompt').value};if(!body.prompt.trim()){$('g_msg').textContent='Write a prompt first.';return;}submit(body,$('g_go'));});
 $('e_go').addEventListener('click',()=>{const body={mode:'edit',model:$('e_model').value,duration:clampD($('e_duration').value),prompt:$('e_prompt').value,source_url:$('e_source').value.trim()};if(!/^https:\/\//.test(body.source_url)){$('g_msg').textContent='Paste an https link to the source video first.';return;}if(!body.prompt.trim()){$('g_msg').textContent='Describe what should change first.';return;}submit(body,$('e_go'));});
 </script>
 </main>
