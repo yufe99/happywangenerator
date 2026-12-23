@@ -87,8 +87,17 @@ async function handleGenerate(ctx) {
     if (!ok) return json({ error: "bad_source_url", message: "Paste an https link to the source video." }, 400);
   }
 
-  if (!relayConfigured(env)) {
-    return json({ error: "generation_not_configured" }, 503);
+  // Per-model channel check, before any charge: MAGI-2 needs its own
+  // fdai token (the relay has no magi channel), so without it refuse
+  // here instead of charging, failing upstream, and refunding.
+  if (!relayConfigured(env, model.provider)) {
+    return json(
+      {
+        error: "generation_not_configured",
+        message: "This model's generation channel is being connected — please try again shortly.",
+      },
+      503
+    );
   }
 
   await diag("before_scan");
