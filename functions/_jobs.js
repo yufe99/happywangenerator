@@ -101,6 +101,47 @@ export async function refreshJob(env, job) {
   return job;
 }
 
+// Resolve a job for its owner. The list endpoint finds jobs through
+// the per-user index (jobs:{sub}); the single-job and video-proxy
+// endpoints used to look up only job:{id} and demand an exact
+// job.sub === user.sub match, so any id/scope drift between the two
+// paths (a relay task id instead of our job id, a "job:"-prefixed
+// id, a sub stored as a number) showed "Done" in My Videos while
+// the player got job_not_found. Look up the same way the list does:
+// direct key first, then the owner's index, matching either our job
+// id or the upstream relay id. Presence in the owner's index is the
+// ownership proof; a direct hit owned by somebody else (and absent
+// from this user's index) still 404s.
+export async function findOwnedJob(env, user, rawId) {
+  const id = String(rawId || "").trim().replace(/^job:/, "");
+  if (!id || !user || user.sub == null) return null;
+  const sub = String(user.sub);
+  const get = async (key) => {
+    try {
+      // Shortest cache the KV API allows: a stale negative read in
+      // this PoP must not hide a job the list just reconciled.
+      const raw = await env.KV.get(key, { cacheTtl: 30 });
+      return raw ? JSON.parse(raw) : null;
+    } catch {
+      return null;
+    }
+  };
+  const direct = await get(`job:${id}`);
+  if (direct && String(direct.sub) === sub) return direct;
+  const idx = (await get(`jobs:${sub}`)) || [];
+  if (Array.isArray(idx)) {
+    for (const idxId of [...new Set(idx)].slice(0, 50)) {
+      const job = idxId === id && direct ? direct : await get(`job:${idxId}`);
+      if (!job) continue;
+      if (String(job.id) === id || (job.relay_id && String(job.relay_id) === id)) {
+        if (String(job.sub) !== sub) job.sub = sub; // index wins; repair drift
+        return job;
+      }
+    }
+  }
+  return null;
+}
+
 const LOCALHOST = /localhost|127\.0\.0\.1/;
 
 // What the browser should play/download: always our own proxy, never
@@ -109,7 +150,9 @@ const LOCALHOST = /localhost|127\.0\.0\.1/;
 // in My Videos a day later. The proxy re-polls upstream for a fresh
 // URL when the stored one has expired.
 export function publicResultUrl(job) {
-  return job.status === "succeeded" ? `/api/job-video?id=${job.id}` : null;
+  return job.status === "succeeded"
+    ? `/api/job-video?id=${encodeURIComponent(job.id)}`
+    : null;
 }
 
 // Direct upstream URL, only for handing to the edit pipeline (which
