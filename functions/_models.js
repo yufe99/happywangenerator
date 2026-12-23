@@ -29,6 +29,21 @@ export const MODELS = {
     minDuration: 2,
     maxDuration: 45,
   },
+  // MAGI-2 (Sand.ai) via fdai magi2-s-1080p. Pricing benchmarked
+  // 2026-12-23 against MAGI-2 shell sites (magi2app, magi-2ai.io,
+  // magi2video, magi2gen, magi2ai.io, magi-2ai.art): packs average
+  // ~$0.39/s, subscriptions ~$0.20-0.25/s at 1080p. 30 credits/s
+  // puts us at ~$0.30-0.36/s on packs, ~$0.25-0.30/s on plans.
+  // Duration 4-12s = fdai magi-普通2 group; widen to 30 only when
+  // the token group (官可) is confirmed to allow it.
+  "magi-2-1080p": {
+    label: "MAGI-2 1080p",
+    relayModel: "magi2-s-1080p", relayModelShort: "magi2-s-1080p",
+    pricePerSecond: 30,
+    minDuration: 4,
+    maxDuration: 12,
+    provider: "magi",
+  },
 };
 
 export function publicModels() {
