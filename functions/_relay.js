@@ -122,37 +122,33 @@ function pickStatus(data) {
 }
 
 function pickUrl(data) {
-  // 1) A URL under a result-ish key (metadata.video_url, results[0].url…).
+  // Collect every result-ish URL, then rank: a direct media file
+  // (…/x.mp4 on a filer/OSS host) beats a provider /content proxy
+  // endpoint. fdai's content endpoint is broken for MAGI-2 (403
+  // "request blocked: port 8089 is not allowed" — its own SSRF
+  // guard blocks its internal filer), while the same poll payload
+  // carries the real mp4 under properties/output video_url.
+  const found = [];
   for (const [k, v] of walk(data)) {
-    if (
-      (URL_KEYS.includes(k) ||
-        /(video|result|output|download|play|file)[_-]?url/i.test(k) ||
-        /url[_-]?(video|result)/i.test(k)) &&
-      typeof v === "string" &&
-      /^https?:\/\//.test(v) && !INPUT_KEY.test(k)
-    ) return v;
+    if (typeof v !== "string" || !/^https?:\/\//.test(v) || INPUT_KEY.test(k)) continue;
+    const resultish =
+      URL_KEYS.includes(k) ||
+      /(video|result|output|download|play|file)[_-]?url/i.test(k) ||
+      /url[_-]?(video|result)/i.test(k) ||
+      k === "result" || k === "results" || k === "output";
+    const mediaish = /\.(?:mp4|mov|webm)(?:\?|$)/i.test(v) || /mime_type=video/i.test(v);
+    if (resultish || mediaish) found.push(v);
   }
-  // result/results as a bare URL string or list of them.
-  for (const [k, v] of walk(data)) {
-    if ((k === "result" || k === "results") && typeof v === "string" && /^https?:\/\//.test(v)) return v;
-  }
-  // 2) output as a bare string / array of strings.
-  for (const [k, v] of walk(data)) {
-    if (k === "output" && typeof v === "string" && /^https?:\/\//.test(v)) return v;
-    if (k === "output" && Array.isArray(v)) {
-      const s = v.find((x) => typeof x === "string" && /^https?:\/\//.test(x));
-      if (s) return s;
-    }
-  }
-  // 3) Any video-looking URL anywhere (signed OSS links etc.), but
-  //    never one stored under an input/reference key.
-  for (const [k, v] of walk(data)) {
-    if (
-      typeof v === "string" && !INPUT_KEY.test(k) &&
-      /^https?:\/\/[^" ]+(?:\.(?:mp4|mov|webm)(?:\?|$)|mime_type=video)/i.test(v)
-    ) return v;
-  }
-  return null;
+  if (!found.length) return null;
+  const rank = (u) => {
+    let path = u;
+    try { path = new URL(u).pathname; } catch {}
+    if (/\.(?:mp4|mov|webm)$/i.test(path)) return 0; // direct file
+    if (/\/content\/?$/i.test(path)) return 2; // provider proxy endpoint
+    return 1;
+  };
+  found.sort((a, b) => rank(a) - rank(b));
+  return found[0];
 }
 
 export async function relaySubmit(env, { model, prompt, duration, ...extra }, force) {
