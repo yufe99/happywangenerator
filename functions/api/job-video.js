@@ -22,7 +22,7 @@ import { relayConfigured, relayPoll, relayProvider } from "../_relay.js";
 import { refreshJob, isOpen, findOwnedJob } from "../_jobs.js";
 
 const LOCALHOST = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?/;
-const HEADER_TIMEOUT_MS = 25000;
+const HEADER_TIMEOUT_MS = 60000;
 
 function diagUrl(url) {
   try {
@@ -142,8 +142,12 @@ async function tryFetch(url, prov, range, attempts, label) {
     // rejecting those was a false 502. We normalise the type to
     // video/mp4 on the way out when upstream didn't say video/*.
     if (!res.ok || !res.body || /html|xml/.test(type)) {
-      attempts.push({ label, url: diagUrl(target), status: res.status, type, range: Boolean(range), ms });
-      try { await res.body?.cancel(); } catch {}
+      let snippet = "";
+      try {
+        snippet = (await res.text()).slice(0, 300)
+          .replace(/https?:\/\/[^"\s]+/g, "<url>");
+      } catch {}
+      attempts.push({ label, url: diagUrl(target), status: res.status, type, range: Boolean(range), ms, body: snippet });
       return { failed: true, httpStatus: res.status };
     }
     attempts.push({ label, url: diagUrl(target), status: res.status, type, range: Boolean(range), ms });
@@ -154,9 +158,10 @@ async function tryFetch(url, prov, range, attempts, label) {
 }
 
 async function handle({ request, env }, headOnly) {
+  const params = new URL(request.url).searchParams;
+  const diag = params.get("diag") === "1";
   const user = await currentUser(request, env);
   if (!user) return json({ error: "not_signed_in" }, 401);
-  const params = new URL(request.url).searchParams;
   const id = params.get("id");
   if (!id) return json({ error: "id_required" }, 400);
   const job = await findOwnedJob(env, user, id);
@@ -182,19 +187,55 @@ async function handle({ request, env }, headOnly) {
     const key = `${label}|${url}`;
     if (tried.has(key)) return null;
     tried.add(key);
-    let r = await tryFetch(url, prov, range, attempts, label);
+    // Provider content endpoints mishandle Range and are slow to
+    // first byte: never send Range there, one long attempt instead
+    // of range+norange double timeouts. Signed CDN links keep Range.
+    let useRange = range;
+    try {
+      if (prov.base && new URL(url).host === new URL(prov.base).host) useRange = null;
+    } catch {}
+    const r = await tryFetch(url, prov, useRange, attempts, label);
     if (r && r.res) return r.res;
     if (r && r.httpStatus) lastStatus = r.httpStatus;
-    if (range) {
-      r = await tryFetch(url, prov, null, attempts, `${label}-norange`);
-      if (r && r.res) return r.res;
-      if (r && r.httpStatus) lastStatus = r.httpStatus;
+    if (useRange) {
+      const r2 = await tryFetch(url, prov, null, attempts, `${label}-norange`);
+      if (r2 && r2.res) return r2.res;
+      if (r2 && r2.httpStatus) lastStatus = r2.httpStatus;
     }
     return null;
   };
 
+  // 0) Stored URL is a provider /content proxy endpoint: those are
+  //    broken/slow for some channels (fdai MAGI-2 403s on its own
+  //    filer port) while a re-poll returns the direct mp4. Refresh
+  //    first instead of burning attempts on the proxy.
+  let upstream = null;
+  const storedIsContent = (() => {
+    try {
+      return prov.base && job.result_url &&
+        new URL(job.result_url).host === new URL(prov.base).host &&
+        /\/content\/?$/.test(new URL(job.result_url).pathname);
+    } catch { return false; }
+  })();
+  if (storedIsContent && job.relay_id && relayConfigured(env, job.provider)) {
+    try {
+      const r = await relayPoll(env, job.relay_id, job.provider, job.poll_path);
+      if (r.path) job.poll_path = r.path;
+      if (r.url && r.url !== job.result_url) {
+        job.result_url = r.url;
+        job.result_url_at = new Date().toISOString();
+        await env.KV.put(`job:${job.id}`, JSON.stringify(job), {
+          expirationTtl: 30 * 24 * 3600,
+        });
+        attempts.push({ label: "repoll-first", url: diagUrl(r.url), note: "direct_url" });
+      }
+    } catch (e) {
+      attempts.push({ label: "repoll-first", error: String((e && e.message) || e).slice(0, 200) });
+    }
+  }
+
   // 1) Stored result URL (direct signed link or provider content URL).
-  let upstream = await attempt(job.result_url, "stored");
+  upstream = await attempt(job.result_url, "stored");
 
   // 2) Provider content endpoints (OpenAI-style and plugin-style),
   //    skipping any URL already tried as the stored one.
@@ -233,11 +274,24 @@ async function handle({ request, env }, headOnly) {
     }
   }
 
+  console.log("job-video attempts", JSON.stringify(attempts));
   if (!upstream) {
+    // 424, not 502: Cloudflare replaces origin 502/503/504 with its
+    // own error page, swallowing this diagnostic JSON entirely.
     return json(
       { error: "video_unavailable", http_status: lastStatus || null, attempts },
-      502
+      424
     );
+  }
+  if (diag) {
+    const info = {
+      ok: true, upstream_status: upstream.status,
+      upstream_type: upstream.headers.get("Content-Type"),
+      upstream_length: upstream.headers.get("Content-Length"),
+      attempts,
+    };
+    try { await upstream.body?.cancel(); } catch {}
+    return json(info, 200);
   }
 
   const download = params.get("download") === "1";
@@ -263,10 +317,16 @@ async function handle({ request, env }, headOnly) {
   return new Response(upstream.body, { status: upstream.status, headers });
 }
 
-export async function onRequestGet(ctx) {
-  return handle(ctx, false);
+async function safe(ctx, headOnly) {
+  try {
+    return await handle(ctx, headOnly);
+  } catch (e) {
+    console.log("job-video crash", String((e && e.stack) || e).slice(0, 500));
+    return json(
+      { error: "video_proxy_crash", detail: String((e && e.message) || e).slice(0, 300) },
+      424
+    );
+  }
 }
-
-export async function onRequestHead(ctx) {
-  return handle(ctx, true);
-}
+export async function onRequestGet(ctx) { return safe(ctx, false); }
+export async function onRequestHead(ctx) { return safe(ctx, true); }
