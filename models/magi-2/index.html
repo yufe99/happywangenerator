@@ -153,6 +153,14 @@ pre code{background:none;border:none;padding:0}
 <section class="hero"><span class="tag">Model guide · live in the Studio</span>
 <h1>MAGI-2 AI Video Model</h1>
 <p class="sub">Sand.ai's 1080p audio-video model, selectable in our Studio today — 4–12 seconds with native synchronized sound at 30 credits per second.</p>
+
+<div class="card"><h2>Example generations</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px">
+<div><video controls autoplay muted loop playsinline preload="metadata" poster="/assets/examples/magi2-cat-4s.jpg" style="width:100%;aspect-ratio:16/9;object-fit:cover;background:#000;border-radius:12px;display:block"><source src="/assets/examples/magi2-cat-4s.mp4" type="video/mp4"></video><p class="meta">Model: MAGI-2 1080p · Duration: 4s · Prompt: &ldquo;a cat walking in a garden, natural sound&rdquo;</p></div>
+<div><video controls autoplay muted loop playsinline preload="metadata" poster="/assets/examples/magi2-ramen-4s.jpg" style="width:100%;aspect-ratio:16/9;object-fit:cover;background:#000;border-radius:12px;display:block"><source src="/assets/examples/magi2-ramen-4s.mp4" type="video/mp4"></video><p class="meta">Model: MAGI-2 1080p · Duration: 4s · Prompt: &ldquo;Steam rising from a bowl of ramen, chopsticks lifting noodles, close-up, warm restaurant light, appetizing&rdquo;</p></div>
+<div><video controls autoplay muted loop playsinline preload="metadata" poster="/assets/examples/magi2-mountains-4s.jpg" style="width:100%;aspect-ratio:16/9;object-fit:cover;background:#000;border-radius:12px;display:block"><source src="/assets/examples/magi2-mountains-4s.mp4" type="video/mp4"></video><p class="meta">Model: MAGI-2 1080p · Duration: 4s · Prompt: &ldquo;Timelapse of clouds racing over snow-capped mountains at sunrise, light sweeping across the peaks&rdquo;</p></div>
+<div><video controls autoplay muted loop playsinline preload="metadata" poster="/assets/examples/magi2-skateboard-4s.jpg" style="width:100%;aspect-ratio:16/9;object-fit:cover;background:#000;border-radius:12px;display:block"><source src="/assets/examples/magi2-skateboard-4s.mp4" type="video/mp4"></video><p class="meta">Model: MAGI-2 1080p · Duration: 4s · Prompt: &ldquo;A skateboarder lands a kickflip at golden hour in a city plaza, slow motion, dust in sunlight, cinematic&rdquo;</p></div>
+</div></div>
 <div class="tool">
 <div class="notice"><strong>Live:</strong> MAGI-2 is selectable in the Studio as <strong>MAGI-2 1080p — 30 credits/second</strong> (4–12 seconds, native sound included, no free generation). The entry below opens the Studio with MAGI-2 already selected; nothing is charged until you confirm there, and failed renders are refunded in full.</div>
 <label>1. Pick a scene template — it fills the prompt and settings below</label>
@@ -176,6 +184,7 @@ pre code{background:none;border:none;padding:0}
 <p style="margin-top:14px"><span class="cost" id="cost"></span> <span class="meta">No free generation — every render is paid credits. Nothing is charged until you confirm in the Studio.</span></p>
 <p class="row"><a class="btn grad" id="go" href="/studio/">Generate with MAGI-2 →</a><a class="btn ghost" href="/pricing/">Pricing</a></p>
 </div></section>
+
 
 <div class="card"><h2>What is MAGI-2?</h2>
 <p class="lede">MAGI-2 is Sand.ai's flagship audio-video generation model. According to Sand.ai's launch post, it generates up to <strong>30 seconds of 1080p video at 25 fps with native, synchronized audio</strong> — dialogue with lip-sync, foley, ambience and music in the same pass — supports six aspect ratios, omni-reference across images, video and audio (up to 20 media items per native request), precision timeline control and video editing. Sand.ai describes a 480B-parameter mixture-of-experts model (about 28B active) trained on roughly 4T tokens. Source: <a href="https://sand.ai/blog/magi-2" rel="noopener">Sand.ai — MAGI-2 launch post</a>.</p>
