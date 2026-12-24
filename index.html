@@ -126,7 +126,123 @@ pre code{background:none;border:none;padding:0}
 @media(max-width:760px){.hero h1{font-size:36px}.stats{grid-template-columns:1fr 1fr 1fr;gap:8px}.stat b{font-size:34px}.grid,.models{grid-template-columns:1fr}.hub{grid-template-columns:1fr 1fr}nav.main a{padding:7px 8px;font-size:14px}}
 </style>
 <meta name="waffo-verify" content="77f87662add8d47412d9919ecfb17125">
-<script>/* Analytics: formal domain only, so preview (pages.dev) traffic does not pollute GA4/Clarity. */(function(){var h=location.hostname;if(h!=="happywangenerator.online"&&h!=="www.happywangenerator.online")return;(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zsu0tbe8lq");var g=document.createElement("script");g.async=1;g.src="https://www.googletagmanager.com/gtag/js?id=G-YDZJGJDFE6";document.head.appendChild(g);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-YDZJGJDFE6");})();</script></head>
+<script>
+/* Analytics: production domains only, so preview (pages.dev) traffic does not pollute
+ * measurement. GA4 and Clarity were the existing tags; GTM, Plausible and Cloudflare
+ * Web Analytics are added for this production rollout. All loaders use
+ * document.createElement("script") and are independent of API/database availability.
+ * The track() helper below is defined on every page and reports site events to the
+ * page's own /api/_site/events Worker (preview and production). */
+(function(){
+  var h = location.hostname;
+  var isProd = h === "happywangenerator.cc" || h === "www.happywangenerator.cc" ||
+               h === "happywangenerator.online" || h === "www.happywangenerator.online";
+
+  if (isProd) {
+    // Clarity (existing tag)
+    (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zsu0tbe8lq");
+
+    // GA4 (existing tag)
+    var g = document.createElement("script");
+    g.async = 1;
+    g.src = "https://www.googletagmanager.com/gtag/js?id=G-YDZJGJDFE6";
+    document.head.appendChild(g);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function(){ dataLayer.push(arguments); };
+    window.gtag("js", new Date());
+    window.gtag("config", "G-YDZJGJDFE6");
+
+    // Google Tag Manager
+    window.dataLayer.push({'gtm.start': new Date().getTime(), 'event': 'gtm.js'});
+    var gtm = document.createElement("script");
+    gtm.async = 1;
+    gtm.src = "https://www.googletagmanager.com/gtm.js?id=GTM-W65T987T";
+    document.head.appendChild(gtm);
+
+    // Plausible
+    var pl = document.createElement("script");
+    pl.defer = true;
+    pl.src = "https://plausible.shipsolo.io/js/script.js";
+    pl.setAttribute("data-domain", "happywangenerator.cc");
+    document.head.appendChild(pl);
+
+    // Cloudflare Web Analytics
+    var cf = document.createElement("script");
+    cf.defer = true;
+    cf.src = "https://static.cloudflareinsights.com/beacon.min.js";
+    cf.setAttribute("data-cf-beacon", '{"token":"71aa155407984085b24342b0dccc1b5f"}');
+    document.head.appendChild(cf);
+  }
+
+  // --- Site events helper (the one track() for this page) ---
+  window.__shipsiteEvents = window.__shipsiteEvents || [];
+  window.__shipsiteTrack = function(name, props) {
+    var p = Object.assign({}, props || {});
+    var probe = (document.documentElement.getAttribute('data-shipsite-probe') === '1') ||
+                (navigator.webdriver === true);
+    if (probe) p.probe = 1;
+    // Respect DNT / GPC: no measurement to vendors or the Worker.
+    var dnt = navigator.doNotTrack;
+    var gpc = navigator.globalPrivacyControl === true;
+    var allowed = !(dnt === '1' || dnt === 'yes' || gpc);
+    window.__shipsiteEvents.push({ name: name, path: location.pathname, at: new Date().toISOString(), props: p });
+    if (!allowed) return;
+    try {
+      if (window.gtag) window.gtag('event', name, p);
+      if (window.plausible) window.plausible(name, { props: p });
+      if (window.clarity) { window.clarity('event', name); window.clarity('set', 'funnel_step', name); }
+    } catch (e) {}
+    try {
+      var payload = JSON.stringify({ name: name, path: location.pathname, props: p, sid: '' });
+      var url = '/api/_site/events';
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon(url, new Blob([payload], { type: 'application/json' }));
+      } else {
+        fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload, keepalive: true }).catch(function(){});
+      }
+    } catch (e) {}
+  };
+
+  // Report page_view on every page. entrance is true when this opens a
+  // visit: the referrer is empty or another host, and the page was not
+  // reloaded. The entrance carries where the visit came from (referrer
+  // host and validated utm labels); nothing is kept in the browser.
+  (function reportPageView() {
+    var nav = performance.getEntriesByType('navigation')[0];
+    var isReload = nav && nav.type === 'reload';
+    var ref = document.referrer;
+    var refHost = '';
+    try { if (ref) refHost = new URL(ref).hostname; } catch (e) {}
+    var isExternal = !refHost || refHost !== location.hostname;
+    var entrance = isExternal && !isReload;
+    var props = {};
+    if (entrance) {
+      props.entrance = true;
+      if (refHost && refHost !== location.hostname) props.referrer = refHost;
+      try {
+        var qs = new URLSearchParams(location.search);
+        ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function(k) {
+          var v = qs.get(k);
+          if (v && /^[a-zA-Z0-9_.-]{1,64}$/.test(v)) props[k] = v;
+        });
+      } catch (e) {}
+    }
+    window.__shipsiteTrack('page_view', props);
+  })();
+
+  // export: the plan reports export on a press of a[download].
+  document.addEventListener('click', function(ev) {
+    var a = ev.target && ev.target.closest ? ev.target.closest('a[download]') : null;
+    if (a) window.__shipsiteTrack('export', {});
+  });
+
+  // cta_click: the main "Open Studio" navigation CTA.
+  document.addEventListener('click', function(ev) {
+    var a = ev.target && ev.target.closest ? ev.target.closest('a.cta[href^="/studio/"]') : null;
+    if (a) window.__shipsiteTrack('cta_click', { moment: 'page', offer: 'open-studio' });
+  });
+})();
+</script></head>
 <body>
 <div class="promo">480p from <b>8 credits/second</b> — a 5-second clip is 40 credits. <a href="/studio/">Open the studio</a></div>
 <header class="site"><div class="wrap">
@@ -210,9 +326,9 @@ $('tab_h_edit').addEventListener('click',function(){setTab(true);});
 try{var saved=JSON.parse(localStorage.getItem('hw_home')||'null');if(saved){if(saved.prompt)$('prompt').value=saved.prompt;if(saved.aspect)$('h_aspect').value=saved.aspect;if(saved.res)$('h_res').value=saved.res;if(saved.dur)$('h_dur').value=saved.dur;}}catch(e){}
 try{var qp=new URLSearchParams(location.search);var qprompt=qp.get('prompt');if(qprompt){$('prompt').value=qprompt;var qa=qp.get('aspect');if(qa&&['16:9','9:16','1:1','4:3','3:4','21:9'].indexOf(qa)>=0)$('h_aspect').value=qa;var qd=qp.get('duration');if(qd&&['2','3','4','5','10','15','30','45'].indexOf(qd)>=0)$('h_dur').value=qd;$('prompt').dispatchEvent(new Event('input',{bubbles:true}));$('h_hint').textContent='Prompt prefilled from the script tool — review it, then press ↑ to generate. Generation uses credits (8/15/30 per second at 480p/720p/1080p); nothing has been submitted yet.';}}catch(e){}
 function msg(t){$('h_hint').textContent=t;}
-async function poll(id,btn){for(var i=0;i<180;i++){await new Promise(function(r){setTimeout(r,10000)});var j;try{var r=await fetch('/api/job?id='+encodeURIComponent(id),{cache:'no-store'});j=await r.json();}catch(e){continue;}
-if(j.status==='succeeded'){msg('Done — charged '+j.cost+' credits.');$('h_result').innerHTML='<video controls style="width:100%;border-radius:12px;margin-top:12px" src="'+j.result_url+'"></video><p class="hint"><a href="'+j.result_url+'" download>Download video</a> · <a href="/my-videos/">My Videos</a></p>';btn.textContent='↑';return;}
-if(j.status==='failed'){msg('Generation failed — '+j.cost+' credits were refunded. Please try again.');btn.textContent='↑';return;}
+async function poll(id,btn,opts){opts=opts||{};for(var i=0;i<180;i++){await new Promise(function(r){setTimeout(r,10000)});var j;try{var r=await fetch('/api/job?id='+encodeURIComponent(id),{cache:'no-store'});j=await r.json();}catch(e){continue;}
+if(j.status==='succeeded'){msg('Done — charged '+j.cost+' credits.');$('h_result').innerHTML='<video controls style="width:100%;border-radius:12px;margin-top:12px" src="'+j.result_url+'"></video><p class="hint"><a href="'+j.result_url+'" download>Download video</a> · <a href="/my-videos/">My Videos</a></p>';btn.textContent='↑';window.__shipsiteTrack('task_complete',{duration:opts.duration,resolution:opts.resolution});return;}
+if(j.status==='failed'){msg('Generation failed — '+j.cost+' credits were refunded. Please try again.');btn.textContent='↑';window.__shipsiteTrack('task_error',{reason:'provider_error'});return;}
 msg('Generating… status: '+j.status+' (a few minutes for long videos)');}
 msg('Still generating — check My Videos later.');btn.textContent='↑';}
 $('h_go').addEventListener('click',async function(ev){ev.preventDefault();var btn=this;
@@ -220,11 +336,11 @@ var body={mode:'generate',model:'happywan-'+$('h_res').value,aspect:$('h_aspect'
 if(!body.prompt.trim()){msg('Write a prompt first.');return;}
 try{localStorage.setItem('hw_home',JSON.stringify({prompt:body.prompt,aspect:body.aspect,res:$('h_res').value,dur:String(body.duration)}));}catch(e){}
 btn.textContent='…';msg('Submitting…');
-var r,j;try{r=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});var tx=await r.text();try{j=JSON.parse(tx);}catch(e2){msg('Could not start: HTTP '+r.status+' — '+tx.replace(/<[^>]*>/g,' ').slice(0,160));btn.textContent='↑';return;}}catch(e){msg('Network error — '+(e&&e.message?e.message:'please try again.'));btn.textContent='↑';return;}
+var r,j;try{r=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});var tx=await r.text();try{j=JSON.parse(tx);}catch(e2){msg('Could not start: HTTP '+r.status+' — '+tx.replace(/<[^>]*>/g,' ').slice(0,160));btn.textContent='↑';return;}}catch(e){msg('Network error — '+(e&&e.message?e.message:'please try again.'));btn.textContent='↑';window.__shipsiteTrack('task_error',{reason:'network'});return;}
 if(r.status===401){msg('Sign in first — your prompt is saved here. Redirecting to Google sign-in…');setTimeout(function(){location.href='/auth/google?return=/?generate=1';},800);return;}
 if(r.status===402){$('h_hint').innerHTML='Not enough credits: this needs <b>'+j.needed+'</b> credits and you have <b>'+j.balance+'</b>. <a href="/pricing/" style="display:inline-block;margin-top:8px;padding:10px 18px;border-radius:10px;background:#7c3aed;color:#fff;font-weight:700;text-decoration:none">Buy credits</a>';btn.textContent='↑';return;}
-if(!r.ok){msg('Could not start: '+((j&&(j.message||j.detail||j.error))||r.status));btn.textContent='↑';return;}
-msg('Submitted — charged '+j.cost+' credits. Generating…');poll(j.job_id,btn);});
+if(!r.ok){msg('Could not start: '+((j&&(j.message||j.detail||j.error))||r.status));btn.textContent='↑';window.__shipsiteTrack('task_error',{reason:'start_failed'});return;}
+msg('Submitted — charged '+j.cost+' credits. Generating…');window.__shipsiteTrack('task_start',{duration:body.duration,resolution:$('h_res').value,aspect:$('h_aspect').value});poll(j.job_id,btn,{duration:body.duration,resolution:$('h_res').value});});
 })();
 </script>
 </section>
