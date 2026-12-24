@@ -136,7 +136,15 @@ pre code{background:none;border:none;padding:0}
 <div class="stat"><b>1080p</b><span>top resolution, with 720p and 480p drafting tiers</span></div>
 </div></div>
 
+<div class="card"><h2>Example generations</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px">
+<div><video controls autoplay muted loop playsinline preload="metadata" poster="/assets/examples/happywan-beach-4s.jpg" style="width:100%;aspect-ratio:16/9;object-fit:cover;background:#000;border-radius:12px;display:block"><source src="/assets/examples/happywan-beach-4s.mp4" type="video/mp4"></video><p class="meta">Model: HappyWan 480p · Duration: 4s · Prompt: &ldquo;A beautiful girl in a swimsuit is running and playing in the ocean water by the beach.&rdquo;</p></div>
+<div><video controls autoplay muted loop playsinline preload="metadata" poster="/assets/examples/happywan-redcar-4s.jpg" style="width:100%;aspect-ratio:16/9;object-fit:cover;background:#000;border-radius:12px;display:block"><source src="/assets/examples/happywan-redcar-4s.mp4" type="video/mp4"></video><p class="meta">Model: HappyWan 480p · Duration: 4s · Prompt: &ldquo;A red sports car drifts around a mountain road corner at sunset, tire smoke, aerial tracking shot&rdquo;</p></div>
+<div><video controls autoplay muted loop playsinline preload="metadata" poster="/assets/examples/happywan-anime-4s.jpg" style="width:100%;aspect-ratio:16/9;object-fit:cover;background:#000;border-radius:12px;display:block"><source src="/assets/examples/happywan-anime-4s.mp4" type="video/mp4"></video><p class="meta">Model: HappyWan 480p · Duration: 4s · Prompt: &ldquo;Anime girl with flowing hair standing on a rooftop at dusk, city lights below, wind blowing petals past&rdquo;</p></div>
+</div></div>
+
 <div class="card"><h2>Four routes in</h2>
+
 <div class="grid">
 <div class="cell"><h3>Text to video</h3><p>A structured prompt alone — overview, setup, timed shots — for scenes up to 45 seconds with synced sound.</p></div>
 <div class="cell"><h3>Frame conditioning</h3><p>First frame, last frame only, or first + last bridging. Prompt only the motion and camera travel; the frame supplies the look.</p></div>
@@ -144,9 +152,10 @@ pre code{background:none;border:none;padding:0}
 <div class="cell"><h3>Edit &amp; extend</h3><p>Replace, remove or restyle part of an existing clip, or generate a continuation segment. See the <a href="/guides/happywan-video-editing/">editing guide</a>.</p></div>
 </div></div>
 
+
 <div class="card"><h2>Specifications</h2>
 <table><tr><th>Item</th><th>Specification</th></tr>
-<tr><td>Duration</td><td>2–45 seconds (integer), or model-chosen; edits follow source length</td></tr>
+<tr><td>Duration</td><td>4–45 seconds (integer), or model-chosen; edits follow source length</td></tr>
 <tr><td>Resolution / frame rate</td><td>480p, 720p, 1080p at 24 fps; MP4 or MOV</td></tr>
 <tr><td>Aspect ratios</td><td>adaptive, 21:9, 16:9, 4:3, 1:1, 3:4, 9:16</td></tr>
 <tr><td>Reference limits</td><td>50 images, 10 videos (≤45s total), 10 audio (≤45s total)</td></tr>
