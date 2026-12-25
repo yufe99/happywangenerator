@@ -4,7 +4,7 @@
 <meta charset="UTF-8"><link rel="icon" href="/favicon.ico" sizes="48x48" /><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" /><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>HappyWan AI Video Generator — 45-Second AI Videos in a Single Pass</title>
-<meta name="description" content="HappyWan AI video generator: 2–45 seconds of video in one pass with native dialogue, music and sound. 8/15/30 credits per second (480p/720p/1080p); credit packs from $11.90, subscriptions from $19.90/month.">
+<meta name="description" content="HappyWan AI video generator: 4–45 seconds of video in one pass with native dialogue, music and sound. 8/15/30 credits per second (480p/720p/1080p); credit packs from $11.90, subscriptions from $19.90/month.">
 <link rel="canonical" href="https://happywangenerator.online/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="HappyWan AI Video Generator — 45-Second AI Videos in a Single Pass">
@@ -145,7 +145,7 @@ pre code{background:none;border:none;padding:0}
 <section class="hero">
 <span class="tag">HappyWan AI · Text, image &amp; reference to video</span>
 <h1>45 seconds of finished video.<br><em>One prompt. One pass.</em></h1>
-<p class="sub">The HappyWan AI video generator creates up to 45 seconds of continuous video in a single generation — with dialogue, music and sound effects built in. Pick any length from 2 to 45 seconds; no stitching five-second clips together.</p>
+<p class="sub">The HappyWan AI video generator creates up to 45 seconds of continuous video in a single generation — with dialogue, music and sound effects built in. Pick any length from 4 to 45 seconds; no stitching five-second clips together.</p>
 <div class="genbox">
 <div class="tabs" role="tablist">
 <button type="button" id="tab_h_generate" class="on">Generate</button>
@@ -167,7 +167,7 @@ pre code{background:none;border:none;padding:0}
 <option value="480p">480p</option><option value="720p" selected>720p</option><option value="1080p">1080p</option>
 </select>
 <select class="chip" id="h_dur" aria-label="Duration">
-<option value="2">2s</option><option value="3">3s</option><option value="4">4s</option><option value="5">5s</option><option value="10" selected>10s</option><option value="15">15s</option><option value="30">30s</option><option value="45">45s</option>
+<option value="4">4s</option><option value="5">5s</option><option value="10" selected>10s</option><option value="15">15s</option><option value="30">30s</option><option value="45">45s</option>
 </select>
 <a class="gobtn" id="h_go" href="/studio/" aria-label="Generate video">↑</a>
 </div>
@@ -196,7 +196,7 @@ $('h_upload_btn').addEventListener('click',function(){$('h_files').click();});
 $('h_files').addEventListener('change',function(){Array.prototype.forEach.call(this.files,function(f){files.push(f);});this.value='';renderFiles();upd();});
 function upd(){var d=+$('h_dur').value,r=$('h_res').value;
 var refs=files.length?' Reference upload opens soon — '+files.length+' file'+(files.length>1?'s':'')+' noted, generation is currently text-only and files are not sent yet.':'';
-$('h_hint').textContent='Generate right here — '+d+'s at '+r+' costs '+(R[r]*d)+' credits ('+R[r]+' credits/sec). Any length from 2 to 45 seconds. Generate right here.'+refs;
+$('h_hint').textContent='Generate right here — '+d+'s at '+r+' costs '+(R[r]*d)+' credits ('+R[r]+' credits/sec). Any length from 4 to 45 seconds. Generate right here.'+refs;
 var href='/studio/?prompt='+encodeURIComponent($('prompt').value)+'&duration='+d+'&resolution='+r+'&aspect='+encodeURIComponent($('h_aspect').value);
 if(files.length)href+='&refs='+encodeURIComponent(files.map(function(f){return f.name;}).join(', '));
 $('h_go').href=href;
@@ -207,8 +207,8 @@ $('tab_h_edit').addEventListener('click',function(){setTab(true);});
 ['h_aspect','h_res','h_dur','prompt','h_edit_source','h_edit_prompt','h_edit_res'].forEach(function(id){$(id).addEventListener('input',upd);$(id).addEventListener('change',upd);});upd();})();
 
 (function(){var $=function(id){return document.getElementById(id)};
-try{var saved=JSON.parse(localStorage.getItem('hw_home')||'null');if(saved){if(saved.prompt)$('prompt').value=saved.prompt;if(saved.aspect)$('h_aspect').value=saved.aspect;if(saved.res)$('h_res').value=saved.res;if(saved.dur)$('h_dur').value=saved.dur;}}catch(e){}
-try{var qp=new URLSearchParams(location.search);var qprompt=qp.get('prompt');if(qprompt){$('prompt').value=qprompt;var qa=qp.get('aspect');if(qa&&['16:9','9:16','1:1','4:3','3:4','21:9'].indexOf(qa)>=0)$('h_aspect').value=qa;var qd=qp.get('duration');if(qd&&['2','3','4','5','10','15','30','45'].indexOf(qd)>=0)$('h_dur').value=qd;$('prompt').dispatchEvent(new Event('input',{bubbles:true}));$('h_hint').textContent='Prompt prefilled from the script tool — review it, then press ↑ to generate. Generation uses credits (8/15/30 per second at 480p/720p/1080p); nothing has been submitted yet.';}}catch(e){}
+try{var saved=JSON.parse(localStorage.getItem('hw_home')||'null');if(saved){if(saved.prompt)$('prompt').value=saved.prompt;if(saved.aspect)$('h_aspect').value=saved.aspect;if(saved.res)$('h_res').value=saved.res;if(saved.dur&&['4','5','10','15','30','45'].indexOf(String(saved.dur))>=0)$('h_dur').value=saved.dur;}}catch(e){}
+try{var qp=new URLSearchParams(location.search);var qprompt=qp.get('prompt');if(qprompt){$('prompt').value=qprompt;var qa=qp.get('aspect');if(qa&&['16:9','9:16','1:1','4:3','3:4','21:9'].indexOf(qa)>=0)$('h_aspect').value=qa;var qd=qp.get('duration');if(qd&&['4','5','10','15','30','45'].indexOf(qd)>=0)$('h_dur').value=qd;$('prompt').dispatchEvent(new Event('input',{bubbles:true}));$('h_hint').textContent='Prompt prefilled from the script tool — review it, then press ↑ to generate. Generation uses credits (8/15/30 per second at 480p/720p/1080p); nothing has been submitted yet.';}}catch(e){}
 function msg(t){$('h_hint').textContent=t;}
 async function poll(id,btn){for(var i=0;i<180;i++){await new Promise(function(r){setTimeout(r,10000)});var j;try{var r=await fetch('/api/job?id='+encodeURIComponent(id),{cache:'no-store'});j=await r.json();}catch(e){continue;}
 if(j.status==='succeeded'){msg('Done — charged '+j.cost+' credits.');$('h_result').innerHTML='<video controls style="width:100%;border-radius:12px;margin-top:12px" src="'+j.result_url+'"></video><p class="hint"><a href="'+j.result_url+'" download>Download video</a> · <a href="/my-videos/">My Videos</a></p>';btn.textContent='↑';return;}
@@ -240,7 +240,7 @@ msg('Submitted — charged '+j.cost+' credits. Generating…');poll(j.job_id,btn
 <h2>HappyWan AI, in short</h2>
 <div class="grid">
 <div class="cell"><h3>What is HappyWan AI?</h3><p>Alibaba's AI video model that generates up to 45 seconds of continuous video — dialogue, music and sound included — in a single pass. This site is an independent studio for using it. <a href="/guides/what-is-happywan/">What HappyWan AI is →</a></p></div>
-<div class="cell"><h3>How long, what resolution?</h3><p>Any length from 2 to 45 seconds per generation, at 480p, 720p or 1080p, in 16:9, 9:16, 1:1, 4:3, 3:4 or 21:9. <a href="/guides/happywan-ai-guide/">Beginner's guide →</a></p></div>
+<div class="cell"><h3>How long, what resolution?</h3><p>Any length from 4 to 45 seconds per generation, at 480p, 720p or 1080p, in 16:9, 9:16, 1:1, 4:3, 3:4 or 21:9. <a href="/guides/happywan-ai-guide/">Beginner's guide →</a></p></div>
 <div class="cell"><h3>How much does it cost?</h3><p>8 / 15 / 30 credits per second (480p / 720p / 1080p). Credit packs from $11.90; Creator $19.90/month (2,000 credits), Pro $49.90/month (6,000 credits). <a href="/pricing/">Full pricing →</a></p></div>
 <div class="cell"><h3>Is there a free plan?</h3><p>No free generation — every render is paid credits, so there is no watermark and no queue behind free users. Start with a $11.90 credit pack (1,000 credits, never expire). <a href="/guides/happywan-prompt-guide/">Prompt guide →</a></p></div>
 </div>
@@ -325,7 +325,7 @@ msg('Submitted — charged '+j.cost+' credits. Generating…');poll(j.job_id,btn
 <section class="card faq">
 <h2>Frequently asked questions</h2>
 <details><summary>What is HappyWan AI?</summary><p>HappyWan is an AI video generation model released by Alibaba on December 7, 2026. It is the successor to the Wan model line and is notable for generating up to 45 seconds of continuous video — with native dialogue, music and sound effects — in a single pass, where most competing models generate 5–15 seconds at a time.</p></details>
-<details><summary>How long can a HappyWan video be?</summary><p>Any length from 2 to 45 seconds in a single generation — you pick the duration, resolution (480p, 720p or 1080p) and aspect ratio (16:9, 9:16, 1:1, 4:3, 3:4 or 21:9). 45 seconds is the maximum, not the default. That is long enough for a complete short ad, a full short-drama scene or an entire social media post — without stitching multiple clips together.</p></details>
+<details><summary>How long can a HappyWan video be?</summary><p>Any length from 4 to 45 seconds in a single generation — you pick the duration, resolution (480p, 720p or 1080p) and aspect ratio (16:9, 9:16, 1:1, 4:3, 3:4 or 21:9). 45 seconds is the maximum, not the default. That is long enough for a complete short ad, a full short-drama scene or an entire social media post — without stitching multiple clips together.</p></details>
 <details><summary>How much does it cost?</summary><p>Generation costs 8 credits/second at 480p, 15 at 720p and 30 at 1080p ($0.08 / $0.15 / $0.30 per second at the headline rate). A 45-second video therefore costs $3.60, $6.75 or $13.50; subscriptions (Creator $19.90/month for 2,000 credits plus 200 bonus credits in your first month, Pro $49.90/month for 6,000 plus 500 first-month bonus) and larger credit packs bring the per-credit price down. See the <a href="/pricing/">pricing page</a> for the full table.</p></details>
 <details><summary>Is HappyWan free to use?</summary><p>There is no free generation tier: every render uses paid credits (8/15/30 credits per second at 480p/720p/1080p), which keeps videos watermark-free and queues short. The smallest credit pack is $11.90 for 1,000 credits and credits never expire; subscriptions start at $19.90/month. See the <a href="/pricing/">pricing page</a>.</p></details>
 <details><summary>How long does generation take?</summary><p>Minutes, not seconds. A 45-second video with sound is a heavy render; expect a few minutes depending on resolution and queue. You can close the page and come back — your video will be waiting in the studio.</p></details>
@@ -404,7 +404,7 @@ msg('Submitted — charged '+j.cost+' credits. Generating…');poll(j.job_id,btn
 </div>
 <p class="disc">HappyWan Generator is an independent service and is not affiliated with Alibaba or the HappyWan team. HappyWan is a product of Alibaba; this site provides independent access, templates and guides for it.</p>
 <div class="fbottom"><span>© 2026 HappyWan Generator</span><span>45 seconds · one pass · native sound</span></div>
-</div></footer>
+</div><div style="text-align:center;padding:8px 16px 16px;font-size:12px;opacity:.75">Featured on <a href="https://twelve.tools/" target="_blank" rel="noopener">Twelve Tools</a> · <a href="https://tooluck.org/" target="_blank" rel="noopener">Tooluck</a> · <a href="https://www.zeniteq.com/" target="_blank" rel="noopener">Zeniteq</a></div></footer>
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
