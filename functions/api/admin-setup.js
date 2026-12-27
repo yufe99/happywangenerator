@@ -26,7 +26,7 @@ import {
 import { PACKS, SUBSCRIPTIONS, WAFFO_STORE_ID } from "../_packs.js";
 
 const OWNER_EMAIL = "yufe99@gmail.com";
-const WEBHOOK_URL = "https://happywangenerator.cc/api/waffo-webhook";
+const WEBHOOK_URL = "https://happywangenerator.online/api/waffo-webhook";
 
 export async function onRequestGet(ctx) {
   try {
@@ -57,9 +57,10 @@ async function run({ request, env }) {
     const results = {};
     for (const [packId, productId] of Object.entries(products)) {
       if (packId.includes("_publish_warning")) continue;
-      const r = await waffoPost(env, "/v1/actions/onetime-product/update-product", {
+      const kind = SUBSCRIPTIONS[packId] ? "subscription-product" : "onetime-product";
+      const r = await waffoPost(env, `/v1/actions/${kind}/update-product`, {
         id: productId,
-        successUrl: "https://happywangenerator.cc/account/",
+        successUrl: "https://happywangenerator.online/account/",
       });
       results[packId] = { http_status: r.status, response: r.data };
     }
@@ -76,7 +77,7 @@ async function run({ request, env }) {
       storeId: WAFFO_STORE_ID,
       name: `HappyWan Credits — ${pack.name} (${pack.credits} credits)`,
       prices: { USD: { amount: pack.amount, taxCategory: "digital_goods" } },
-      successUrl: "https://happywangenerator.cc/account/",
+      successUrl: "https://happywangenerator.online/account/",
     });
     const d = unwrapActionData(created.data);
     const product = (d && (d.product || d)) || {};
@@ -103,7 +104,7 @@ async function run({ request, env }) {
         (plan.bonusCredits ? ` + ${plan.bonusCredits} first-month bonus` : ""),
       billingPeriod: "monthly",
       prices: { USD: { amount: plan.amount, taxCategory: "digital_goods" } },
-      successUrl: "https://happywangenerator.cc/account/",
+      successUrl: "https://happywangenerator.online/account/",
     });
     const d = unwrapActionData(created.data);
     const product = (d && (d.product || d)) || {};
@@ -120,8 +121,12 @@ async function run({ request, env }) {
     createdNow.push(planId);
   }
 
-  // Register the webhook for this mode once.
-  let webhookRegistered = Boolean(existing.webhook_registered && existing.test_mode === testMode);
+  // Register the webhook for this mode once per URL (domain migration
+  // changes WEBHOOK_URL, which must re-register against the new host).
+  let webhookRegistered = Boolean(
+    existing.webhook_registered && existing.test_mode === testMode &&
+    existing.webhook_url === WEBHOOK_URL
+  );
   if (!webhookRegistered) {
     const hook = await waffoPost(env, "/v1/actions/store/add-webhook", {
       storeId: WAFFO_STORE_ID,

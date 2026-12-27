@@ -24,7 +24,7 @@
 import { currentUser, json } from "../_shared.js";
 import { MODELS } from "../_models.js";
 import { reconcileSubscription, spendCredits, refundCredits, totalBalance } from "../_packs.js";
-import { relayConfigured, relaySubmit } from "../_relay.js";
+import { relayConfigured, relayProvider, relaySubmit } from "../_relay.js";
 import { scanPrompt, waffoConfigured } from "../_waffo.js";
 
 export const FREE_DAILY = { model: "happywan-480p", maxDuration: 5 };
@@ -47,13 +47,14 @@ export async function onRequestPost(ctx) {
   }
 }
 
-async function handleGenerate({ request, env }) {
+async function handleGenerate(ctx) {
+  const { request, env } = ctx;
   const diag = async (stage, extra = {}) => {
     try { await env.KV.put("diag:last-generate", JSON.stringify({ stage, at: new Date().toISOString(), ...extra })); } catch {}
   };
-  await diag("start");
   const user = await currentUser(request, env);
   if (!user) return json({ error: "not_signed_in" }, 401);
+  await diag("start", { sub: user.sub });
 
   let body;
   try {
@@ -73,6 +74,9 @@ async function handleGenerate({ request, env }) {
   // existing video; upstream bills input + output seconds, so edit
   // jobs cost 2x the per-second rate for the source duration).
   const mode = body.mode === "edit" ? "edit" : "generate";
+  if (mode === "edit" && model.provider === "magi") {
+    return json({ error: "edit_not_supported", message: "MAGI-2 editing is not available yet; use HappyWan for edits." }, 400);
+  }
   const ASPECTS = ["16:9", "9:16", "1:1", "4:3", "3:4", "21:9"];
   const aspect = ASPECTS.includes(body.aspect) ? body.aspect : "16:9";
   let sourceUrl = null;
@@ -83,8 +87,17 @@ async function handleGenerate({ request, env }) {
     if (!ok) return json({ error: "bad_source_url", message: "Paste an https link to the source video." }, 400);
   }
 
-  if (!relayConfigured(env)) {
-    return json({ error: "generation_not_configured" }, 503);
+  // Per-model channel check, before any charge: MAGI-2 needs its own
+  // fdai token (the relay has no magi channel), so without it refuse
+  // here instead of charging, failing upstream, and refunding.
+  if (!relayConfigured(env, model.provider)) {
+    return json(
+      {
+        error: "generation_not_configured",
+        message: "This model's generation channel is being connected — please try again shortly.",
+      },
+      503
+    );
   }
 
   await diag("before_scan");
@@ -163,34 +176,11 @@ async function handleGenerate({ request, env }) {
   await env.KV.put(`user:${user.sub}`, JSON.stringify(user));
 
   await diag("before_relay", { free, cost });
-  let relayId;
-  try {
-    relayId = await relaySubmit(env, mode === "edit"
-      ? {
-          model: duration < 4 ? model.relayModelShort : model.relayModel,
-          prompt,
-          duration: -1,
-          reference_task_type: "edit",
-          ratio: "adaptive",
-          aspect_ratio: "adaptive",
-          reference_video_urls: [sourceUrl],
-          input_references: [{ type: "video", url: sourceUrl }],
-          media: [{ type: "reference_video", url: sourceUrl }],
-        }
-      : {
-          model: duration < 4 ? model.relayModelShort : model.relayModel,
-          prompt,
-          duration,
-          aspect_ratio: aspect,
-          ratio: aspect,
-        });
-  } catch (e) {
-    refundCredits(user, split); // refund; free slot not consumed
-    await env.KV.put(`user:${user.sub}`, JSON.stringify(user));
-    await diag("relay_failed", { detail: String((e && e.message) || e).slice(0, 300) });
-    return json({ error: "relay_submit_failed", detail: String((e && e.message) || e).slice(0, 200) }, 502);
-  }
-
+  // Async submit: record the job first and return immediately, then
+  // submit to the relay in waitUntil. The synchronous chain
+  // (Prompt Sift + relay submit) could run long enough for the
+  // connection to be cut with a non-JSON error page, which the
+  // frontend could only show as "Network error" with no job recorded.
   const jobId = `job_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 9)}`;
   const job = {
     id: jobId,
@@ -206,21 +196,76 @@ async function handleGenerate({ request, env }) {
     mode,
     aspect: mode === "edit" ? "adaptive" : aspect,
     source_url: sourceUrl,
-    relay_id: relayId,
+    relay_id: null,
+    provider: relayProvider(env, model.provider).name,
     scan_request_id: scanRequestId,
-    status: "queued",
+    status: "submitting",
     result_url: null,
     refunded: false,
     created_at: new Date().toISOString(),
   };
   await env.KV.put(`job:${jobId}`, JSON.stringify(job), { expirationTtl: 30 * 24 * 3600 });
-  // Per-user history index so finished videos stay findable in Studio.
   try {
     const idxKey = `jobs:${user.sub}`;
     const idx = JSON.parse((await env.KV.get(idxKey)) || "[]");
     idx.unshift(jobId);
     await env.KV.put(idxKey, JSON.stringify(idx.slice(0, 50)));
   } catch {}
+
+  // Aspect must ride in metadata.parameters.ratio (New API video
+  // plugin convention; native DashScope uses parameters.ratio) —
+  // top-level ratio/aspect_ratio alone get stripped by the relay
+  // plugin and upstream reports missing_ratio on the ordinary group.
+  // Never send size:"16:9": size is a resolution enum in the
+  // plugin usageSchema and triggers plugin_usage_invalid.
+  const payload = mode === "edit"
+    ? {
+        model: duration < 4 ? model.relayModelShort : model.relayModel,
+        prompt,
+        duration: -1,
+        reference_task_type: "edit",
+        ratio: "adaptive",
+        aspect_ratio: "adaptive",
+        parameters: { ratio: "adaptive", duration: -1, reference_task_type: "edit" },
+        metadata: { parameters: { ratio: "adaptive" } },
+        reference_video_urls: [sourceUrl],
+        input_references: [{ type: "video", url: sourceUrl }],
+        media: [{ type: "reference_video", url: sourceUrl }],
+      }
+    : {
+        model: duration < 4 ? model.relayModelShort : model.relayModel,
+        prompt,
+        duration,
+        ratio: aspect,
+        aspect_ratio: aspect,
+        parameters: { ratio: aspect, duration },
+        metadata: { parameters: { ratio: aspect } },
+      };
+  const submit = (async () => {
+    try {
+      const relayId = await relaySubmit(env, payload, model.provider);
+      job.relay_id = relayId;
+      job.status = "queued";
+      await env.KV.put(`job:${jobId}`, JSON.stringify(job), { expirationTtl: 30 * 24 * 3600 });
+      await diag("relay_ok", { jobId, relayId });
+    } catch (e) {
+      const detail = String((e && e.message) || e).slice(0, 2000);
+      job.status = "failed";
+      job.error = detail;
+      try {
+        const rawUser = await env.KV.get(`user:${user.sub}`);
+        if (rawUser) {
+          const u = JSON.parse(rawUser);
+          refundCredits(u, split);
+          await env.KV.put(`user:${user.sub}`, JSON.stringify(u));
+          job.refunded = true;
+        }
+      } catch {}
+      await env.KV.put(`job:${jobId}`, JSON.stringify(job), { expirationTtl: 30 * 24 * 3600 });
+      await diag("relay_failed", { jobId, detail });
+    }
+  })();
+  if (ctx.waitUntil) ctx.waitUntil(submit); else await submit;
 
   return json({
     job_id: jobId,

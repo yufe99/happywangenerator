@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
+<meta charset="UTF-8"><link rel="icon" href="/favicon.ico" sizes="48x48" /><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" /><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>My Videos — HappyWan Generator</title>
 <meta name="robots" content="noindex">
@@ -105,7 +105,7 @@ pre{background:#17171a;border:1px solid var(--line2);border-radius:12px;padding:
 pre code{background:none;border:none;padding:0}
 @media(max-width:760px){.hero h1{font-size:36px}.stats{grid-template-columns:1fr 1fr 1fr;gap:8px}.stat b{font-size:34px}.grid,.models{grid-template-columns:1fr}.hub{grid-template-columns:1fr 1fr}nav.main a{padding:7px 8px;font-size:14px}}
 </style>
-</head>
+<script>/* Analytics: formal domain only, so preview (pages.dev) traffic does not pollute GA4/Clarity. */(function(){var h=location.hostname;if(h!=="happywangenerator.online"&&h!=="www.happywangenerator.online")return;(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zsu0tbe8lq");var g=document.createElement("script");g.async=1;g.src="https://www.googletagmanager.com/gtag/js?id=G-YDZJGJDFE6";document.head.appendChild(g);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-YDZJGJDFE6");})();</script></head>
 <body>
 <div class="promo">480p from <b>8 credits/second</b> — a 5-second clip is 40 credits. <a href="/studio/">Open the studio</a></div>
 <header class="site"><div class="wrap">
@@ -161,6 +161,9 @@ pre code{background:none;border:none;padding:0}
 <a href="/prompts/talking-head/">Talking-Head Prompts</a>
 <a href="/prompts/real-estate/">Real Estate Prompts</a>
 <a href="/templates/">Prompt Templates</a>
+<a href="/tools/ai-script-generator/">AI Script Generator</a>
+<a href="/tools/youtube-script-generator/">YouTube Script Generator</a>
+<a href="/tools/tiktok-script-generator/">TikTok Script Generator</a>
 </div>
 <div>
 <h4>Use Cases, Guides &amp; Blog</h4>
@@ -185,7 +188,7 @@ pre code{background:none;border:none;padding:0}
 <a href="/pricing/">Pricing</a>
 <a href="/ai-info/">AI Info</a>
 <a href="/contact/">Contact</a>
-<a href="mailto:support@happywangenerator.cc">support@happywangenerator.cc</a>
+<a href="mailto:support@happywangenerator.online">support@happywangenerator.online</a>
 <a href="/terms/">Terms of Service</a>
 <a href="/privacy/">Privacy Policy</a>
 <a href="/acceptable-use/">Acceptable Use Policy</a>
@@ -196,24 +199,62 @@ pre code{background:none;border:none;padding:0}
 </div></footer>
 <script>
 function esc(x){return String(x||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
-(async function(){
+var OPEN={submitting:1,queued:1,running:1};
+var LABEL={submitting:'Submitting\u2026',queued:'Queued\u2026',running:'Generating\u2026',succeeded:'Done',failed:'Failed (refunded)'};
+var lastSig='',polls=0;
+function render(jobs){
   var msg=document.getElementById('msg'), grid=document.getElementById('grid');
-  var r; try{ r=await fetch('/api/jobs',{cache:'no-store'}); }catch(e){ msg.textContent='Network error — please refresh.'; return; }
-  if(r.status===401){ document.getElementById('signedout').style.display='block'; msg.textContent=''; return; }
-  if(!r.ok){ msg.textContent='Could not load your videos — please refresh.'; return; }
-  var d=await r.json(), jobs=d.jobs||[];
-  if(!jobs.length){ msg.innerHTML='No videos yet. <a href="/studio/">Create your first video in the Studio</a>.'; return; }
-  msg.textContent=jobs.length+' recent generation'+(jobs.length>1?'s':'');
+  if(!jobs.length){ msg.innerHTML='No videos yet. <a href="/studio/">Create your first video in the Studio</a>.'; grid.innerHTML=''; return; }
+  var open=jobs.some(function(j){return OPEN[j.status];});
+  msg.textContent=jobs.length+' recent generation'+(jobs.length>1?'s':'')+(open?' \u00b7 still generating \u2014 this page updates itself':'');
   grid.innerHTML=jobs.map(function(j){
     var when=(j.created_at||'').slice(0,16).replace('T',' ');
-    var player=j.result_url?'<video controls preload="metadata" src="'+esc(j.result_url)+'" style="width:100%;aspect-ratio:16/9;background:#000;display:block"></video>'
-      :'<div style="aspect-ratio:16/9;background:#17171a;display:flex;align-items:center;justify-content:center;color:var(--faint)">'+esc(j.status)+'</div>';
-    var actions=j.result_url?'<div class="row"><a class="btn grad" href="'+esc(j.result_url)+'" download>Download</a>'
-      +'<a class="btn ghost" href="/studio/?mode=edit&source='+encodeURIComponent(j.result_url)+'&duration='+encodeURIComponent(j.duration||10)+'">Edit this video</a></div>':'';
+    var player=j.result_url?'<video controls preload="none" src="'+esc(j.result_url)+'" style="width:100%;aspect-ratio:16/9;background:#000;display:block"></video>'
+      :'<div style="aspect-ratio:16/9;background:#17171a;display:flex;align-items:center;justify-content:center;color:var(--faint)">'+esc(LABEL[j.status]||j.status)+'</div>';
+    var dl=j.result_url?j.result_url+(j.result_url.indexOf('?')>=0?'&':'?')+'download=1':'';
+    var actions=j.result_url?'<div class="row"><a class="btn grad" href="'+esc(dl)+'" download>Download</a>'
+      +(j.source_url?'<a class="btn ghost" href="/studio/?mode=edit&source='+encodeURIComponent(j.source_url)+'&duration='+encodeURIComponent(j.duration||10)+'">Edit this video</a>':'')+'</div>':'';
     return '<div class="mcard">'+player+'<div class="inner"><p>'+esc(j.prompt)+'</p>'
-      +'<p class="meta">'+esc(when)+' · '+(j.mode==='edit'?'edit · ':'')+esc(j.model)+' · '+esc(j.duration)+'s · '+esc(j.cost)+' credits · '+esc(j.status)+'</p>'
+      +'<p class="meta">'+esc(when)+' \u00b7 '+(j.mode==='edit'?'edit \u00b7 ':'')+esc(j.model)+' \u00b7 '+esc(j.duration)+'s \u00b7 '+esc(j.cost)+' credits \u00b7 '+esc(LABEL[j.status]||j.status)+'</p>'
       +actions+'</div></div>';
   }).join('');
+}
+async function load(){
+  var msg=document.getElementById('msg');
+  var r; try{ r=await fetch('/api/jobs',{cache:'no-store'}); }catch(e){ if(!lastSig)msg.textContent='Network error \u2014 please refresh.'; return; }
+  if(r.status===401){ document.getElementById('signedout').style.display='block'; msg.textContent=''; return; }
+  if(!r.ok){ if(!lastSig)msg.textContent='Could not load your videos \u2014 please refresh.'; return; }
+  var d=await r.json(), jobs=d.jobs||[];
+  // Only re-render on change, so a playing video is never reset.
+  var sig=jobs.map(function(j){return j.id+':'+j.status+':'+(j.result_url||'');}).join('|');
+  if(sig!==lastSig){ lastSig=sig; render(jobs); }
+  // Keep reconciling while anything is still generating (the list
+  // endpoint polls upstream), up to ~15 minutes on this page.
+  if(jobs.some(function(j){return OPEN[j.status];}) && polls<60){ polls++; setTimeout(load,15000); }
+}
+load();
+</script>
+<script>
+(function(){
+  var link=document.querySelector('nav.main a[href="/auth/google"]');
+  function apply(d){
+    if(link&&d&&d.user){
+      link.textContent=(d.user.name||d.user.email||'Account');
+      link.setAttribute('href','/account/');
+      if(d.user.picture){
+        var img=document.createElement('img');
+        img.src=d.user.picture; img.alt=''; img.width=22; img.height=22;
+        img.style.borderRadius='50%'; img.style.verticalAlign='-6px'; img.style.marginRight='7px';
+        link.prepend(img);
+      }
+    }
+  }
+  function load(tries){
+    fetch('/api/me',{cache:'no-store'}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(apply).catch(function(){
+      if(tries>0) setTimeout(function(){ load(tries-1); },1400);
+    });
+  }
+  load(2);
 })();
 </script>
 <script src="/assets/site-config.js"></script>
