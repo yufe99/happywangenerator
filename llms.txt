@@ -39,6 +39,8 @@
 - AI script generator (free browser script builder): https://happywangenerator.online/tools/ai-script-generator/
 - YouTube script generator: https://happywangenerator.online/tools/youtube-script-generator/
 - TikTok script generator: https://happywangenerator.online/tools/tiktok-script-generator/
+- Wan 4.0 alias page: https://happywangenerator.online/wan-4-0/
+- HappyWan prompt generator tool: https://happywangenerator.online/tools/happywan-prompt-generator/
 
 ## Contact
 
