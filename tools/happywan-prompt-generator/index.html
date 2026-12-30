@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><link rel="icon" href="/favicon.ico" sizes="48x48" /><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" /><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HappyWan Prompt Generator — Free AI Video Prompt Builder</title>
+<meta name="description" content="Free HappyWan prompt generator for AI video: build structured prompts with subject, scene, action, camera, lighting, sound and duration in your browser, then copy your result.">
+<link rel="canonical" href="https://happywangenerator.cc/tools/happywan-prompt-generator/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="HappyWan Prompt Generator — Free AI Video Prompt Builder">
+<meta property="og:description" content="Build a structured HappyWan video prompt in your browser with subject, scene, action, camera, lighting, sound and duration choices.">
+<meta property="og:url" content="https://happywangenerator.cc/tools/happywan-prompt-generator/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#121212;--bg2:#0a0a0a;--panel:#1d1d1d;--panel2:#232326;--line:#343434;--line2:#2c2c2c;--txt:#e8e8e8;--mut:#adadad;--faint:#7e7e7e;--acc:#794cff;--acc2:#b2a5ff;--good:#7ee2a8;--grad:linear-gradient(114deg,#6855ff 0%,#bb76ff 46%,#ff9051 100%)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:"Instrument Sans","PingFang SC","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.65;font-size:16px}
+a{color:var(--acc2);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:920px;margin:0 auto;padding:0 20px}
+.promo{background:var(--grad);color:#fff;text-align:center;font-size:14px;font-weight:600;padding:9px 16px}
+.promo a{color:#fff;text-decoration:underline}
+header.site{position:sticky;top:0;z-index:20;background:rgba(10,10,10,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line2)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:13px;padding-bottom:13px}
+.logo{font-weight:800;font-size:19px;color:#fff;letter-spacing:-.2px}
+.logo span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo:hover{text-decoration:none}
+nav.main{display:flex;align-items:center;gap:6px}
+nav.main a{color:var(--mut);font-size:15px;padding:7px 12px;border-radius:999px}
+nav.main a:hover{color:#fff;background:#262626;text-decoration:none}
+nav.main a.cta{background:#fff;color:#111;font-weight:700;margin-left:8px;padding:8px 18px}
+nav.main a.cta:hover{background:#e8e8e8;color:#111}
+.btn{display:inline-block;background:var(--acc);color:#fff;font-weight:700;padding:12px 26px;border-radius:999px;border:1px solid var(--acc);cursor:pointer;font-size:16px}
+.btn:hover{background:#8a63ff;text-decoration:none}
+.btn.grad{background:var(--grad);border:none}
+.btn.ghost{background:var(--panel2);color:var(--txt);border:1px solid var(--line)}
+.btn.ghost:hover{background:#2c2c2c;text-decoration:none}
+button.btn{font-family:inherit}
+.card{background:var(--panel);border:1px solid var(--line2);border-radius:16px;padding:28px;margin:20px 0}
+.hero{text-align:center;padding:54px 0 12px;position:relative}
+.hero::before{content:"";position:absolute;inset:-30px -200px auto;height:420px;background-image:radial-gradient(circle,#333 1.1px,transparent 1.3px);background-size:22px 22px;-webkit-mask-image:radial-gradient(ellipse 70% 90% at 50% 40%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse 70% 90% at 50% 40%,#000 30%,transparent 75%);pointer-events:none}
+.hero>*{position:relative}
+.hero h1{font-size:52px;line-height:1.12;letter-spacing:-1px;font-weight:800}
+.hero h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.sub{font-size:19px;color:var(--mut);max-width:680px;margin:18px auto 0}
+h1{font-size:36px;line-height:1.2;letter-spacing:-.5px;margin:34px 0 12px}
+h2{font-size:26px;line-height:1.25;margin-bottom:10px;letter-spacing:-.3px}
+h3{font-size:17px;margin-bottom:6px}
+p.lede{color:var(--mut)}
+.tag{display:inline-block;background:#262626;color:var(--acc2);border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:13px;font-weight:600;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:14px}
+.row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;align-items:center}
+.tool label{display:block;font-size:13px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin:16px 0 7px}
+.tool input[type=text],.tool textarea,.tool select{width:100%;background:#17171a;border:1px solid var(--line);border-radius:12px;color:var(--txt);font:inherit;font-size:15.5px;padding:12px 14px;outline:none}
+.tool textarea{min-height:108px;resize:vertical}
+.tool input:focus,.tool textarea:focus,.tool select:focus{border-color:var(--acc);box-shadow:0 0 0 2px rgba(121,76,255,.22)}
+.tool .opts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tool .opts label{margin-top:16px}
+.help{font-size:13.5px;color:var(--faint);margin-top:7px}
+.hint{font-size:13.5px;color:var(--faint);margin-top:12px}
+.status{min-height:24px;margin-top:14px;padding:10px 13px;border-radius:10px;background:#17171a;border:1px solid var(--line2);font-size:14px;color:var(--mut)}
+.status.error{border-color:#8f3d50;color:#ffb4c2;background:#28191d}
+.status.success{border-color:#356b52;color:var(--good);background:#15241d}
+.output{background:#17171a;border:1px solid var(--line2);border-radius:14px;padding:18px;color:#ddddea;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere;min-height:170px}
+.output:empty::before{content:"Your generated prompt will appear here.";color:var(--faint)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.examples{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.example{border:1px solid var(--line2);border-radius:12px;background:var(--panel2);padding:15px;text-align:left;color:var(--txt);cursor:pointer;font:inherit}
+.example:hover{border-color:var(--acc);background:#28252f}
+.example:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid var(--acc2);outline-offset:3px}
+.example strong{display:block;font-size:15px}
+.example span{display:block;color:var(--mut);font-size:13.5px;margin-top:4px}
+.info{background:var(--panel2);border:1px solid var(--line2);border-radius:14px;padding:18px}
+.info p{color:var(--mut);margin-top:7px}
+.related{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.related a{border:1px solid var(--line2);border-radius:14px;padding:18px;background:var(--panel2);color:var(--txt);font-weight:700}
+.related a span{display:block;font-weight:400;font-size:14px;color:var(--mut);margin-top:4px}
+.related a:hover{text-decoration:none;border-color:var(--acc)}
+.faq details{border:1px solid var(--line2);border-radius:12px;padding:15px 19px;margin-bottom:10px;background:var(--panel2)}
+.faq summary{font-weight:700;cursor:pointer;color:var(--txt)}
+.faq p{margin-top:8px;color:var(--mut);font-size:15px}
+main ul,main ol{color:var(--mut)}
+main li strong{color:var(--txt)}
+footer.site{border-top:1px solid var(--line2);background:var(--bg2);margin-top:44px}
+footer.site .wrap{padding-top:36px;padding-bottom:30px}
+.fbottom{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:1px solid var(--line2);margin-top:30px;padding-top:18px;font-size:13.5px;color:var(--faint)}
+.disc{margin-top:16px;font-size:13px;color:var(--faint)}
+@media(max-width:760px){.hero{padding:30px 0 6px}.hero h1{font-size:36px}.hero p.sub{font-size:16px}.tool .opts,.grid,.related,.examples{grid-template-columns:1fr}.card{padding:20px}nav.main a{padding:7px 8px;font-size:14px}nav.main a.hide-m{display:none}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+<script>/* Analytics: formal domain only, so preview traffic does not pollute GA4/Clarity. */(function(){var h=location.hostname;if(h!=="happywangenerator.cc"&&h!=="www.happywangenerator.cc")return;(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zsu0tbe8lq");var g=document.createElement("script");g.async=1;g.src="https://www.googletagmanager.com/gtag/js?id=G-YDZJGJDFE6";document.head.appendChild(g);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config","G-YDZJGJDFE6");})();</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"HappyWan Prompt Generator — Free AI Video Prompt Builder","description":"Free HappyWan prompt generator for AI video: build structured prompts with subject, scene, action, camera, lighting, sound and duration in your browser, then copy your result.","url":"https://happywangenerator.cc/tools/happywan-prompt-generator/"},{"@type":"WebApplication","name":"HappyWan Prompt Generator","url":"https://happywangenerator.cc/tools/happywan-prompt-generator/","applicationCategory":"MultimediaApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://happywangenerator.cc/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://happywangenerator.cc/tools/"},{"@type":"ListItem","position":3,"name":"HappyWan Prompt Generator","item":"https://happywangenerator.cc/tools/happywan-prompt-generator/"}]}]}</script>
+</head>
+<body>
+<div class="promo">480p from <b>8 credits/second</b> — a 5-second clip is 40 credits. <a href="/studio/">Open the studio</a></div>
+<header class="site"><div class="wrap">
+<a class="logo" href="/">HappyWan<span>Generator</span></a>
+<nav class="main" aria-label="Main navigation">
+<a class="hide-m" href="/templates/">Templates</a>
+<a class="hide-m" href="/guides/happywan-prompt-guide/">Prompt Guide</a>
+<a href="/pricing/">Pricing</a>
+<a href="/auth/google">Log in</a>
+<a class="cta" href="/studio/">Open Studio</a>
+</nav>
+</div></header>
+<main class="wrap">
+<section class="hero">
+<span class="tag">Free browser tool · No sign-up</span>
+<h1>HappyWan <em>Prompt Generator</em></h1>
+<p class="sub">Describe your scene, choose the visual direction, and get a structured prompt for HappyWan video creation. Nothing is uploaded and no generation request is sent.</p>
+</section>
+
+<section class="card tool" aria-labelledby="builder-heading">
+<h2 id="builder-heading">Build your prompt</h2>
+<form id="prompt-form" novalidate>
+<label for="subject">Main subject</label>
+<input type="text" id="subject" name="subject" placeholder="e.g. a trail runner testing a waterproof jacket" autocomplete="off" required aria-describedby="subject-help">
+<p class="help" id="subject-help">Name the person, character, product, or object that should lead the scene.</p>
+
+<label for="action">What happens</label>
+<textarea id="action" name="action" placeholder="e.g. opens the jacket in driving rain, then turns toward the camera" required aria-describedby="action-help"></textarea>
+<p class="help" id="action-help">Describe one clear physical action or sequence of actions.</p>
+
+<div class="opts">
+<div><label for="scene">Scene</label><select id="scene"><option value="A modern city street at blue hour">Modern city street</option><option value="A quiet mountain trail after rainfall">Mountain trail</option><option value="A sunlit minimalist studio">Minimalist studio</option><option value="A cozy workshop with wooden counters">Cozy workshop</option><option value="A dramatic coastline under storm clouds">Stormy coastline</option><option value="A peaceful lakeside at sunrise">Lakeside at sunrise</option></select></div>
+<div><label for="visual">Visual style</label><select id="visual"><option value="photorealistic cinematic detail">Photorealistic</option><option value="polished commercial product photography">Product commercial</option><option value="stylized anime with expressive motion">Anime</option><option value="warm documentary realism">Documentary</option><option value="dreamlike soft-focus storytelling">Dreamlike</option><option value="high-energy social media realism">Social media</option></select></div>
+<div><label for="camera">Camera movement</label><select id="camera"><option value="slow push-in">Slow push-in</option><option value="smooth lateral tracking shot">Tracking shot</option><option value="steady orbiting camera">Orbit</option><option value="locked-off tripod">Locked-off</option><option value="handheld follow camera">Handheld follow</option><option value="gentle crane rise">Crane rise</option></select></div>
+</div>
+
+<div class="opts">
+<div><label for="lighting">Lighting</label><select id="scene-light">Lit by warm morning light through a light haze</select></div>
+<div><label for="lighting">Lighting</label><select id="lighting"><option value="warm morning light through a light haze">Warm morning light</option><option value="soft overcast daylight">Soft overcast daylight</option><option value="moody low-key lighting with practical lamps">Moody low-key lighting</option><option value="high-contrast golden-hour backlight">Golden-hour backlight</option><option value="clean cool studio lighting">Cool studio lighting</option><option value="dramatic storm light and soft lightning glow">Storm lighting</option></select></div>
+<div><label for="audio">Sound design</label><select id="audio"><option value="natural ambience and subtle cinematic music">Ambience + music</option><option value="natural ambience only">Natural ambience</option><option value="no music, clear sound effects only">Sound effects only</option><option value="upbeat rhythmic music and natural ambience">Rhythmic music</option><option value="subtle score, room tone and detailed foley">Subtle score + foley</option></select></div>
+</div>
+
+<div class="opts">
+<div><label for="lighting">Lighting</label><select id="scene-light">Lit by warm morning light through a light haze</select></div>
+<div><label for="lighting">Lighting</label><select id="lighting"><option value="warm morning light through a light haze">Warm morning light</option><option value="soft overcast daylight">Soft overpass daylight</option><option value="moody low-key lighting with practical lamps">Moody low-key lighting</option><option value="moody low-key lighting with practical lamps">Moody low-key lighting</option><option value="clean cool studio lighting">Cool studio lighting</option><option value="dramatic storm light and soft lightning glow">Storm lighting</option></select></div>
+<div><label for="audio">Sound design</label><select id="audio"><option value="natural ambience and subtle cinematic music">Ambience + music</option><text>text</text>
+</select></div>
+</div>
+
+</form>
+</section>
+</main>
+</body>
+</html>
